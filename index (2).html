@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JR Sim Solutions – Flight Deck Document Hub</title>
+<style>
+:root{--bg:#0d1726;--p1:#132035;--p2:#1a2b45;--ln:#27395a;--tx:#dbe5f3;--mu:#8497b4;--am:#f2b134;--gr:#46d39a;--bl:#5aa9ff;--rd:#ff6b5e;--r:6px}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.45 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:20px;padding:0 16px;height:52px;background:var(--p1);border-bottom:2px solid var(--am);flex:none}
+.brand{font-weight:700;font-size:16px;letter-spacing:.2px;white-space:nowrap}.brand small{color:var(--mu);font-weight:400;margin-left:8px}
+nav{display:flex;gap:4px;height:100%}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:0 16px;cursor:pointer;color:var(--mu);font-weight:600;margin-bottom:-2px}
+nav button.on{color:var(--tx);border-color:var(--am)}
+.sim{margin-left:auto;font-size:12px;color:var(--rd);border:1px solid var(--rd);padding:2px 8px;border-radius:3px;white-space:nowrap}
+#app{flex:1;display:flex;min-height:0}
+aside{width:290px;flex:none;background:var(--p1);border-right:1px solid var(--ln);display:flex;flex-direction:column}
+.tb{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-bottom:1px solid var(--ln)}
+.tb .cur{width:100%;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{background:var(--p2);border:1px solid var(--ln);border-radius:var(--r);padding:5px 10px;cursor:pointer}
+.btn:hover{border-color:var(--bl)}.btn.pri{background:var(--am);color:#1a1200;border-color:var(--am);font-weight:600}.btn.dan:hover{border-color:var(--rd);color:var(--rd)}
+.btn:focus-visible,.ti:focus-visible,.row:focus-visible{outline:2px solid var(--bl);outline-offset:1px}
+#tree{overflow:auto;padding:6px 0;flex:1}
+.ti{padding:6px 10px;cursor:pointer;display:flex;gap:7px;align-items:center;border-left:3px solid transparent}
+.ti:hover{background:var(--p2)}.ti.sel{background:#16294a}.ti.on{border-color:var(--am);background:var(--p2)}
+.ti .ic{color:var(--am);width:12px;flex:none;text-align:center}.ti.f .ic{color:var(--mu)}
+main{flex:1;overflow:auto;padding:22px 28px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:0}
+.mu{color:var(--mu)}.crumb{font-size:12px;color:var(--mu);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:14px;cursor:pointer}
+.card:hover{border-color:var(--am)}.card b{display:block;margin-bottom:2px}.card span{color:var(--mu);font-size:12px}
+.empty{border:1px dashed var(--ln);border-radius:var(--r);padding:26px;color:var(--mu);margin-top:16px}
+.head{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}.head .sp{flex:1}
+.bar{height:8px;background:var(--p2);border-radius:4px;overflow:hidden;min-width:180px}.bar i{display:block;height:100%;background:var(--gr);transition:width .2s}
+.secs{columns:2 340px;column-gap:16px}
+.sec{break-inside:avoid;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);margin:0 0 16px;overflow:hidden}
+.sec h3{margin:0;padding:7px 12px;background:var(--p2);font-size:13px;letter-spacing:.4px;display:flex;justify-content:space-between;border-bottom:1px solid var(--ln)}
+.sec.ok h3{background:#123b34;color:var(--gr)}
+.row{display:flex;align-items:baseline;gap:8px;padding:6px 12px;cursor:pointer;font-family:ui-monospace,Consolas,"SF Mono",monospace;font-size:13px;border-bottom:1px solid #1b2c47;user-select:none}
+.row:last-child{border:0}.row:hover{background:#17294a}
+.row.sub{padding-left:34px;font-style:italic}
+.box{width:16px;height:16px;border:2px solid var(--mu);border-radius:3px;flex:none;align-self:center;display:grid;place-items:center}
+.row.d .box{background:var(--gr);border-color:var(--gr)}.row.d .box:after{content:"";width:4px;height:8px;border:solid #06251a;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.dots{flex:1;border-bottom:2px dotted #3a5075;transform:translateY(-3px);min-width:10px}
+.row .b{color:var(--am);font-weight:700;text-align:right}
+.row.d .a,.row.d .dots{opacity:.45}.row.d .b{color:var(--gr)}
+.note{padding:5px 12px;color:var(--bl);font-size:12px;text-align:center;border-bottom:1px solid #1b2c47}
+.done{background:#123b34;border:1px solid var(--gr);color:var(--gr);padding:10px 14px;border-radius:var(--r);margin-bottom:14px;font-weight:600}
+iframe{width:100%;height:calc(100vh - 210px);border:1px solid var(--ln);border-radius:var(--r);background:#fff}
+.ed .bar2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ed input,.ed select,.ed textarea{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+textarea{width:100%;height:calc(100vh - 260px);font:13px/1.5 ui-monospace,Consolas,monospace;resize:none}
+#pv{height:calc(100vh - 260px);overflow:auto}#pv .secs{columns:1}
+.hint{font-size:12px;color:var(--mu);margin:0 0 10px}.hint code{background:var(--p2);padding:1px 5px;border-radius:3px;color:var(--am)}
+body.ofp aside{display:none}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.bar2 input{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px}
+a.btn{text-decoration:none;color:inherit;display:inline-block}
+footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);background:var(--p1);border-top:1px solid var(--ln)}
+@media(max-width:800px){#app{flex-direction:column}aside{width:100%;max-height:38vh}.split{grid-template-columns:1fr}main{padding:16px}.brand small,.sim{display:none}textarea{height:300px}}
+@media print{header,aside,footer,.head .btn{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">JR Sim Solutions <small>Flight Deck Document Hub</small></div>
+  <nav><button data-sec="cl">Checklists</button><button data-sec="doc">Documentation</button><button data-sec="ofp">OFP</button></nav>
+  <div class="sim">FOR FLIGHT SIMULATION ONLY</div>
+</header>
+<div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
+<footer>By: JR Sim Solutions // Version 0.1.0</footer>
+<input type="file" id="file" hidden>
+<script>
+/* ---------- seed checklists (Markdown format, same as the editor) ---------- */
+const A320=`# Airbus A320 CEO/NEO
+## COCKPIT PREPARATION
+- A/C ACCEPTANCE | COMPLETED
+- ACARS | INITIALISED
+- FUEL QUANTITY | BALANCED
+- PAX SIGNS | ON
+- ADIRS | NAV
+- BARO REF | ____ QNH (BOTH)
+## BEFORE START
+- PARKING BRAKE | ON
+- T/O DATA | CONFIRMED
+- WINDOWS | CLOSED
+- PED | FLIGHT MODE
+- DOORS | CLOSED AND ARMED
+- BEACON | ON
+## AFTER START
+- ANTI ICE | AS RQRD
+- ECAM STATUS | CHECKED
+- PITCH TRIM | __.__ % UP/DN SET
+- RUDDER TRIM | NEUTRAL
+## TAXI
+- FLIGHT CONTROLS | CHECKED
+- FLAPS | CONF____
+- FMA | READ AND CHECKED
+- RADAR & PRED W/S | ON
+- ECAM MEMO | T/O NO BLUE
+- EFB | AS RQRD
+## LINE UP
+- CABIN | SECURED FOR T/O
+- T/O RWY | CONFIRMED
+- TCAS | TA/RA
+- PACKS 1 & 2 | AS RQRD
+## >> RWY or DEPT CHANGE <<
+- RWY & SID | RWY___, SID____ CHECKED
+- PERF CALCULATIONS | DONE
+- FLAPS SETTINGS | CONF____ SET
+- T/O DATA | CONFIRMED
+- FCU ALT | SET
+- DEPT PROCEDURES | CHECKED AND BRIEFED
+## APPROACH
+- BARO REF | ____ QNH (BOTH)
+- PAX SIGNS | ON
+- MINIMUMS | ____ BARO/DH SET
+- AUTO BRAKE | AS RQRD
+- EFB | AS RQRD
+## LANDING
+- CABIN | SECURED FOR LDG
+- GO AROUND ALT | ____ FT SET
+- ECAM MEMO | LDG NO BLUE
+  - LDG GEAR DOWN
+  - PAX SIGNS ON
+  - CABIN SECURED
+  - SPOILERS ARMED
+  - FLAPS 3 OR FULL CONFIG
+  - RUNWAY CONFIRMED
+## PARKING
+- RADAR & PRED W/S | OFF
+- PARKING BRAKE | ON
+- ENGINES | OFF
+- EXTERNAL LIGHTS | OFF
+- FUEL PUMPS | OFF
+- Y ELEC PUMP | OFF
+- PED | AS RQRD
+## SECURING THE AIRCRAFT
+- ADIRS | OFF
+- OXYGEN | OFF
+- EMER EXIT LIGHTS | OFF
+- EFBs | AS RQRD
+- BATTERIES | OFF
+## SINGLE ENGINE TAXI
+- APU | START
+- ENGINE COOLING TIME | CONSIDER
+> ENGINE 2 OFF
+- Y ELEC PUMP | ON
+> AT PARKING
+- Y ELEC PUMP | OFF
+- ENGINE 2 | SHUTDOWN
+## DE-ICE PROCEDURE
+- ANTI ICE | OFF
+- PACKS | OFF
+- DITCHING | ON
+`;
+const A330=`# Airbus A330 & A340
+## BEFORE START
+- COCKPIT PREPARATION | COMPLETED
+- ACARS | INITIALISED
+- GEAR PINS and COVERS | REMOVED
+- PAX SIGNS | ON/AUTO
+- ADIRS | NAV
+- FUEL QUANTITY | BALANCED
+- T/O DATA | SET
+- BARO REF | ____ QNH (BOTH)
+- WINDOWS/DOORS | CLOSED (BOTH)
+- BEACON | ON
+- THRUST LEVERS | IDLE
+- PARKING BRAKE | AS RQRD
+## AFTER START
+- ANTI ICE | AS RQRD
+- ECAM STATUS | CHECKED
+- PITCH TRIM | __.__ % UP/DN SET
+- RUDDER TRIM | NEUTRAL
+## TAXI
+- FLIGHT CONTROLS | CHECKED
+- FLIGHT INSTRUMENTS | CHECKED
+- BRIEFING | CONFIRMED
+- FLAPS | CONF____
+- T/O DATA | CONFIRMED
+- ECAM MEMO | T/O NO BLUE
+- EFB | AS RQRD
+## LINE UP
+- CABIN | SECURED FOR T/O
+- T/O RWY | CONFIRMED
+- TCAS | TA/RA
+- PACKS 1 & 2 | AS RQRD
+## >> RWY or DEPT CHANGE <<
+- RWY & SID | RWY___, SID____ CHECKED
+- PERF CALCULATIONS | DONE
+- FLAPS SETTINGS | CONF____ SET
+- T/O DATA | CONFIRMED
+- FCU ALT | SET
+- DEPT PROCEDURES | CHECKED AND BRIEFED
+## AFTER TAKEOFF / CLIMB
+- LANDING GEAR | UP
+- FLAPS | RET.
+- PACKS | ON
+- BARO REF | ____ QNH (BOTH)
+## APPROACH
+- BRIEFING | CONFIRMED
+- ECAM STATUS | CHECKED
+- PAX SIGNS | ON
+- BARO REF | ____ QNH (BOTH)
+- MINIMUMS | ____ BARO/DH SET
+- AUTO BRAKE | AS RQRD
+- EFB | AS RQRD
+## LANDING
+- CABIN | SECURED FOR LDG
+- GO AROUND ALT | ____ FT SET
+- A/THR | AS RQRD
+- ECAM MEMO | LDG NO BLUE
+  - LDG GEAR DOWN
+  - PAX SIGNS ON
+  - CABIN SECURED
+  - SPOILERS ARMED
+  - FLAPS 3 OR FULL CONFIG
+  - RUNWAY CONFIRMED
+## PARKING
+- APU BLEED | ON
+- ENGINES | OFF
+- PAX SIGNS | OFF/AUTO
+- EXTERNAL LIGHTS | AS RQRD
+- FUEL PUMPS | OFF
+- PARKING BRAKE | ON
+## SECURING THE AIRCRAFT
+- ADIRS | OFF
+- OXYGEN | OFF
+- APU BLEED | OFF
+- EMER EXIT LIGHTS | OFF
+- PAX SIGNS | OFF
+- APU AND BATT | OFF
+## DE-ICE PROCEDURE
+- ANTI ICE | OFF
+- PACKS | OFF
+- DITCHING | ON
+`;
+const NG=`# Boeing 737 Next Gen
+## COCKPIT PREPARATION
+- A/C ACCEPTANCE | COMPLETED
+- ACARS | INITIALISED
+- OXYGEN | TESTED 100%
+- NAV. XFR. & DISP. SW | NORMAL, AUTO
+- WINDOW HEAT | ON
+- PRESS MODE SELECTOR | AUTO
+- FLIGHT INSTRUMENTS | HDG___, ALT___, SET
+- PARKING BRAKE | SET
+- ENGINE START LEVERS | CUTOFF
+## BEFORE START
+- FD DOOR | CLOSED & LOCKED
+- FUEL | ___ KGS/LBS, PUMPS ON
+- PAX SIGNS | ON/AUTO
+- WINDOWS | LOCKED
+- MCP | V2___, HDG___, ALT___, SET
+- TAKEOFF SPEEDS | V1___, VR___, V2___
+- FMC PREFLIGHT | COMPLETED
+- RUDDER & AILERON TRIM | FREE & ZERO
+- TAXI & TAKEOFF BRIEFING | COMPLETED
+- ANTI COLLISION LIGHT | ON
+## BEFORE TAXI
+- GENERATORS | ON
+- PROBE HEAT | OFF or AUTO
+- ANTI ICE | AS RQRD
+- ISOLATION VALVE | AUTO
+- ENGINE START SW | CONT
+- RECALL | CHECKED
+- AUTO BRAKE | RTO
+- ENGINE START LEVERS | IDLE DETENT
+- FLIGHT CONTROLS | CHECKED & FREE
+- GROUND EQUIPMENT | CLEAR
+## BEFORE TAKEOFF
+- FLAPS | ___REQ, ___GRN LIGHT
+- STAB TRIM | ___ UNITS
+- STROBE LIGHTS | AS RQRD
+## >> RWY or DEPT CHANGE <<
+- RWY & SID | RWY___, SID____ CHECKED
+- PERF CALCULATIONS | DONE
+- FLAPS | ___REQ, ___GRN LIGHT
+- T/O DATA | CONFIRMED
+- MCP | V2___, HDG___, ALT___, SET
+- DEPT PROCEDURES | CHECKED AND BRIEFED
+## AFTER TAKEOFF
+- ENGINE BLEEDS | ON
+- PACKS | AUTO
+- LANDING GEAR | UP & OFF
+- FLAPS | UP, NO LIGHT
+## DESCENT
+- PRESSURIZATION | LDG ALT___ FT, SET
+- RECALL | CHECKED
+- AUTO BRAKE | ___ AS CALCULATED, SET
+- LANDING DATA | VREF___, MIN___
+- APPROACH BRIEFING | COMPLETED
+## APPROACH
+- ALTIMETERS | ___ HPA/INHG, SET
+- NAV AIDS | RADIOS & COURSE SET
+## LANDING
+- ENGINE START SW | CONT
+- SPEEDBRAKE | ARMED
+- LANDING GEAR | DOWN, 3 GREEN
+- FLAPS | ___SET, GREEN LIGHT
+## SHUTDOWN
+- FUEL PUMPS | OFF
+- PROBE HEAT | OFF or AUTO
+- HYDRAULIC PANEL | SET
+- FLAPS | UP
+- PARKING BRAKE | AS RQRD
+- ENGINE START LEVERS | CUTOFF
+- WEATHER RADAR | OFF
+## SECURING THE AIRCRAFT
+- IRSs | OFF
+- EMER EXIT LIGHTS | OFF
+- WINDOW HEAT | OFF
+- PACKS | OFF
+## COLD WEATHER OPS
+- PROBE HEAT ON IN PREFLT | CHECKED
+- ENG ANTI ICE | ON
+- WING ANTI ICE | AS RQRD
+> WHEN DE-ICE UNAVAILABLE
+- FLAPS CYCLE (0 > 40 > 0) | DONE
+- FLAPS UP DURING TAXI | CHECKED
+- ENGINE RUNUP > 70% N1 FOR 30 SEC | DONE
+`;
+/* The MAX list differs from the NG in only two lines */
+const MAX=NG.replace('Next Gen','MAX').split('| OFF or AUTO').join('| AUTO').replace('UP & OFF','UP');
+const SEED=[A320,A330,NG,MAX];
+
+/* ---------- storage ---------- */
+const K='jrsim.hub.v1';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const title=md=>(md.match(/^#\s+(.*)/m)||[,'Naamloze checklist'])[1].trim();
+function fresh(){const n=[{id:'cl-gen',sec:'cl',parent:null,type:'folder',name:'General',lock:1},{id:'cl-air',sec:'cl',parent:null,type:'folder',name:'Airline Specific',lock:1}];
+  SEED.forEach(md=>n.push({id:uid(),sec:'cl',parent:'cl-gen',type:'file',name:title(md),md}));return{nodes:n,checks:{},open:{'cl-gen':1}}}
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}S=S||fresh();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('Opslaan mislukt: browseropslag is vol of geblokkeerd.')}};
+const db=new Promise(r=>{const q=indexedDB.open('jrsim-hub',1);q.onupgradeneeded=()=>q.result.createObjectStore('pdf');q.onsuccess=()=>r(q.result)});
+const tx=async(m,f)=>{const d=await db;return new Promise((res,rej)=>{const t=d.transaction('pdf',m),o=f(t.objectStore('pdf'));t.oncomplete=()=>res(o.result);t.onerror=()=>rej(t.error)})};
+
+/* ---------- state ---------- */
+let sec='cl',sel=null,V={t:'folder',id:null},url=null;
+const get=id=>S.nodes.find(n=>n.id===id);
+const kids=(s,p)=>S.nodes.filter(n=>n.sec===s&&n.parent===p).sort((a,b)=>(b.type=='folder')-(a.type=='folder')||a.name.localeCompare(b.name,'nl'));
+const path=id=>{const n=get(id);return n?(n.parent?path(n.parent)+' / ':'')+n.name:''};
+
+/* ---------- checklist parser ---------- */
+function parse(md){const T={secs:[],n:0};let s=null,m;
+  md.split(/\r?\n/).forEach(l=>{if(!l.trim()||/^#\s/.test(l))return;
+    if(m=l.match(/^##\s+(.*)/)){T.secs.push(s={name:m[1].trim(),rows:[]});return}
+    if(!s)T.secs.push(s={name:'Checklist',rows:[]});
+    if(m=l.match(/^>\s*(.*)/))s.rows.push({note:m[1]});
+    else if(m=l.match(/^(\s*)[-*]\s+(.*)/)){const[a,...b]=m[2].split('|');s.rows.push({k:T.n++,sub:!!m[1].length,a:a.trim(),b:b.join('|').trim()})}});
+  return T}
+function secsHTML(T,c){return`<div class="secs">`+T.secs.map(s=>{const it=s.rows.filter(r=>r.a!==undefined),ok=c&&it.length&&it.every(r=>c[r.k]);
+  return`<section class="sec ${ok?'ok':''}"><h3><span>${esc(s.name)}</span><span>${c?it.filter(r=>c[r.k]).length+'/'+it.length:''}</span></h3>`+s.rows.map(r=>r.note!==undefined?`<div class="note">${esc(r.note)}</div>`:
+  `<div class="row ${r.sub?'sub':''} ${c&&c[r.k]?'d':''}" data-k="${r.k}" tabindex="0" role="checkbox" aria-checked="${!!(c&&c[r.k])}"><span class="box"></span><span class="a">${esc(r.a)}</span>${r.b?`<span class="dots"></span><span class="b">${esc(r.b)}</span>`:''}</div>`).join('')+`</section>`}).join('')+`</div>`}
+
+/* ---------- actions ---------- */
+function newFolder(){if(sec=='cl'&&!sel)return alert('Kies eerst General of Airline Specific.');
+  const n=prompt('Naam van de map (bijv. vliegtuig, airline of onderwerp):');if(!n||!n.trim())return;
+  const id=uid();S.nodes.push({id,sec,parent:sel,type:'folder',name:n.trim()});if(sel)S.open[sel]=1;save();render()}
+function upload(){if(sec=='cl'&&!sel)return alert('Kies eerst een map (General of een airline) om de checklist in te plaatsen.');
+  const f=$('#file');f.accept=sec=='cl'?'.md,.markdown,.txt':'application/pdf,.pdf';f.multiple=true;f.value='';f.onchange=async()=>{
+    for(const x of f.files){const nm=x.name.replace(/\.[^.]+$/,'');
+      if(sec=='cl'){const md=await x.text();S.nodes.push({id:uid(),sec,parent:sel,type:'file',name:title(md)==='Naamloze checklist'?nm:title(md),md})}
+      else{if(!/pdf$/i.test(x.name)){alert(x.name+' is geen PDF.');continue}const id=uid();await tx('readwrite',o=>o.put(x,id));S.nodes.push({id,sec,parent:sel,type:'file',name:nm})}}
+    if(sel)S.open[sel]=1;save();render()};f.click()}
+async function del(){const n=get(sel);if(!n||n.lock)return;
+  if(!confirm(`"${n.name}" en alles daarin verwijderen? Dit kan niet ongedaan worden gemaakt.`))return;
+  const ids=[],walk=i=>{ids.push(i);S.nodes.filter(x=>x.parent===i).forEach(x=>walk(x.id))};walk(n.id);
+  for(const i of ids)if(sec=='doc'&&get(i).type=='file')await tx('readwrite',o=>o.delete(i));
+  S.nodes=S.nodes.filter(x=>!ids.includes(x.id));ids.forEach(i=>delete S.checks[i]);
+  sel=n.parent;V={t:'folder',id:sel};save();render()}
+function open(id){const n=get(id);if(n.type=='folder'){S.open[id]=!S.open[id]||V.id!==id?1:0;sel=id;V={t:'folder',id};save()}
+  else{sel=n.parent;V={t:n.sec=='cl'?'cl':'pdf',id}}render()}
+function exportMd(name,md){if(!/^#\s/m.test(md))md='# '+name+'\n'+md;
+  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));
+  a.href=u;a.download=(name.replace(/[^\w.-]+/g,'_').replace(/^_+|_+$/g,'')||'checklist')+'.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function tab(s){sec=s;sel=null;V={t:s=='ofp'?'ofp':'folder',id:null};render()}
+
+/* ---------- OFP (SimBrief) ---------- */
+const OK='jrsim.ofp.v1';let O;try{O=JSON.parse(localStorage.getItem(OK))}catch(e){}O=O||{id:'',data:null,at:null};
+const saveO=()=>{try{localStorage.setItem(OK,JSON.stringify(O))}catch(e){}};
+function ofpView(msg,err){const d=O.data;
+  let h=`<h1>OFP</h1><div class="mu">Toon je laatst gegenereerde SimBrief-plan. Vul je Pilot ID (cijfers) of gebruikersnaam in.</div>
+  <div class="bar2"><input id="oid" placeholder="SimBrief Pilot ID of gebruikersnaam" value="${esc(O.id)}" size="30"><button class="btn pri" id="ofetch">Ophalen</button><a class="btn" href="https://dispatch.simbrief.com/" target="_blank" rel="noopener">Nieuwe OFP maken</a></div>
+  <div class="hint" id="omsg" ${err?'style="color:var(--rd)"':''}>${msg||(O.at?'Laatst opgehaald: '+esc(O.at):'')}</div>`;
+  if(!d)return h+'<div class="empty">Nog geen OFP geladen. Maak eerst een vluchtplan in SimBrief en klik daarna op Ophalen.</div>';
+  const g=d.general||{},o=d.origin||{},de=d.destination||{},a=d.aircraft||{},f=d.fuel||{},u=(d.params||{}).units||'',e=+((d.times||{}).est_time_enroute||0),
+  cell=(l,v)=>`<div class="card" style="cursor:default"><span>${l}</span><b>${esc(v||'–')}</b></div>`,
+  pu=d.files&&d.files.pdf?(d.files.directory||'https://www.simbrief.com/ofp/flightplans/')+d.files.pdf.link:'';
+  return h+`<div class="grid">`+cell('Vlucht',(g.icao_airline||'')+(g.flight_number||''))+cell('Route',(o.icao_code||'')+' → '+(de.icao_code||''))+cell('Toestel',a.icaocode)+cell('Afstand',g.route_distance?g.route_distance+' NM':'')+cell('Vliegtijd',e?Math.floor(e/3600)+':'+String(Math.floor(e%3600/60)).padStart(2,'0'):'')+cell('Ramp fuel',f.plan_ramp?f.plan_ramp+' '+u:'')+`</div>
+  <div class="head" style="margin-top:16px"><div class="mu" style="max-width:70ch">${esc(g.route||'')}</div><div class="sp"></div>${pu?`<a class="btn" href="${esc(pu)}" target="_blank" rel="noopener">PDF openen</a>`:''}</div>
+  <iframe id="ofr" sandbox title="OFP"></iframe>`}
+function bindOfp(){const d=O.data;
+  if(d&&d.text)$('#ofr').srcdoc='<style>body{margin:0;padding:16px;background:#0d1726;color:#dbe5f3;font:13px/1.35 ui-monospace,Consolas,monospace}pre{margin:0}</style>'+d.text.plan_html;
+  const go=async()=>{const id=$('#oid').value.trim();if(!id)return;$('#omsg').textContent='Bezig met ophalen…';
+    try{const r=await fetch('https://www.simbrief.com/api/xml.fetcher.php?'+(/^\d+$/.test(id)?'userid=':'username=')+encodeURIComponent(id)+'&json=1'),j=await r.json();
+      if(!j.fetch||j.fetch.status!=='Success')throw new Error((j.fetch&&j.fetch.status)||'Onbekende fout');
+      const{general,origin,destination,aircraft,fuel,params,times,text,files}=j;
+      O={id,at:new Date().toLocaleString('nl-NL'),data:{general,origin,destination,aircraft,fuel,params,times,text:{plan_html:text&&text.plan_html},files}};saveO();$('#main').innerHTML=ofpView();bindOfp()}
+    catch(x){$('#main').innerHTML=ofpView('Ophalen mislukt: '+x.message+'. Controleer je ID en of je een OFP hebt gegenereerd. '+(O.data?'Je laatst opgeslagen OFP blijft zichtbaar.':''),1);$('#oid').value=id;bindOfp()}};
+  $('#ofetch').onclick=go;$('#oid').onkeydown=e=>{if(e.key=='Enter')go()}}
+
+/* ---------- views ---------- */
+function folderView(){const kk=kids(sec,sel),n=get(sel);
+  let h=`<div class="crumb">${sel?esc(path(sel)):sec=='cl'?'Checklists':'Documentation'}</div><h1>${n?esc(n.name):sec=='cl'?'Checklists':'Documentation'}</h1>
+  <div class="mu">${sec=='cl'?'Kies een checklist om hem af te vinken, of maak er zelf een in de editor.':'Maak mappen per vliegtuig en per documenttype (FCOM, SOP, QRH…) en upload je PDF-bestanden.'}</div>`;
+  if(!kk.length)h+=`<div class="empty">${sec=='cl'&&!sel?'':'Deze map is leeg. Gebruik “Map” om een submap te maken of “Upload” om een bestand toe te voegen.'}</div>`;
+  else h+=`<div class="grid">`+kk.map(k=>`<div class="card" data-id="${k.id}"><b>${k.type=='folder'?'▸ ':''}${esc(k.name)}</b><span>${k.type=='folder'?kids(sec,k.id).length+' items':sec=='cl'?'Interactieve checklist':'PDF-document'}</span></div>`).join('')+`</div>`;
+  return h}
+function clView(){const n=get(V.id),T=parse(n.md),c=S.checks[n.id]||(S.checks[n.id]={}),d=Object.values(c).filter(Boolean).length,pct=T.n?Math.round(d/T.n*100):0;
+  return`<div class="crumb">${esc(path(n.parent))}</div><div class="head"><div><h1>${esc(n.name)}</h1><div class="mu">${d} van ${T.n} items afgevinkt (${pct}%)</div></div><div class="sp"></div>
+  <div class="bar"><i style="width:${pct}%"></i></div><button class="btn" id="reset">Reset</button><button class="btn" id="edit">Bewerken</button><button class="btn" id="xmd">Exporteer .md</button><button class="btn" onclick="print()">Print</button></div>
+  ${T.n&&d==T.n?'<div class="done">Alle items afgevinkt.</div>':''}`+secsHTML(T,c)}
+async function pdfView(){const n=get(V.id);let b;try{b=await tx('readonly',o=>o.get(n.id))}catch(e){}
+  if(url)URL.revokeObjectURL(url);if(!b)return`<h1>${esc(n.name)}</h1><div class="empty">Dit bestand staat niet meer in de browseropslag. Upload het opnieuw.</div>`;
+  url=URL.createObjectURL(b);return`<div class="crumb">${esc(path(n.parent))}</div><div class="head"><h1>${esc(n.name)}</h1><div class="sp"></div><a class="btn" href="${url}" target="_blank" rel="noopener">Open in nieuw tabblad</a><a class="btn" href="${url}" download="${esc(n.name)}.pdf">Download</a></div><iframe src="${url}" title="${esc(n.name)}"></iframe>`}
+function editView(){const n=V.id&&get(V.id),opts=S.nodes.filter(x=>x.sec=='cl'&&x.type=='folder').map(x=>`<option value="${x.id}" ${(n?n.parent:sel)===x.id?'selected':''}>${esc(path(x.id))}</option>`).join('');
+  const tpl=`# Naam van de checklist\n## BEFORE START\n- PARKING BRAKE | SET\n- BEACON | ON\n> Optionele opmerking\n## BEFORE TAKEOFF\n- FLAPS | SET\n  - Sub-item (ingesprongen)\n`;
+  return`<div class="ed"><h1>${n?'Checklist bewerken':'Checklist-editor'}</h1>
+  <p class="hint"><code># Titel</code> · <code>## Sectie</code> · <code>- ITEM | RESPONSE</code> · <code>&gt; opmerking</code> · twee spaties + <code>-</code> voor een sub-item. Upload een .md-bestand of typ direct.</p>
+  <div class="bar2"><input id="en" placeholder="Naam (leeg = titel uit bestand)" value="${n?esc(n.name):''}" size="28"><select id="ef"><option value="">Kies map…</option>${opts}</select>
+  <button class="btn" id="eu">Upload .md</button><button class="btn" id="ex">Exporteer .md</button><button class="btn pri" id="es">Opslaan</button><button class="btn" id="ec">Annuleren</button></div>
+  <div class="split"><textarea id="md" spellcheck="false">${esc(n?n.md:tpl)}</textarea><div id="pv"></div></div></div>`}
+function pv(){const T=parse($('#md').value);$('#pv').innerHTML=T.n?secsHTML(T,null):'<div class="empty">Voorbeeld verschijnt hier zodra je items toevoegt.</div>'}
+function bindEdit(){const n=V.id&&get(V.id);pv();$('#md').oninput=pv;
+  $('#eu').onclick=()=>{const f=$('#file');f.accept='.md,.markdown,.txt';f.multiple=false;f.value='';f.onchange=async()=>{if(f.files[0]){$('#md').value=await f.files[0].text();if(!$('#en').value)$('#en').value=title($('#md').value);pv()}};f.click()};
+  $('#ex').onclick=()=>exportMd($('#en').value.trim()||title($('#md').value),$('#md').value);
+  $('#ec').onclick=()=>{V=n?{t:'cl',id:n.id}:{t:'folder',id:sel};render()};
+  $('#es').onclick=()=>{const md=$('#md').value,f=$('#ef').value,nm=$('#en').value.trim()||title(md);
+    if(!f)return alert('Kies een map waarin de checklist moet komen.');if(!parse(md).n)return alert('De checklist bevat nog geen items. Gebruik regels als "- ITEM | RESPONSE".');
+    if(n){n.md=md;n.name=nm;n.parent=f;delete S.checks[n.id];V={t:'cl',id:n.id}}else{const id=uid();S.nodes.push({id,sec:'cl',parent:f,type:'file',name:nm,md});V={t:'cl',id}}
+    sel=f;S.open[f]=1;save();render()}}
+
+/* ---------- render ---------- */
+function treeHTML(s,p,d){return kids(s,p).map(n=>{const f=n.type=='folder',o=S.open[n.id];
+  return`<div class="ti ${f?'f':''} ${V.id==n.id&&V.t!='folder'?'on':''} ${sel==n.id?'sel':''}" style="padding-left:${10+d*16}px" data-id="${n.id}" tabindex="0"><span class="ic">${f?(o?'▾':'▸'):sec=='cl'?'☑':'▤'}</span><span>${esc(n.name)}</span></div>`+(f&&o?treeHTML(s,n.id,d+1):'')}).join('')}
+async function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.sec==sec));
+  document.body.classList.toggle('ofp',sec=='ofp');
+  if(sec=='ofp'){$('#main').innerHTML=ofpView();bindOfp();return}
+  const n=get(sel);
+  $('#tb').innerHTML=`<div class="cur">${n?esc(path(sel)):'Geen map geselecteerd'}</div><button class="btn" id="bf">+ Map</button><button class="btn" id="bu">Upload</button>${sec=='cl'?'<button class="btn" id="be">Editor</button>':''}<button class="btn dan" id="bd" ${n&&!n.lock?'':'disabled style="opacity:.4"'}>Verwijder</button>`;
+  $('#tree').innerHTML=treeHTML(sec,null,0)||'<div class="mu" style="padding:12px">Nog geen mappen. Klik op “+ Map”.</div>';
+  $('#bf').onclick=newFolder;$('#bu').onclick=upload;$('#bd').onclick=del;if(sec=='cl')$('#be').onclick=()=>{V={t:'edit',id:null};render()};
+  const m=$('#main');
+  if(V.t=='folder')m.innerHTML=folderView();
+  else if(V.t=='cl'){m.innerHTML=clView();$('#reset').onclick=()=>{if(confirm('Alle vinkjes van deze checklist wissen?')){S.checks[V.id]={};save();render()}};$('#edit').onclick=()=>{V.t='edit';render()};$('#xmd').onclick=()=>exportMd(get(V.id).name,get(V.id).md)}
+  else if(V.t=='pdf')m.innerHTML=await pdfView();
+  else{m.innerHTML=editView();bindEdit()}}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const nb=e.target.closest('nav button');if(nb)return tab(nb.dataset.sec);
+  const t=e.target.closest('.ti,.card');if(t)return open(t.dataset.id);
+  const r=e.target.closest('.row');if(r&&V.t=='cl'){const c=S.checks[V.id],k=r.dataset.k;c[k]=!c[k];save();$('#main').innerHTML=clView();$('#reset').onclick=()=>{if(confirm('Alle vinkjes van deze checklist wissen?')){S.checks[V.id]={};save();render()}};$('#edit').onclick=()=>{V.t='edit';render()};$('#xmd').onclick=()=>exportMd(get(V.id).name,get(V.id).md)}});
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('.row,.ti')&&e.target.tagName!='TEXTAREA'){e.preventDefault();e.target.click()}});
+render();
+</script>
+</body>
+</html>
