@@ -920,7 +920,7 @@ function chView(){const as=wxAps(),ic=WX.ap&&as.includes(WX.ap)?WX.ap:as[0]||nul
   ${body}`}
 function bindCh(){const re=()=>{$('#main').innerHTML=chView();bindCh()};
   document.querySelectorAll('.srcb[data-src]').forEach(b=>b.onclick=()=>{ST.src=b.dataset.src;saveS();re()});
-  $('#navapp').onclick=e=>{if(!/Android/i.test(navigator.userAgent)){e.preventDefault();window.open((ST.ch.navweb||'https://charts.navigraph.com/flights/current').replace(/\{ICAO\}/gi,WX.ap||''),'_blank')}};}
+  $('#navapp').onclick=e=>{e.preventDefault();const andr=/Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Linux/i.test(navigator.platform||navigator.userAgent));if(andr)location.href=ST.ch.navapp||NAVAPP;else window.open((ST.ch.navweb||'https://charts.navigraph.com/flights/current').replace(/\{ICAO\}/gi,WX.ap||''),'_blank')};}
 
 /* ---------- GSX ---------- */
 function gsxView(){const u=ST.gsx,loc=/\/\/(localhost|127\.|\[::1\])/i.test(u),mixed=u&&/^http:/i.test(u)&&location.protocol=='https:';return`<h1>GSX</h1><div class="mu">Enter the address of your GSX remote page (http://&lt;address&gt;/).</div>
@@ -1156,6 +1156,5 @@ if(ST.lang!='en')xl(document.body);
 </script>
 </body>
 </html>
-
 
 
