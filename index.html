@@ -148,6 +148,11 @@ body.dragging{cursor:grabbing}.ti.drop,.card.drop{outline:2px dashed var(--gr);o
 .npn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.npn button{height:46px;font-size:16px}
 body.stream .sens{filter:blur(9px);user-select:none;pointer-events:none}
 #strm{white-space:nowrap;flex:none}#strm.rec{background:var(--rd);border-color:var(--rd);color:#fff;font-weight:700}
+.ogr{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}@media(max-width:1000px){.ogr{grid-template-columns:1fr}}
+.og{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:12px 14px}.og h4{margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--am)}
+.og .kp.ka{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.og .card{background:transparent;padding:8px 10px}
+.lbw{overflow-x:auto;margin-top:12px}.lbt{width:100%;border-collapse:collapse;font-size:13px;min-width:1000px}.lbt th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);padding:6px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}.lbt td{padding:7px 8px;border-bottom:1px solid var(--ln);vertical-align:top}.lbt .ft{cursor:pointer;white-space:nowrap}.lbt .ft.sg{color:var(--mu);font-style:italic}.lbt .tm{white-space:nowrap}
+.lbf{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:10px}.lbf label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu)}
 footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);background:var(--p1);border-top:1px solid var(--ln)}
 @media(max-width:800px){#app{flex-direction:column}aside{width:100%;max-height:38vh}.split{grid-template-columns:1fr}main{padding:16px}.brand small,.sim{display:none}textarea{height:300px}}
 @media print{header,aside,footer,.head .btn{display:none}body{background:#fff}}
@@ -156,7 +161,7 @@ footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);ba
 <body>
 <header>
   <div class="brand" id="brand" style="cursor:pointer">JR Sim Solutions <small>Flight Deck EFB</small></div>
-  <nav><button data-sec="home">Home</button><button data-sec="cl">Checklists</button><button data-sec="doc">Documentation</button><button data-sec="ofp">OFP</button><button data-sec="wx">Weather</button><button data-sec="ch">Charts</button><button data-sec="notif">Notifications</button><button data-sec="acars">ACARS</button><button data-sec="gsx">GSX</button><button data-sec="pad">Scratchpad</button></nav>
+  <nav><button data-sec="home">Home</button><button data-sec="cl">Checklists</button><button data-sec="doc">Documentation</button><button data-sec="ofp">OFP</button><button data-sec="wx">Weather</button><button data-sec="ch">Charts</button><button data-sec="notif">Notifications</button><button data-sec="acars">ACARS</button><button data-sec="logbook">Logbook</button><button data-sec="gsx">GSX</button><button data-sec="pad">Scratchpad</button></nav>
   <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="strm" title="Streamer mode: hide private data">Streamer</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
 </header>
 <div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
@@ -560,6 +565,28 @@ SimBrief (OFP) · {0} unavailable¦SimBrief (OFP) · {0} niet beschikbaar¦SimBr
 Reset everything? All checklists, folders, uploaded PDFs and settings will be deleted.¦Alles resetten? Alle checklists, mappen, geüploade PDF's en instellingen worden verwijderd.¦Alles zurücksetzen? Alle Checklisten, Ordner, hochgeladenen PDFs und Einstellungen werden gelöscht.¦Tout réinitialiser ? Toutes les checklists, dossiers, PDF téléversés et paramètres seront supprimés.¦¿Restablecer todo? Se eliminarán todas las listas, carpetas, PDF subidos y ajustes.¦Redefinir tudo? Todas as checklists, pastas, PDFs carregados e configurações serão excluídos.
 Backup restored.¦Back-up hersteld.¦Backup wiederhergestellt.¦Sauvegarde restaurée.¦Copia restaurada.¦Backup restaurado.
 Invalid backup file.¦Ongeldig back-upbestand.¦Ungültige Backup-Datei.¦Fichier de sauvegarde invalide.¦Archivo de copia no válido.¦Arquivo de backup inválido.
+GSX opens in a new tab: your browser does not allow showing an http page inside this https page.¦GSX opent in een nieuw tabblad: je browser staat niet toe dat een http-pagina binnen deze https-pagina wordt getoond.¦GSX öffnet sich in einem neuen Tab: Dein Browser erlaubt keine http-Seite innerhalb dieser https-Seite.¦GSX s’ouvre dans un nouvel onglet : votre navigateur n’autorise pas l’affichage d’une page http dans cette page https.¦GSX se abre en una pestaña nueva: tu navegador no permite mostrar una página http dentro de esta página https.¦O GSX abre em uma nova aba: seu navegador não permite exibir uma página http dentro desta página https.
+Logbook¦Logboek¦Logbuch¦Carnet de vol¦Libro de vuelos¦Diário de bordo
+Your flown flights¦Je gevlogen vluchten¦Deine geflogenen Flüge¦Vos vols effectués¦Tus vuelos realizados¦Seus voos realizados
+Your flown flights. Save your latest SimBrief flight or add a flight yourself.¦Je gevlogen vluchten. Sla je laatste SimBrief-vlucht op of voeg zelf een vlucht toe.¦Deine geflogenen Flüge. Speichere deinen letzten SimBrief-Flug oder füge selbst einen hinzu.¦Vos vols effectués. Enregistrez votre dernier vol SimBrief ou ajoutez-en un vous-même.¦Tus vuelos realizados. Guarda tu último vuelo de SimBrief o añade uno tú mismo.¦Seus voos realizados. Salve seu último voo do SimBrief ou adicione um você mesmo.
+Save OFP to logbook¦OFP opslaan in logboek¦OFP im Logbuch speichern¦Enregistrer l’OFP au carnet¦Guardar OFP en el libro¦Salvar OFP no diário
+Add flight¦Vlucht toevoegen¦Flug hinzufügen¦Ajouter un vol¦Añadir vuelo¦Adicionar voo
+Edit flight¦Vlucht bewerken¦Flug bearbeiten¦Modifier le vol¦Editar vuelo¦Editar voo
+flights¦vluchten¦Flüge¦vols¦vuelos¦voos
+Export CSV¦CSV exporteren¦CSV exportieren¦Exporter en CSV¦Exportar CSV¦Exportar CSV
+Edit¦Bewerken¦Bearbeiten¦Modifier¦Editar¦Editar
+No flights logged yet.¦Nog geen vluchten gelogd.¦Noch keine Flüge erfasst.¦Aucun vol enregistré.¦Aún no hay vuelos registrados.¦Nenhum voo registrado ainda.
+Delete this flight?¦Deze vlucht verwijderen?¦Diesen Flug löschen?¦Supprimer ce vol ?¦¿Eliminar este vuelo?¦Excluir este voo?
+Enter a flight number or callsign.¦Voer een vluchtnummer of callsign in.¦Gib eine Flugnummer oder ein Rufzeichen ein.¦Saisissez un numéro de vol ou un indicatif.¦Introduce un número de vuelo o indicativo.¦Digite um número de voo ou indicativo.
+Arrival must be after departure.¦Aankomst moet na vertrek liggen.¦Die Ankunft muss nach dem Abflug liegen.¦L’arrivée doit être après le départ.¦La llegada debe ser posterior a la salida.¦A chegada deve ser após a partida.
+This flight is already in the logbook. Add it again?¦Deze vlucht staat al in het logboek. Opnieuw toevoegen?¦Dieser Flug ist bereits im Logbuch. Erneut hinzufügen?¦Ce vol est déjà dans le carnet. L’ajouter à nouveau ?¦Este vuelo ya está en el libro. ¿Añadirlo de nuevo?¦Este voo já está no diário. Adicionar novamente?
+Suggested: arrival − departure. Click to accept, double-click to enter manually.¦Voorstel: aankomst − vertrek. Klik om te accepteren, dubbelklik om zelf in te vullen.¦Vorschlag: Ankunft − Abflug. Klicken zum Übernehmen, Doppelklick zur manuellen Eingabe.¦Suggestion : arrivée − départ. Cliquez pour accepter, double-cliquez pour saisir.¦Sugerencia: llegada − salida. Clic para aceptar, doble clic para introducirlo.¦Sugestão: chegada − partida. Clique para aceitar, clique duplo para digitar.
+Setup for the vPilot plugin is in Settings.¦De setup voor de vPilot-plugin staat bij Instellingen.¦Die Einrichtung für das vPilot-Plugin ist in den Einstellungen.¦La configuration du plugin vPilot est dans les Paramètres.¦La configuración del plugin de vPilot está en Ajustes.¦A configuração do plugin do vPilot está em Configurações.
+Not set up yet. Set a topic in Settings.¦Nog niet ingesteld. Stel een topic in bij Instellingen.¦Noch nicht eingerichtet. Lege ein Topic in den Einstellungen fest.¦Pas encore configuré. Définissez un topic dans les Paramètres.¦Aún sin configurar. Define un topic en Ajustes.¦Ainda não configurado. Defina um tópico em Configurações.
+Notifications (vPilot)¦Meldingen (vPilot)¦Benachrichtigungen (vPilot)¦Notifications (vPilot)¦Notificaciones (vPilot)¦Notificações (vPilot)
+Weights¦Gewichten¦Gewichte¦Masses¦Pesos¦Pesos
+Fuel¦Brandstof¦Treibstoff¦Carburant¦Combustible¦Combustível
+Conditions¦Omstandigheden¦Bedingungen¦Conditions¦Condiciones¦Condições
 Shows your latest generated SimBrief plan. Set your SimBrief ID in Settings.¦Toont je laatst gemaakte SimBrief-plan. Stel je SimBrief-ID in bij Instellingen.¦Zeigt deinen zuletzt erstellten SimBrief-Plan. Lege deine SimBrief-ID in den Einstellungen fest.¦Affiche votre dernier plan SimBrief. Définissez votre ID SimBrief dans les Paramètres.¦Muestra tu último plan de SimBrief. Define tu ID de SimBrief en Ajustes.¦Mostra seu último plano do SimBrief. Defina seu ID do SimBrief em Configurações.
 No GSX address set yet. Enter it in Settings.¦Nog geen GSX-adres ingesteld. Voer het in bij Instellingen.¦Noch keine GSX-Adresse festgelegt. Gib sie in den Einstellungen ein.¦Aucune adresse GSX définie. Saisissez-la dans les Paramètres.¦Aún no hay dirección de GSX. Introdúcela en Ajustes.¦Nenhum endereço GSX definido. Digite-o em Configurações.
 GSX remote address¦GSX-remote-adres¦GSX-Remote-Adresse¦Adresse GSX distante¦Dirección remota de GSX¦Endereço remoto do GSX
@@ -716,7 +743,7 @@ const db=new Promise(r=>{const q=indexedDB.open('jrsim-hub',1);q.onupgradeneeded
 const tx=async(m,f)=>{const d=await db;return new Promise((res,rej)=>{const t=d.transaction('pdf',m),o=f(t.objectStore('pdf'));t.oncomplete=()=>res(o.result);t.onerror=()=>rej(t.error)})};
 
 /* ---------- state ---------- */
-let sec='home',sel=null,V={t:'home',id:null},url=null;const NT=['home','ofp','wx','set','ch','gsx','pad','acars','notif'];
+let sec='home',sel=null,V={t:'home',id:null},url=null;const NT=['home','ofp','wx','set','ch','gsx','pad','acars','notif','logbook'];
 const get=id=>S.nodes.find(n=>n.id===id);
 const logoOf=n=>{for(let x=n,i=0;x&&i<12;x=get(x.parent),i++)if(x.logo)return{src:x.logo,own:x===n};return null};
 const lgi=n=>{const L=logoOf(n);return L?`<img class="lgi ${L.own?'':'inh'}" src="${L.src}" alt="">`:''};
@@ -849,9 +876,8 @@ function ofpView(msg,err){const d=O.data,un=d&&d.params&&d.params.units?(/^K/i.t
   wind=g.avg_wind_dir!==undefined&&g.avg_wind_spd!==undefined?String(g.avg_wind_dir).padStart(3,'0')+'/'+g.avg_wind_spd+' kt':g.avg_wind_comp!==undefined?sg(g.avg_wind_comp)+' kt':'',
   fu=d.fuel||{},cell=(l,v)=>`<div class="card" style="cursor:default"><span>${l}</span><b>${esc(v||'–')}</b></div>`,
   pu=d.files&&d.files.pdf?(d.files.directory||'https://www.simbrief.com/ofp/flightplans/')+d.files.pdf.link:'';
-  return h+`<div class="kp c6">`+cell('Flight',(g.icao_airline||'')+(g.flight_number||''))+cell('Callsign',(d.atc&&d.atc.callsign)||g.callsign)+cell('Route',(o.icao_code||'')+' → '+(de.icao_code||''))+cell('Aircraft',(a.icaocode||'')+(a.reg?' ('+a.reg+')':''))+cell('Distance',num(g.route_distance,' NM'))+cell('Flight Time',e?Math.floor(e/3600)+':'+String(Math.floor(e%3600/60)).padStart(2,'0'):'')+`</div>
-  <div class="kp c7">`+cell('Cost Index',g.costindex)+cell('AVG Wind',wind)+cell('AVG ISA',g.avg_temp_dev!==undefined?sg(g.avg_temp_dev)+'°C':'')+cell('Estimated TOW',num(w.est_tow,' '+un))+cell('Estimated LAW',num(w.est_ldw,' '+un))+cell('Estimated ZFW',num(w.est_zfw,' '+un))+cell('Cruise Level (Initial)',g.initial_altitude?'FL'+Math.round(g.initial_altitude/100):'')+`</div>
-  <div class="kp c4">`+cell('Block Fuel',num(fu.plan_ramp,' '+un))+cell('PAX',w.pax_count!==undefined?String(w.pax_count):'')+cell('BAX (Bag/Cargo)',w.bag_count!==undefined||w.cargo!==undefined?(w.bag_count!==undefined?w.bag_count:'–')+' / '+(num(w.cargo!==undefined?w.cargo:w.freight_added,' '+un)||'–'):'')+cell('Payload',num(w.payload,' '+un))+`</div>
+  const grp=(ti,cells)=>`<div class="og"><h4>${ti}</h4><div class="kp ka">${cells}</div></div>`;
+  return h+`<div class="ogr">`+grp('Flight',cell('Flight',(g.icao_airline||'')+(g.flight_number||''))+cell('Callsign',(d.atc&&d.atc.callsign)||g.callsign)+cell('Route',(o.icao_code||'')+' → '+(de.icao_code||''))+cell('Aircraft',(a.icaocode||'')+(a.reg?' ('+a.reg+')':''))+cell('Distance',num(g.route_distance,' NM'))+cell('Flight Time',e?Math.floor(e/3600)+':'+String(Math.floor(e%3600/60)).padStart(2,'0'):''))+grp('Conditions',cell('Cost Index',g.costindex)+cell('Cruise Level (Initial)',g.initial_altitude?'FL'+Math.round(g.initial_altitude/100):'')+cell('AVG Wind',wind)+cell('AVG ISA',g.avg_temp_dev!==undefined?sg(g.avg_temp_dev)+'°C':''))+grp('Weights',cell('Estimated TOW',num(w.est_tow,' '+un))+cell('Estimated LAW',num(w.est_ldw,' '+un))+cell('Estimated ZFW',num(w.est_zfw,' '+un))+cell('Payload',num(w.payload,' '+un))+cell('PAX',w.pax_count!==undefined?String(w.pax_count):'')+cell('BAX (Bag/Cargo)',w.bag_count!==undefined||w.cargo!==undefined?(w.bag_count!==undefined?w.bag_count:'–')+' / '+(num(w.cargo!==undefined?w.cargo:w.freight_added,' '+un)||'–'):''))+grp('Fuel',[['Block Fuel',fu.plan_ramp],['Taxi',fu.taxi],['Trip',fu.enroute_burn],['Contingency',fu.contingency],['Alternate',fu.alternate_burn],['Reserve',fu.reserve]].filter(x=>x[1]!==undefined&&x[1]!==''&&!isNaN(+x[1])).map(x=>cell(x[0],num(x[1],' '+un))).join('')||cell('Block Fuel',num(fu.plan_ramp,' '+un)))+`</div>
   <div class="head" style="margin-top:16px"><div class="mu" style="max-width:70ch">${esc(g.route||'')}</div><div class="sp"></div>${pu?`<a class="btn" href="${esc(pu)}" target="_blank" rel="noopener">SimBrief PDF</a>`:''}<button class="btn" id="dpf">Download PDF</button><button class="btn" id="dtx">Download .txt</button><button class="btn" id="dht">Download .html</button></div>
   <iframe id="ofr" sandbox title="OFP"></iframe>`}
 const JP='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';let jsP;
@@ -908,6 +934,59 @@ function bindFuel(d){const nl=d.navlog||[];if(!nl.length)return;const np=$('#np'
   if(!window.__fk){window.__fk=1;document.addEventListener('keydown',e=>{if(sec!='ofp'||OV!='fuel'||FSEL===null||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;
     const m=/^\d$/.test(e.key)?e.key:e.key=='Backspace'?'⌫':e.key=='Enter'?'n':e.key=='Escape'?'x':null;if(m&&window.__fkf){e.preventDefault();window.__fkf(m)}})}
   window.__fkf=key}
+
+
+/* ---------- Logbook ---------- */
+const LBK='jrsim.logbook';let LB=[];try{LB=JSON.parse(localStorage.getItem(LBK)||'[]')}catch(e){}if(!Array.isArray(LB))LB=[];
+const saveLb=()=>{try{localStorage.setItem(LBK,JSON.stringify(LB))}catch(e){}};
+const p2=n=>String(n).padStart(2,'0');
+const fmtT=ms=>{if(!ms)return'';const d=new Date(ms);return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+' '+p2(d.getHours())+':'+p2(d.getMinutes())+' ('+p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())+'Z)'};
+const fmtH=m=>m==null||isNaN(m)?'':Math.floor(m/60)+':'+p2(Math.round(m%60));
+const lbSug=e=>e.t1&&e.t2&&e.t2>e.t1?Math.round((e.t2-e.t1)/60000):null;
+const lbFt=e=>e.ft!=null?e.ft:lbSug(e);
+const parseH=v=>{v=String(v||'').trim();let m=v.match(/^(\d+):(\d{1,2})$/);if(m)return +m[1]*60+ +m[2];m=v.match(/^(\d+)$/);return m?+m[1]:null};
+const isoD=ms=>ms?new Date(ms).toISOString().slice(0,10):'',isoT=ms=>ms?new Date(ms).toISOString().slice(11,16):'';
+const toMs=(d,t)=>d&&t?Date.parse(d+'T'+t+':00Z'):null;
+let LBE=null;
+function lbFromOfp(){const d=O.data;if(!d)return null;const g=d.general||{},tm=d.times||{},n=k=>+tm[k]>0?+tm[k]*1000:null;
+  return{id:null,fn:(g.icao_airline||'')+(g.flight_number||''),cs:(d.atc&&d.atc.callsign)||g.callsign||'',ac:(d.aircraft||{}).icaocode||'',reg:(d.aircraft||{}).reg||'',from:(d.origin||{}).icao_code||'',to:(d.destination||{}).icao_code||'',t1:n('sched_out')||n('est_out'),t2:n('sched_in')||n('est_in'),ft:null,dist:g.route_distance!==undefined&&g.route_distance!==''?Math.round(+g.route_distance):'',rem:''}}
+function lbView(){const L=[...LB].sort((a,b)=>(b.t1||0)-(a.t1||0)),tot=L.reduce((x,e)=>x+(lbFt(e)||0),0),dist=L.reduce((x,e)=>x+(+e.dist||0),0);
+  const F=LBE,f=F?`<div class="hc" style="margin-top:12px"><h2 style="margin:0">${F.id?'Edit flight':'Add flight'}</h2><div class="lbf">
+   <label>Flight Number<input id="lf_fn" value="${esc(F.fn)}"></label><label>Callsign<input id="lf_cs" value="${esc(F.cs)}"></label><label>Aircraft Type<input id="lf_ac" maxlength="4" value="${esc(F.ac)}"></label><label>Registration<input id="lf_reg" value="${esc(F.reg)}"></label>
+   <label>Departure<input id="lf_from" maxlength="4" value="${esc(F.from)}"></label><label>Arrival<input id="lf_to" maxlength="4" value="${esc(F.to)}"></label>
+   <label>Departure date (Zulu)<input type="date" id="lf_d1" value="${isoD(F.t1)||isoD(Date.now())}"></label><label>Departure time (Zulu)<input type="time" id="lf_t1" value="${isoT(F.t1)}"></label>
+   <label>Arrival date (Zulu)<input type="date" id="lf_d2" value="${isoD(F.t2)||isoD(F.t1)}"></label><label>Arrival time (Zulu)<input type="time" id="lf_t2" value="${isoT(F.t2)}"></label>
+   <label>Flight Time (h:mm)<input id="lf_ft" readonly title="Suggested: arrival − departure. Click to accept, double-click to enter manually." value="${F.ft!=null?fmtH(F.ft):''}"></label><label>Distance (NM)<input id="lf_dist" type="number" min="0" value="${esc(F.dist)}"></label>
+   <label style="grid-column:1/-1">Remarks<textarea id="lf_rem" rows="2">${esc(F.rem)}</textarea></label></div>
+   <div class="bar2" style="margin:10px 0 0"><button class="btn pri" id="lfs">Save</button><button class="btn" id="lfc">Cancel</button><span class="mu" id="lfm"></span></div></div>`:'';
+  return`<h1>Logbook</h1><div class="mu">Your flown flights. Save your latest SimBrief flight or add a flight yourself.</div>
+  <div class="bar2"><button class="btn grn" id="lbo">Save OFP to logbook</button><button class="btn pri" id="lba">Add flight</button><span style="flex:1"></span><span class="mu">${L.length} ${t('flights')} · ${fmtH(tot)||'0:00'} h · ${dist.toLocaleString('en-GB')} NM</span><button class="btn" id="lbx">Export CSV</button></div>${f}
+  ${L.length?`<div class="lbw"><table class="lbt"><thead><tr><th>Flight Number</th><th>Callsign</th><th>Aircraft Type</th><th>Registration</th><th>Departure</th><th>Arrival</th><th>Departure Time</th><th>Arrival Time</th><th>Flight Time</th><th>Distance</th><th>Remarks</th><th></th></tr></thead><tbody>${L.map(e=>{const ft=lbFt(e);return`<tr data-id="${e.id}"><td><b>${esc(e.fn)}</b></td><td>${esc(e.cs)}</td><td>${esc(e.ac)}</td><td>${esc(e.reg)}</td><td>${esc(e.from)}</td><td>${esc(e.to)}</td><td class="tm">${esc(fmtT(e.t1))}</td><td class="tm">${esc(fmtT(e.t2))}</td><td class="ft ${e.ft==null?'sg':''}" data-ft="${e.id}" title="Suggested: arrival − departure. Click to accept, double-click to enter manually.">${ft!=null?fmtH(ft):'–'}</td><td>${e.dist!==''&&e.dist!=null?esc(e.dist)+' NM':''}</td><td>${esc(e.rem)}</td><td style="white-space:nowrap"><button class="mini" data-le="${e.id}">Edit</button> <button class="mini" data-ld="${e.id}">✕</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">No flights logged yet.</div>'}`}
+function lbOpen(e){LBE=e;$('#main').innerHTML=lbView();bindLb();const f=$('#lf_fn');if(f)f.scrollIntoView({block:'center'})}
+function bindLb(){
+  $('#lba').onclick=()=>lbOpen({id:null,fn:'',cs:'',ac:'',reg:'',from:'',to:'',t1:null,t2:null,ft:null,dist:'',rem:''});
+  $('#lbo').onclick=()=>{const e=lbFromOfp();if(!e)return alert(t('No OFP loaded yet. Click “Refresh OFP” at the top.'));lbOpen(e)};
+  $('#lbx').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';dl('logbook.csv','﻿'+['Flight Number','Callsign','Aircraft Type','Registration','Departure','Arrival','Departure Time','Arrival Time','Flight Time','Distance','Remarks'].join(',')+'\r\n'+[...LB].sort((a,b)=>(a.t1||0)-(b.t1||0)).map(e=>[e.fn,e.cs,e.ac,e.reg,e.from,e.to,fmtT(e.t1),fmtT(e.t2),fmtH(lbFt(e)),e.dist,e.rem].map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8')};
+  document.querySelectorAll('[data-le]').forEach(b=>b.onclick=()=>lbOpen({...LB.find(e=>e.id==b.dataset.le)}));
+  document.querySelectorAll('[data-ld]').forEach(b=>b.onclick=()=>{if(confirm(t('Delete this flight?'))){LB=LB.filter(e=>e.id!=b.dataset.ld);saveLb();$('#main').innerHTML=lbView();bindLb()}});
+  document.querySelectorAll('[data-ft]').forEach(c=>{let tm=0;const e=()=>LB.find(x=>x.id==c.dataset.ft);
+    c.onclick=()=>{clearTimeout(tm);tm=setTimeout(()=>{const x=e(),sg=lbSug(x);if(x.ft==null&&sg!=null){x.ft=sg;saveLb();c.textContent=fmtH(sg);c.classList.remove('sg')}},250)};
+    c.ondblclick=()=>{clearTimeout(tm);const x=e(),i=document.createElement('input');i.value=fmtH(lbFt(x))||'';i.size=6;c.textContent='';c.append(i);i.focus();i.select();
+      const done=ok=>{if(ok){const m=parseH(i.value);if(m!=null){x.ft=m;saveLb()}}$('#main').innerHTML=lbView();bindLb()};i.onkeydown=ev=>{if(ev.key=='Enter')done(1);if(ev.key=='Escape')done(0)};i.onblur=()=>done(1);i.onclick=ev=>ev.stopPropagation()}});
+  if(!LBE)return;
+  const ft=$('#lf_ft'),cur=()=>({t1:toMs($('#lf_d1').value,$('#lf_t1').value),t2:toMs($('#lf_d2').value,$('#lf_t2').value)});
+  const sug=()=>lbSug(cur());
+  ft.placeholder=fmtH(sug())||'';ft.onclick=()=>{if(ft.readOnly&&!ft.value){const s=sug();if(s!=null)ft.value=fmtH(s);LBE.ft=s}};
+  ft.ondblclick=()=>{ft.readOnly=false;ft.focus();ft.select()};
+  ['#lf_d1','#lf_t1','#lf_d2','#lf_t2'].forEach(i=>$(i).onchange=()=>{ft.placeholder=fmtH(sug())||'';if(LBE.ft==null&&ft.readOnly)ft.value=''});
+  $('#lf_t1').onchange=()=>{if(!$('#lf_d2').value)$('#lf_d2').value=$('#lf_d1').value;ft.placeholder=fmtH(sug())||''};
+  $('#lfc').onclick=()=>{LBE=null;$('#main').innerHTML=lbView();bindLb()};
+  $('#lfs').onclick=()=>{const v=i=>$(i).value.trim(),c=cur(),m=parseH(ft.value);
+    if(!v('#lf_fn')&&!v('#lf_cs'))return $('#lfm').textContent=t('Enter a flight number or callsign.');
+    const e={id:LBE.id||('f'+Date.now()),fn:v('#lf_fn').toUpperCase(),cs:v('#lf_cs').toUpperCase(),ac:v('#lf_ac').toUpperCase(),reg:v('#lf_reg').toUpperCase(),from:v('#lf_from').toUpperCase(),to:v('#lf_to').toUpperCase(),t1:c.t1,t2:c.t2,ft:ft.value.trim()?m:null,dist:v('#lf_dist')===''?'':+v('#lf_dist'),rem:v('#lf_rem')};
+    if(c.t1&&c.t2&&c.t2<=c.t1)return $('#lfm').textContent=t('Arrival must be after departure.');
+    if(!LBE.id&&LB.some(x=>x.fn==e.fn&&x.t1&&x.t1==e.t1)&&!confirm(t('This flight is already in the logbook. Add it again?')))return;
+    const k=LB.findIndex(x=>x.id==e.id);if(k>=0)LB[k]=e;else LB.push(e);saveLb();LBE=null;alog('logbook','Saved flight '+(e.fn||e.cs));$('#main').innerHTML=lbView();bindLb()}}
 
 /* ---------- Weather ---------- */
 let W;try{W=JSON.parse(localStorage.getItem('jrsim.wx.v2'))}catch(e){}if(W&&!W.aps)W=null;
@@ -979,9 +1058,10 @@ function setView(){return`<h1>Settings</h1><div class="mu">Preferences are store
   <div class="wc"><h3><span>Language</span></h3><div class="sb"><label>Interface language<select id="slang">${LANGS.map(l=>`<option value="${l[0]}" ${ST.lang==l[0]?'selected':''}>${l[1]}</option>`).join('')}</select></label><div class="hint">Language changes apply after the page reloads.</div></div></div>
   <div class="wc"><h3><span>Live weather network</span></h3><div class="sb"><label>Source for live METAR and ATIS<select id="snet"><option value="vatsim">VATSIM</option><option value="ivao">IVAO</option></select></label></div></div>
   <div class="wc"><h3><span>Data</span></h3><div class="sb"><div class="hint">Backups include checklists, folders, progress and settings. Uploaded PDFs are not included.</div><div class="bar2" style="margin:0"><button class="btn" id="sexp">Export backup</button><button class="btn" id="simp">Import backup</button><button class="btn dan" id="srst">Reset all data</button></div></div></div>
+  ${nfSetup()}
   <div class="wc" style="grid-column:1/-1"><h3><span>Log</span></h3><div class="sb"><div class="bar2" style="margin:0"><select id="lgf" class="sel"><option value="">All</option><option value="error">Errors</option><option value="notif">Notifications</option><option value="ofp">OFP</option><option value="acars">ACARS</option><option value="gsx">GSX</option></select><span style="flex:1"></span><button class="btn" id="lgr">Refresh</button><button class="btn" id="lgc">Copy</button><button class="btn" id="lgd">Download .txt</button><button class="btn dan" id="lgx">Clear</button></div><pre id="lgv" class="sens" style="white-space:pre-wrap;word-break:break-all;margin:0;max-height:320px;overflow:auto;user-select:text;font-size:12px"></pre></div></div></div>`}
 const lgText=f=>'--- Diagnostics ---\n'+nfDiag()+'\n--- Log ---\n'+(LG.filter(x=>!f||x.c==f).map(x=>x.t+'  ['+x.c+']  '+x.m).join('\n')||'(empty)');
-function bindSet(){$('#snet').value=ST.net;
+function bindSet(){bindNfSetup();$('#snet').value=ST.net;
   const lgp=()=>{$('#lgv').textContent=lgText($('#lgf').value)};lgp();$('#lgf').onchange=lgp;$('#lgr').onclick=lgp;
   $('#lgc').onclick=()=>{try{navigator.clipboard.writeText(lgText($('#lgf').value));$('#lgc').textContent=t('Copied ✓')}catch(e){const r=document.createRange();r.selectNodeContents($('#lgv'));getSelection().removeAllRanges();getSelection().addRange(r)}};
   $('#lgd').onclick=()=>dl('EFB-log.txt',lgText(''),'text/plain;charset=utf-8');
@@ -994,8 +1074,8 @@ function bindSet(){$('#snet').value=ST.net;
   $('#stm').onchange=e=>setStream(e.target.checked);
   $('#slang').onchange=e=>{ST.lang=e.target.value;saveS();location.reload()};
   $('#snet').onchange=e=>{ST.net=e.target.value;saveS();WC={};vd=null};
-  $('#sexp').onclick=()=>dl('jrsim-backup.json',JSON.stringify({app:'jrsim-hub',S,ST,id:O.id}),'application/json');
-  $('#simp').onclick=()=>{const f=$('#file');f.accept='.json,application/json';f.multiple=false;f.value='';f.onchange=async()=>{try{const j=JSON.parse(await f.files[0].text());if(j.app!=='jrsim-hub'||!j.S||!j.S.nodes)throw 0;S=j.S;save();ST=Object.assign(ST,j.ST||{});saveS();if(j.id){O.id=j.id;saveO()}alert(t('Backup restored.'));location.reload()}catch(e){alert(t('Invalid backup file.'))}};f.click()};
+  $('#sexp').onclick=()=>dl('jrsim-backup.json',JSON.stringify({app:'jrsim-hub',S,ST,id:O.id,lb:LB}),'application/json');
+  $('#simp').onclick=()=>{const f=$('#file');f.accept='.json,application/json';f.multiple=false;f.value='';f.onchange=async()=>{try{const j=JSON.parse(await f.files[0].text());if(j.app!=='jrsim-hub'||!j.S||!j.S.nodes)throw 0;S=j.S;save();ST=Object.assign(ST,j.ST||{});saveS();if(j.id){O.id=j.id;saveO()}if(Array.isArray(j.lb)){LB=j.lb;saveLb()}alert(t('Backup restored.'));location.reload()}catch(e){alert(t('Invalid backup file.'))}};f.click()};
   $('#srst').onclick=async()=>{if(!confirm(t('Reset everything? All checklists, folders, uploaded PDFs and settings will be deleted.')))return;
     Object.keys(localStorage).filter(k=>k.startsWith('jrsim')).forEach(k=>localStorage.removeItem(k));
     try{(await db).close();indexedDB.deleteDatabase('jrsim-hub')}catch(e){}setTimeout(()=>location.reload(),300)}}
@@ -1024,8 +1104,8 @@ function gsxView(){const u=ST.gsx,loc=/\/\/(localhost|127\.|\[::1\])/i.test(u),m
   if(!u)return`<h1>GSX</h1><div class="empty">No GSX address set yet. Enter it in Settings.</div>`;
   return`<h1>GSX</h1><div class="bar2"><a class="btn grn" href="${esc(u)}" target="_blank" rel="noopener">Open GSX</a><button class="btn" id="gr">Reload</button><button class="btn" id="gst">Settings</button></div>
   ${loc?'<div class="hint" style="border-color:var(--or)">This address points to the device you are on. On a tablet, use the IP address of your PC instead, for example http://192.168.1.20:8080/</div>':''}
-  ${mixed?'<div class="hint">This hub is opened over https, so the browser may block the GSX page inside it. Use the “Open GSX” button, or open this hub over http (see the README).</div>':'<div class="hint">If the page stays blank, use the “Open GSX” button.</div>'}
-  <iframe id="gf" class="gf" src="${esc(u)}" title="GSX"></iframe>`}
+  ${mixed?'<div class="hint"></div>':'<div class="hint">If the page stays blank, use the “Open GSX” button.</div>'}
+  ${mixed?`<div class="empty">GSX opens in a new tab: your browser does not allow showing an http page inside this https page.<br><br><a class="btn grn" href="${esc(u)}" target="_blank" rel="noopener">Open GSX</a></div>`:`<iframe id="gf" class="gf" src="${esc(u)}" title="GSX"></iframe>`}`}
 function bindGsx(){if(ST.gsx)alog('gsx','Showing GSX'+(location.protocol=='https:'&&/^http:/i.test(ST.gsx)?' (https page + http address: browser may block)':''));if($('#gr'))$('#gr').onclick=()=>{$('#gf').src=ST.gsx};if($('#gst'))$('#gst').onclick=()=>tab('set')}
 
 /* ---------- Scratchpad ---------- */
@@ -1056,7 +1136,7 @@ function bindPad(){const cv=$('#pad'),cx=cv.getContext('2d'),KI='jrsim.pad.img',
 
 /* ---------- Home ---------- */
 let HT=0;
-const TILES=[['cl','☑','Checklists','Normal and special procedures'],['doc','▤','Documentation','FCOM, SOP, QRH and more'],['ofp','✈','OFP','Your SimBrief flight plan'],['wx','☁','Weather','METAR, ATIS, TAF and NOTAMs'],['ch','⌖','Charts','Chartfox, Navigraph and Lido'],['notif','🔔','Notifications','vPilot messages, SELCAL and contact me'],['acars','✉','ACARS','Hoppie telex and CPDLC'],['gsx','⛽','GSX','Ground services remote'],['pad','✎','Scratchpad','Pen and keyboard notes'],['set','⚙','Settings','Language, network and backup']];
+const TILES=[['cl','☑','Checklists','Normal and special procedures'],['doc','▤','Documentation','FCOM, SOP, QRH and more'],['ofp','✈','OFP','Your SimBrief flight plan'],['wx','☁','Weather','METAR, ATIS, TAF and NOTAMs'],['ch','⌖','Charts','Chartfox, Navigraph and Lido'],['logbook','📖','Logbook','Your flown flights'],['notif','🔔','Notifications','vPilot messages, SELCAL and contact me'],['acars','✉','ACARS','Hoppie telex and CPDLC'],['gsx','⛽','GSX','Ground services remote'],['pad','✎','Scratchpad','Pen and keyboard notes'],['set','⚙','Settings','Language, network and backup']];
 const clk=()=>{const d=new Date(),f=(o)=>d.toLocaleTimeString('en-GB',o);return[f({timeZone:'UTC',hour:'2-digit',minute:'2-digit'}),f({hour:'2-digit',minute:'2-digit'})]};
 function homeView(){const d=O&&O.data,[u,l]=clk();let fl;
   if(d){const g=d.general||{},o=d.origin||{},de=d.destination||{},a=d.aircraft||{},e=+((d.times||{}).est_time_enroute||0),un=d.params&&d.params.units&&/^K/i.test(d.params.units)?'KG':'LBS';
@@ -1170,25 +1250,27 @@ async function nfPoll(manual){const c=ST.nf;
 function nfList(){const el=$('#nfl');if(!el)return;
   el.innerHTML=NF.msgs.length?NF.msgs.map(m=>{const T=NFT[m.type]||NFT.pm;return`<div class="am" style="border-left-color:${T[1]}"><div class="ah"><b style="color:${T[1]}">${T[0]}</b><span>${esc(m.t)}</span></div><pre>${esc(m.text)}</pre></div>`}).join(''):'<div class="empty">No notifications yet.</div>'}
 const rndTopic=()=>'jrefb-'+Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
-function nfView(){const c=ST.nf;return`<h1>Notifications</h1><div class="mu">Get a sound and a message for vPilot “contact me”, private messages and SELCAL, even when you are away from your PC. Needs the vPilot plugin (see below).</div>
-  <div class="bar2"><span class="mu" id="nfs">${c.topic?(NF.err?esc(t('Connection problem: {0}',NF.err)):esc(t('Listening · last check {0}',NF.at||'–'))):esc(t('Not set up yet. Enter a topic below.'))}</span><span style="flex:1"></span><button class="btn" id="nfu">Enable sound</button><button class="btn" id="nft">Test</button><button class="btn dan" id="nfc">Clear</button></div>
-  <div class="acg"><div class="hc"><h2 style="margin-bottom:10px">Setup</h2>
-   <label class="lb">Topic (keep it secret)<input id="nftp" class="sens" value="${esc(c.topic)}" style="text-transform:none"></label>
-   <label class="lb">Server<input id="nfsv" class="sens" value="${esc(c.server)}" style="text-transform:none"></label>
+function nfView(){const c=ST.nf;return`<h1>Notifications</h1><div class="mu">Get a sound and a message for vPilot “contact me”, private messages and SELCAL, even when you are away from your PC. Setup for the vPilot plugin is in Settings.</div>
+  <div class="bar2"><span class="mu" id="nfs">${c.topic?(NF.err?esc(t('Connection problem: {0}',NF.err)):esc(t('Listening · last check {0}',NF.at||'–'))):esc(t('Not set up yet. Set a topic in Settings.'))}</span><span style="flex:1"></span><button class="btn" id="nfu">Enable sound</button><button class="btn" id="nft">Test</button><button class="btn" id="nfc">Clear</button><button class="btn" id="nfst">Settings</button></div>
+  <div class="hc"><div id="nfl" class="acl sens"></div></div>`}
+function nfSetup(){const c=ST.nf;return`<div class="wc" style="grid-column:1/-1"><h3><span>Notifications (vPilot)</span></h3><div class="sb">
+   <label>Topic (keep it secret)<input id="nftp" class="sens" value="${esc(c.topic)}" style="text-transform:none"></label>
+   <label>Server<input id="nfsv" class="sens" value="${esc(c.server)}" style="text-transform:none"></label>
    <div class="bar2" style="margin:0 0 8px"><button class="btn pri" id="nfsave">Save</button><button class="btn" id="nfgen">Generate topic</button><button class="btn" id="nfcfg">Download plugin config</button></div>
    <div class="hint">The plugin sends each message to this topic. Download the config file and place it next to the plugin DLL. For background alerts on a phone, install the free ntfy app and subscribe to the same topic.</div>
-   <h2 style="margin:14px 0 8px">Alerts</h2>
-   <label class="mu"><input type="checkbox" id="nfon" ${c.on?'checked':''}> <span>Notifications on</span></label>
-   <label class="lb" style="margin-top:8px">Volume<input type="range" id="nfv" min="5" max="100" value="${Math.round(c.vol*100)}"></label>
-   ${Object.entries(NFT).map(([k,[n]])=>`<div class="nfr"><label><input type="checkbox" data-nt="${k}" ${c.types[k]?'checked':''}> <b>${n}</b></label><select class="sel" data-ns="${k}">${Object.entries(NFS).map(([a,b])=>`<option value="${a}" ${c.snd[k]==a?'selected':''}>${b}</option>`).join('')}</select><button class="mini" data-nu="${k}">File…</button><button class="mini" data-np="${k}">▶</button></div>`).join('')}</div>
-   <div class="hc"><div id="nfl" class="acl sens"></div></div></div>`}
+   <h4 style="margin:14px 0 8px">Alerts</h4>
+   <label class="mu" style="display:flex;flex-direction:row;gap:10px;align-items:center"><input type="checkbox" id="nfon" style="width:auto" ${c.on?'checked':''}> <span>Notifications on</span></label>
+   <label>Volume<input type="range" id="nfv" min="5" max="100" value="${Math.round(c.vol*100)}"></label>
+   ${Object.entries(NFT).map(([k,[n]])=>`<div class="nfr"><label style="display:flex;flex-direction:row;gap:8px;align-items:center"><input type="checkbox" style="width:auto" data-nt="${k}" ${c.types[k]?'checked':''}> <b>${n}</b></label><select class="sel" data-ns="${k}">${Object.entries(NFS).map(([a,b])=>`<option value="${a}" ${c.snd[k]==a?'selected':''}>${b}</option>`).join('')}</select><button class="mini" data-nu="${k}">File…</button><button class="mini" data-np="${k}">▶</button></div>`).join('')}</div></div>`}
 function bindNf(){nfList();const c=ST.nf;
   $('#nfu').onclick=()=>{unlock();nfPlay('pm')};
-  $('#nft').onclick=async()=>{unlock();const tp=$('#nftp').value.trim(),sv=($('#nfsv').value.trim()||'https://ntfy.sh').replace(/\/+$/,'');
+  $('#nfst').onclick=()=>tab('set');
+  $('#nft').onclick=async()=>{unlock();const tp=c.topic,sv=(c.server||'https://ntfy.sh').replace(/\/+$/,'');
     if(!tp){nfAdd({type:'contactme',title:'CONTACT ME',text:'TEST: EHAA_CTR: CONTACT ME',t:new Date().toLocaleTimeString('en-GB')},0);return}
     try{const r=await fetch(sv+'/'+encodeURIComponent(tp),{method:'POST',body:'TEST: EHAA_CTR: CONTACT ME',headers:{Title:'CONTACT ME',Tags:'contactme'}});if(!r.ok)throw new Error('HTTP '+r.status);nfLog('test message posted');nfPoll(true)}
     catch(e){alert(t('Connection problem: {0}',e.message));nfAdd({type:'contactme',title:'CONTACT ME',text:'TEST (local only): EHAA_CTR: CONTACT ME',t:new Date().toLocaleTimeString('en-GB')},0)}};
-  $('#nfc').onclick=()=>{if(confirm(t('Clear all notifications?'))){NF.msgs=[];saveNf();nfList()}};
+  $('#nfc').onclick=()=>{if(confirm(t('Clear all notifications?'))){NF.msgs=[];saveNf();nfList()}}}
+function bindNfSetup(){const c=ST.nf;
   $('#nfsave').onclick=()=>{c.topic=$('#nftp').value.trim();c.server=($('#nfsv').value.trim()||'https://ntfy.sh').replace(/\/+$/,'');saveS();NF.last='';NF.init=0;nfLog('saved: '+c.topic+' @ '+c.server);nfPoll(true);$('#nfsave').textContent=t('Saved ✓')};
   $('#nfgen').onclick=()=>{$('#nftp').value=rndTopic();$('#nfsave').click()};
   $('#nftp').onchange=()=>$('#nfsave').click();
@@ -1197,7 +1279,7 @@ function bindNf(){nfList();const c=ST.nf;
   document.querySelectorAll('[data-nt]').forEach(b=>b.onchange=()=>{c.types[b.dataset.nt]=b.checked?1:0;saveS()});
   document.querySelectorAll('[data-ns]').forEach(b=>b.onchange=()=>{c.snd[b.dataset.ns]=b.value;saveS()});
   document.querySelectorAll('[data-np]').forEach(b=>b.onclick=()=>{unlock();nfPlay(b.dataset.np)});
-  document.querySelectorAll('[data-nu]').forEach(b=>b.onclick=()=>{const k=b.dataset.nu,f=$('#file');f.accept='audio/*';f.multiple=false;f.value='';f.onchange=async()=>{const x=f.files[0];if(!x)return;await tx('readwrite',o=>o.put(x,'snd-'+k));c.snd[k]='custom';saveS();$('#main').innerHTML=nfView();bindNf()};f.click()})}
+  document.querySelectorAll('[data-nu]').forEach(b=>b.onclick=()=>{const k=b.dataset.nu,f=$('#file');f.accept='audio/*';f.multiple=false;f.value='';f.onchange=async()=>{const x=f.files[0];if(!x)return;await tx('readwrite',o=>o.put(x,'snd-'+k));c.snd[k]='custom';saveS();$('#main').innerHTML=setView();bindSet()};f.click()})}
 if(!ST.nf.topic){ST.nf.topic=rndTopic();saveS()}
 setInterval(()=>nfPoll(),5000);setTimeout(()=>nfPoll(),800);setTimeout(nfBadge,0);alog('app','Started ('+location.protocol+'//'+(location.host||'file')+')');
 
@@ -1212,6 +1294,7 @@ async function render(){
   if(sec=='home'){$('#main').innerHTML=homeView();bindHome();return}
   if(sec=='set'){$('#main').innerHTML=setView();bindSet();return}
   if(sec=='ch'){$('#main').innerHTML=chView();bindCh();return}
+  if(sec=='logbook'){LBE=null;$('#main').innerHTML=lbView();bindLb();return}
   if(sec=='notif'){NF.unread=0;nfBadge();$('#main').innerHTML=nfView();bindNf();return}
   if(sec=='acars'){$('#main').innerHTML=acView();bindAc();return}
   if(sec=='gsx'){$('#main').innerHTML=gsxView();bindGsx();return}
