@@ -97,6 +97,48 @@ a.btn{text-decoration:none;color:inherit;display:inline-block}
 .unit{margin-left:auto;background:var(--rd);color:#fff;font-weight:700;padding:6px 18px;border-radius:var(--r);min-width:64px;text-align:center;letter-spacing:.5px}
 .kp{display:grid;gap:12px;margin-top:12px}.kp.c6{grid-template-columns:repeat(6,1fr)}.kp.c7{grid-template-columns:repeat(7,1fr)}.kp .card b{font-size:15px;overflow-wrap:anywhere}
 @media(max-width:1100px){.kp.c6,.kp.c7{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.kp.c6,.kp.c7{grid-template-columns:repeat(2,1fr)}}
+.sec.sp{border:2px solid #ff9a3c}.sec.sp h3{background:#3a2a12;color:#ffb35e}.sec.sp.ok h3{background:#123b34;color:var(--gr)}
+.tabs{display:flex;gap:6px;margin:0 0 14px}.tb2{background:var(--p2);border:1px solid var(--ln);border-radius:var(--r);padding:7px 16px;cursor:pointer;color:var(--mu);font-weight:600}
+.tb2.on{color:var(--tx);border-color:var(--am)}.tb2.sp.on{border-color:#ff9a3c;color:#ffb35e}
+.tr{display:flex;gap:6px;padding:5px 12px;font:12px ui-monospace,Consolas,monospace;border-bottom:1px solid #1b2c47;overflow-x:auto}.tr span{flex:1 0 34px;text-align:center}.tr span:first-child{flex:0 0 76px;text-align:left;color:var(--mu)}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:16px}.sb{padding:12px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.sb label{display:flex;flex-direction:column;gap:5px;color:var(--mu);font-size:12px;width:100%}
+.sb input,.sb select,.sel{background:var(--bg);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px;color:var(--tx);font-size:14px}
+#set.on{border-color:var(--am);color:var(--am)}
+nav{overflow-x:auto}nav button{white-space:nowrap}
+.kp.c4{grid-template-columns:repeat(4,1fr)}@media(max-width:1100px){.kp.c4{grid-template-columns:repeat(2,1fr)}}
+.lgi{height:20px;max-width:44px;object-fit:contain;vertical-align:middle;margin-right:6px;border-radius:3px}.card .lgi{height:28px;max-width:70px}.ti .lgi{margin:0}
+.lgh{height:40px;max-width:120px;object-fit:contain;vertical-align:middle;margin-right:12px}
+.row.ov .box{background:var(--am);border-color:var(--am)}.row.ov .box:after{border:0;width:8px;height:2px;background:#2a1a00;transform:none}.row.ov .b{color:var(--am)}.row.ov .a{text-decoration:line-through}
+.gf{width:100%;height:calc(100vh - 340px);min-height:360px;border:1px solid var(--ln);border-radius:var(--r);background:#fff}
+#pad{display:block;width:100%;aspect-ratio:16/9;background:#0a111c;border:1px solid var(--ln);border-radius:var(--r);touch-action:none;cursor:crosshair}
+.cdot{width:26px;height:26px;border-radius:50%;border:2px solid var(--ln);padding:0;cursor:pointer;align-self:center}.cdot.on{border-color:var(--tx);box-shadow:0 0 0 2px var(--am)}.bar2 .btn.on{border-color:var(--am);color:var(--am)}
+.padt{width:100%;min-height:180px;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:10px;font:14px/1.5 "Segoe UI",system-ui,sans-serif;resize:vertical}
+.lgbox{width:64px;height:64px;border:2px dashed var(--ln);border-radius:var(--r);background:var(--p1);color:var(--mu);cursor:pointer;display:grid;place-items:center;padding:4px;font-size:12px;flex:none}.lgbox:hover{border-color:var(--am)}.lgbox.has{border-style:solid}.lgbox img{max-width:100%;max-height:100%;object-fit:contain}.fh{display:flex;align-items:center;gap:14px}.inh{opacity:.5}
+.srcbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 6px;padding:8px;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r)}
+.srcb.on{background:#26406b;border-color:var(--am)}.srcb.ext{border:2px solid #ff9a3c;text-decoration:none;color:inherit}.srcb.ext:hover{border-color:#ffb766}
+.sel{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px;color:var(--tx)}
+nav{flex:1;min-width:0}nav button{padding:0 12px}#rfo,#set{white-space:nowrap;flex:none}header{gap:12px}
+@media(max-width:1500px){.brand small{display:none}}@media(max-width:1250px){.sim{display:none}}
+.sec h3 .hr{display:flex;gap:6px;align-items:center}.mini{background:none;border:1px solid var(--ln);border-radius:4px;color:var(--mu);font-size:11px;padding:2px 7px;cursor:pointer}.mini:hover{border-color:var(--am);color:var(--am)}.mini.on{border-color:#ff9a3c;color:#ff9a3c}
+.spb{background:#ff9a3c;color:#2a1700;font-size:10px;font-weight:800;padding:1px 6px;border-radius:9px;letter-spacing:.5px}
+.ti[data-id],.card[data-id]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ghost{position:fixed;z-index:999;pointer-events:none;background:var(--am);color:#1a1200;font-weight:600;padding:5px 12px;border-radius:var(--r);box-shadow:0 4px 14px #0009;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.dragging{cursor:grabbing}.ti.drop,.card.drop{outline:2px dashed var(--gr);outline-offset:-2px;background:#123b34}#tree.drop{outline:2px dashed var(--gr);outline-offset:-2px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--ln)}.hero h1{font-size:28px}
+.clk{display:flex;gap:10px}.clk div{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:8px 16px;text-align:center;min-width:96px}.clk span{display:block;font-size:11px;color:var(--mu);letter-spacing:1px}.clk b{font:700 24px ui-monospace,Consolas,monospace;color:var(--am)}
+.hgrid{display:grid;grid-template-columns:3fr 2fr;gap:14px}@media(max-width:900px){.hgrid{grid-template-columns:1fr}}
+.hc{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px}.hh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.hroute{font:700 34px ui-monospace,Consolas,monospace;letter-spacing:2px;margin-bottom:14px}.hroute i{color:var(--am);font-style:normal}
+.hg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hi{background:var(--p2);border-radius:var(--r);padding:8px 12px}.hi span{display:block;font-size:11px;color:var(--mu)}.hi b{font-size:15px}
+.hrec{display:flex;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid #1b2c47;cursor:pointer}.hrec:first-of-type{border:0}.hrec:hover{background:var(--p2)}.hrec span{flex:1}.hrec small{color:var(--mu);max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hrec b{color:var(--gr);min-width:40px;text-align:right}
+.tile{padding:18px}.tile:hover{border-color:var(--am)}.tile b{font-size:16px}.ti-i{color:var(--am);display:inline-block;width:24px}
+#bgl{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center;pointer-events:none}
+.acg{display:grid;grid-template-columns:minmax(300px,2fr) 3fr;gap:14px;margin-top:10px}@media(max-width:900px){.acg{grid-template-columns:1fr}}
+.lb{display:block;font-size:12px;color:var(--mu);margin-bottom:10px}.lb input,.lb textarea{display:block;width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--ln);border-radius:var(--r);padding:7px 10px;color:var(--tx);font:13px ui-monospace,Consolas,monospace;text-transform:uppercase}
+.acl{max-height:calc(100vh - 300px);overflow:auto;display:grid;gap:8px}.am{border:1px solid var(--ln);border-left:4px solid var(--bl);border-radius:var(--r);padding:8px 12px;background:var(--p2)}.am.out{border-left-color:var(--am)}
+.ah{display:flex;justify-content:space-between;gap:8px;font-size:12px}.ah span{color:var(--mu)}.am pre{margin:6px 0 0;white-space:pre-wrap;font:13px/1.45 ui-monospace,Consolas,monospace}.ar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bdg{background:var(--rd);color:#fff;font-size:10px;font-weight:700;border-radius:9px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.nfr{display:flex;align-items:center;gap:8px;margin-top:8px}.nfr label{flex:1}
 footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);background:var(--p1);border-top:1px solid var(--ln)}
 @media(max-width:800px){#app{flex-direction:column}aside{width:100%;max-height:38vh}.split{grid-template-columns:1fr}main{padding:16px}.brand small,.sim{display:none}textarea{height:300px}}
 @media print{header,aside,footer,.head .btn{display:none}body{background:#fff}}
@@ -104,12 +146,12 @@ footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);ba
 </head>
 <body>
 <header>
-  <div class="brand">JR Sim Solutions <small>Flight Deck Document Hub</small></div>
-  <nav><button data-sec="cl">Checklists</button><button data-sec="doc">Documentation</button><button data-sec="ofp">OFP</button><button data-sec="wx">Weather</button></nav>
-  <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
+  <div class="brand" id="brand" style="cursor:pointer">JR Sim Solutions <small>Flight Deck EFB</small></div>
+  <nav><button data-sec="home">Home</button><button data-sec="cl">Checklists</button><button data-sec="doc">Documentation</button><button data-sec="ofp">OFP</button><button data-sec="wx">Weather</button><button data-sec="ch">Charts</button><button data-sec="notif">Notifications</button><button data-sec="acars">ACARS</button><button data-sec="radar">Radar</button><button data-sec="gsx">GSX</button><button data-sec="pad">Scratchpad</button></nav>
+  <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
 </header>
 <div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
-<footer>By: JR Sim Solutions // Version 0.5.0</footer>
+<footer>By: JR Sim Solutions // Version 0.8.0</footer>
 <input type="file" id="file" hidden>
 <script>
 /* ---------- seed checklists (Markdown format, same as the editor) ---------- */
@@ -145,7 +187,7 @@ const A320=`# Airbus A320 CEO/NEO
 - T/O RWY | CONFIRMED
 - TCAS | TA/RA
 - PACKS 1 & 2 | AS RQRD
-## >> RWY or DEPT CHANGE <<
+## RWY or DEPT CHANGE {special}
 - RWY & SID | RWY___, SID____ CHECKED
 - PERF CALCULATIONS | DONE
 - FLAPS SETTINGS | CONF____ SET
@@ -182,7 +224,7 @@ const A320=`# Airbus A320 CEO/NEO
 - EMER EXIT LIGHTS | OFF
 - EFBs | AS RQRD
 - BATTERIES | OFF
-## SINGLE ENGINE TAXI
+## SINGLE ENGINE TAXI {special}
 - APU | START
 - ENGINE COOLING TIME | CONSIDER
 > ENGINE 2 OFF
@@ -190,7 +232,7 @@ const A320=`# Airbus A320 CEO/NEO
 > AT PARKING
 - Y ELEC PUMP | OFF
 - ENGINE 2 | SHUTDOWN
-## DE-ICE PROCEDURE
+## DE-ICE PROCEDURE {special}
 - ANTI ICE | OFF
 - PACKS | OFF
 - DITCHING | ON
@@ -227,7 +269,7 @@ const A330=`# Airbus A330 & A340
 - T/O RWY | CONFIRMED
 - TCAS | TA/RA
 - PACKS 1 & 2 | AS RQRD
-## >> RWY or DEPT CHANGE <<
+## RWY or DEPT CHANGE {special}
 - RWY & SID | RWY___, SID____ CHECKED
 - PERF CALCULATIONS | DONE
 - FLAPS SETTINGS | CONF____ SET
@@ -272,7 +314,7 @@ const A330=`# Airbus A330 & A340
 - EMER EXIT LIGHTS | OFF
 - PAX SIGNS | OFF
 - APU AND BATT | OFF
-## DE-ICE PROCEDURE
+## DE-ICE PROCEDURE {special}
 - ANTI ICE | OFF
 - PACKS | OFF
 - DITCHING | ON
@@ -314,7 +356,7 @@ const NG=`# Boeing 737 Next Gen
 - FLAPS | ___REQ, ___GRN LIGHT
 - STAB TRIM | ___ UNITS
 - STROBE LIGHTS | AS RQRD
-## >> RWY or DEPT CHANGE <<
+## RWY or DEPT CHANGE {special}
 - RWY & SID | RWY___, SID____ CHECKED
 - PERF CALCULATIONS | DONE
 - FLAPS | ___REQ, ___GRN LIGHT
@@ -353,7 +395,7 @@ const NG=`# Boeing 737 Next Gen
 - EMER EXIT LIGHTS | OFF
 - WINDOW HEAT | OFF
 - PACKS | OFF
-## COLD WEATHER OPS
+## COLD WEATHER OPS {special}
 - PROBE HEAT ON IN PREFLT | CHECKED
 - ENG ANTI ICE | ON
 - WING ANTI ICE | AS RQRD
@@ -364,129 +406,352 @@ const NG=`# Boeing 737 Next Gen
 `;
 /* The MAX list differs from the NG in only two lines */
 const MAX=NG.replace('Next Gen','MAX').split('| OFF or AUTO').join('| AUTO').replace('UP & OFF','UP');
-const SEED=[A320,A330,NG,MAX];
+const EXTRA=["# Boeing 757 Series Normal Checklist\n## PREFLIGHT\n- A/C ACCEPTANCE | COMPLETED\n- ACARS | INITIALIZED\n- OXYGEN | TESTED 100%\n- PRESS MODE SELECTOR | AUTO\n- FLIGHT INSTRUMENT | TEST\n- PARKING BRAKE | SET\n- FUEL CONTROL SWITCHES | CUTOFF\n- GEAR PIN | REMOVED\n## BEFORE START\n- FUEL | CHECK\n- PAX SIGNS | SET\n- WINDOWS | CLOSED & LOCKED\n- MCP | SET\n- TAKEOFF THRUST | CHECK\n- TAKEOFF SPEEDS | CHECK\n- CDU PREFLIGHT | COMPLETED\n- RUDDER AND AILERON TRIM | SET\n- TAXI AND TAKEOFF BRIEFING | COMPLETED\n- FD DOOR | LOCKED\n- RED ANTI COLLISION LIGHT | ON\n## BEFORE TAXI\n- ANTI ICE | AS RQRD\n- ISOLATION VALVE | OFF\n- RECALL | CHECKED\n- AUTOBRAKE | RTO\n- GROUND EQUIPMENT | CLEAR\n## BEFORE TAKEOFF\n- PACKS | AUTO/OFF\n- FLAPS | SET\n- STAB TRIM | SET UNITS\n- FLIGHT CONTROLS | CHECKED\n- CABIN | SECURED, CALLED\n- EXTERNAL LIGHTS | AS RQRD\n## RWY or DEP CHANGE {special}\n- RWY & SID | RWY SID CHECKED\n- PERF CALCULATIONS | DONE\n- FLAPS | REQ, GRN LIGHT\n- T/O DATA | CONFIRMED\n- MCP | V2 HDG ALT, SET\n- DEP PROCEDURES | CHECKED AND BRIEFED\n## AFTER TAKEOFF\n- PACKS | AUTO\n- LANDING GEAR | UP\n- FLAPS | UP\n- EXTERNAL LIGHTS | AS RQRD\n- ALTIMETERS | SET, X-CHECKED\n## DESCENT\n- PRESSURIZATION | LDG ALT FT, SET\n- RECALL | CHECKED\n- AUTO BRAKE | AS CALCULATED, SET\n- LANDING DATA | VREF MIN\n- APPROACH BRIEFING | COMPLETED\n## APPROACH\n- ALTIMETERS | SET, X-CHECKED\n- NAV AIDS | SET\n## LANDING\n- CABIN | SECURED, CALLED\n- SPEEDBRAKE | ARMED\n- LANDING GEAR | DOWN, 3 GREEN\n- FLAPS | SET, GREEN LIGHT\n## SHUTDOWN\n- HYDRAULIC PANEL | SET\n- FUEL PUMPS | SET\n- FLAPS | UP\n- PARKING BRAKE | SET\n- FUEL CONTROL SWITCHES | CUTOFF\n- WEATHER RADAR | OFF\n## SECURING THE AIRCRAFT\n- IRS SELECTORS | OFF\n- EMERGENCY EXIT LTS | OFF\n- WINDOW HEAT | OFF\n- PACKS | OFF\n- EXTERNAL POWER | SET\n- APU SELECTOR | OFF\n- STANDBY POWER | OFF\n- BATTERY | OFF\n- GROUND SERVICE BUS | CHECK\n## FUEL BALANCING (fuel leak) {special}\n- CROSSFEED SWITCHES | ON\n- FUEL PUMPS | OFF\n", "# Embraer E-Jets Normal Checklist\n## POWER UP\n- BATTERIES | ON\n- GPU AVAIL | AS RQRD\n- APU | AS RQRD\n- NAV LIGHT | ON\n- LOGO LIGHT | AS RQRD\n- EMER LIGHT | ARMED\n- FUEL QUANTITY | CHECKED\n- ALTIMETERS | SET\n- TAKEOFF DATA | CONFIRMED\n## START UP\n- PAX SIGNS | ON\n- BEACON | ON\n- ELEC PUMP A | ON\n- ENGINE 1/2 | START\n## AFTER START UP\n- APU | AS RQRD\n- FLAPS | SET\n- TRIM | SET\n- FLIGHT CONTROLS | CHECKED\n- AUTOBRAKE | RTO\n- ANTI ICE | AS RQRD\n## SINGLE ENGINE TAXI {special}\n> TAXI OUT\n- ELEC HYD PUMP 1 | ON\n> AT APPROX 2 MIN FROM T/O\n- SEC ENG START | ACCOMPLISH\n- ELEC HYD PUMP 1 | AUTO\n> TAXI IN\n- APU | AS RQRD\n- ELEC HYD PUMP 1 or 2 | ON\n- START/STOP SEL | STOP\n> AFTER ENGINES SHUTDOWN\n- ELEC HYD PUMP 1 or 2 | AUTO\n## BEFORE TAKEOFF\n- APU | AS RQRD\n- STROBE LIGHT | ON\n- LANDING LIGHT | ON\n- TRANSPONDER | TA/RA\n- T/O CONFIG | CHECKED\n## RWY or DEPT CHANGE {special}\n- RWY & SID | CHECKED\n- PERF CALCULATIONS | DONE\n- FLAPS SETTINGS | CONF & SET\n- T/O DATA | CONFIRMED\n- FCU ALT | SET\n- DEPT PROCEDURES | CHECKED AND BRIEFED\n## AFTER TAKEOFF\n- LANDING GEAR | UP\n- APU | OFF\n- SLATS/FLAPS | UP\n- ALTIMETERS | STD\n## DESCENT\n- EXTERNAL LIGHTS | SET\n- PAX SIGNS | AS RQRD\n- LANDING DATA | REVIEWED\n- AUTOBRAKE | SET\n- APPROACH BRIEFING | COMPLETE\n- ALTIMETER | SET\n## BEFORE LANDING\n- FLIGHT ATTENDANTS | NOTIFIED\n- LANDING GEAR | DOWN 3 GREEN\n- FLAPS | SET\n- LANDING LIGHT | ON\n## AFTER LANDING\n- EXTERNAL LIGHTS | AS RQRD\n- FLAPS | UP\n- TRIM | 4 UP, CENTERED\n- APU | START\n## SHUTDOWN\n- TRANSPONDER | OFF\n- CHOCKS AND BRAKES | SET\n- ENGINES 1/2 | OFF\n- HYDRAULIC PUMP A | OFF\n## LEAVING THE AIRPLANE\n- PAX SIGNS PANEL | OFF\n- GPU/APU | OFF\n- BATTERY 1 & 2 | OFF\n", "# Fokker F70 & F100\n## PREFLIGHT\n- A/C ACCEPTANCE | COMPLETED\n- ACARS | INITIALISED\n- PARKING BRAKE | SET\n- ENGINES | CUTOFF\n- OFP/LOADSHEET | ON BOARD\n- RE-FUELING | PERFORMED\n- LOCAL QNH | SET & X-CHECKED\n## COCKPIT PREPARATION\n- BATTERIES | ON\n- EXTERNAL POWER | AS RQRD\n- IRSS | NAV\n- FMS | INIT\n- CABIN PRESS & LDG ALT | SET\n- AILERON & RUDDER TRIM | ZERO\n- THRUST LEVERS | IDLE\n- FUEL LEVERS | SHUT\n- SPEED BRAKES | IN\n- FLIGHT CONTROL LOCK | ON\n- ATC FLIGHT NUMBER | SET\n- FUEL QUANTITY | BALANCED\n- NAV INSTRUMENTS | SET\n- T/O DATA | SET\n- TRANSPONDER | SET\n- EFIS/FMP | CHECKED\n## BEFORE START\n- FUEL PUMPS | ON\n- BLEED PRESSURE | CHECKED\n- WINDOW/PROBE HEAT | ON\n- PAX SIGNS | ON\n- DOORS/WINDOWS | CLOSED\n- BEACON | ON\n- CABIN CALL | GIVEN\n## AFTER START\n- APU | AS RQRD\n- START P/B | AS RQRD\n- IGNITION | NORMAL\n- ANTI ICE | AS RQRD\n- STAB TRIM | SET UNITS, CHECKED\n- ALERT LIGHTS | OUT\n## TAXI\n- FLIGHT CONTROL LOCK | OFF\n- FLIGHT CONTROLS | CHECKED & FREE\n- FLAPS | SET AS RQRD\n- AUTO BRAKE | RTO\n- LIFT DUMPERS | ARMED\n- ATS/NAV/PROF | ARMED\n- WX RADAR | AS RQRD\n## RWY or DEPT CHANGE {special}\n- RWY & SID | RWY SID CHECKED\n- PERF CALCULATIONS | DONE\n- FLAPS SETTINGS | CONF SET\n- T/O DATA | CONFIRMED\n## BEFORE TAKEOFF\n- BRAKE TEMPERATURE | CHECKED\n- T/O CONFIG | CHECKED\n- CABIN SECURED | RECEIVED\n- CABIN CALL | GIVEN\n## CLIMB\n- AT STATION | ALTIMETERS STD & X-CHECKED\n- ECON | AS RQRD\n- FLAPS | IN & CHECKED\n- LDG GEAR | UP & LIGHTS OUT\n## DESCENT\n- PRESSURIZATION | LDG ALT FT SET\n- PAX SIGNS | ON\n- APPROACH BRIEFING | PERFORMED\n## APPROACH\n- ALTIMETERS | SET & X-CHECKED\n- LANDING DATA | SET\n- MINIMUMS | SET\n## BEFORE LANDING\n- GEAR | DOWN & 3 GREEN\n- AUTO BRAKE | AS RQRD\n- FLAPS | AS RQRD\n- LIFT DUMPERS | ARMED\n## AFTER LANDING\n- SPEEDBRAKES | IN\n- FLAPS | UP\n- LIFT DUMPERS | IN\n- FLIGHT CONTROL LOCK | ON\n## TRANSIT PARKING\n- PARKING BRAKE | SET\n- FUEL LEVERS | SHUT\n- RED BEACON LIGHT | OFF\n- PAX SIGNS | AS RQRD\n- CABIN CALL | GIVEN\n- ANTI ICE | OFF\n- FUEL PUMPS | OFF\n- WINDOW/PROBE HEAT | OFF\n## FINAL PARKING\n- AT P/B | OFF\n- IRS | OFF\n- EMER EXIT LIGHTS | OFF\n- WINDOW/PROBE HEAT | OFF\n- EXTERNAL LIGHTS | OFF\n- DU'S/COCKPIT LIGHTS | OFF\n- APU/GPU | OFF\n- BATTERIES | OFF\n", "# Fokker F28\n## PREFLIGHT\n- A/C ACCEPTANCE | COMPLETED\n- ACARS | INITIALISED\n- GPU | AS RQRD\n- EXTERNAL LIGHTS | SET AS RQRD\n- EMER EXIT LIGHTS | ARMED\n- WINDSHIELD HEATING | LOW\n- PAX SIGNS | AS RQRD\n- MASTER RADIOS | ON\n- RADIOS/COMMS | SET\n- THRUST INDEX | SET\n- GENERATORS 1 & 2 | AS RQRD\n- TRU 1 & 2 | ON/IN LINE\n- STARTER MASTER | OFF\n- IGNITION | NORMAL\n- AIR COND TEMP SEL | AUTO\n- BLEED AIR LPs | AUTO\n- BLEED AIR MAINS | ON\n- AIRFOIL ANTI ICE MAINS | OFF/RESET\n- AIRFOIL ANTI ICE SEL | RH NORMAL\n- ENGINE ANTI ICE SEL | OFF\n- FUEL SHUT-OFF VALVES | OPEN\n- FUEL PUMPS | NORMAL\n- TTC SWITCHES | T/OFF\n- FUEL QUANTITY | BALANCED\n- NWS | ON\n- HYDRAULICS | ON\n- TRANSPONDER | SET & STBY\n- ALTIMETERS | SET & X-CHECKED\n- PRESSURIZATION CONTROLLER | SET\n- GENERATOR 3 | OFF\n- APU AIR | OFF\n- APU MAIN | ON\n- AIR COND MAIN (R/L) | R-ON/L-OFF\n- APU | START\n- GENERATOR 3 | ON\n- APU AIR | ON\n- PARKING BRAKE | SET\n- GPU | OFF & DISCONNECTED\n- CHOCKS | REMOVED\n- DOORS/WINDOWS | CLOSED\n- GROUND EQUIPMENT | CLEAR\n- PUSHBACK | CONNECTED\n- ANTI COLLISION LIGHT | ON\n## BEFORE START\n- THRUST LEVERS | DETENT\n- HP FUEL VALVES | SHUT\n- FUEL BOOSTER PUMPS | ON\n- STARTER MASTER | ON\n## AFTER START\n- STARTER MASTER | OFF\n- GENERATOR 3 | OFF\n- APU AIR | OFF\n- AIR CONDITION MAINS | BOTH ON\n- ENGINE ANTI ICE SEL | AUTO/LOW\n- PITOT & VANE HEAT | ON\n## BEFORE TAXI\n- FLAPS | SET\n- TRIM | SET\n- APU | STOP\n- APU MAIN | OFF\n- LIFT DUMPERS | ARMED\n- YAW DAMPING | IN\n- CONTROL LOCK | OFF\n- FLIGHT CONTROLS | CHECKED\n- FLIGHT INSTRUMENTS | CHECKED\n- TAXI LIGHT | ON\n## RWY or PROC CHANGE {special}\n- DEPARTURE INSTRUCTIONS | REVIEWED\n- PERF CALCULATIONS | DONE\n- FLAPS SETTINGS | CONF SET\n- T/O DATA | CONFIRMED\n## BEFORE TAKEOFF\n- EXTERNAL LIGHTS | SET\n- CONTROL LOCK OFF | CONFIRMED\n- FLAPS | SET & CHECKED\n## AFTER TAKEOFF\n- LANDING GEAR | UP\n- FLAPS | UP\n- LIFT DUMPERS | IN\n- TTC SWITCHES | CLIMB\n- TAXI LIGHT | OFF\n- ENGINE ANTI ICE | AUTO/ON\n## CLIMB\n- ALTIMETERS | STD & X-CHECKED\n- LANDING LIGHTS | OFF AT 10.000 FT\n- FLARE OUT LIGHTS | OFF AT 10.000 FT\n- PAX SIGNS | AS RQRD\n## DESCENT\n- PRESSURIZATION | SET AT FIELD ELEV.\n- TTC SWITCHES | T/OFF\n- LANDING DATA | BUGS SET\n- LANDING LIGHTS | EXTENDED AT 10.000 FT, ON\n- FLARE OUT LIGHTS | ON AT 10.000 FT\n- PAX SIGNS | ON\n- ALTIMETERS | SET & X-CHECKED\n- M.A.P. | CHECKED & SET\n## BEFORE LANDING\n- LANDING GEAR | DOWN\n- LIFT DUMPERS | ARMED\n- FLAPS | SET\n- GO AROUND ALTITUDE | SET\n## AFTER LANDING\n- TAXI LIGHTS | ON\n- LANDING LIGHTS | OFF\n- FLARE OUT LIGHTS | OFF\n- APU | ON\n- SPEEDBRAKE | IN\n- LIFT DUMPERS | IN\n- FLAPS | UP\n- AIRFOIL ANTI ICE MAINS | OFF\n- ENGINE ANTI ICE SEL | OFF\n- ENGINE ANTI ICING | OFF\n- PITOT & VANE HEAT | OFF\n- WINDSHIELD HEAT | OFF\n- GENERATOR 3 | ON\n- YAW DAMPING | OFF\n- CONTROL LOCK | ON\n## SHUTDOWN\n- PARKING BRAKE | SET\n- HP FUEL VALVE LEVERS | SHUT\n- PAX SIGNS | OFF\n- AIR CONDITION MAINS | OFF\n- GENERATORS 1 & 2 | OFF\n- FUEL BOOSTER PUMPS | OFF\n- ANTI COLLISION LIGHT | OFF\n- TRANSPONDER | OFF/STBY\n", "# McDonnell Douglas MD11\n## COCKPIT PREPARATION\n- COCKPIT PREPARATION | COMPLETED\n- ACARS | INITIALISED\n- EVAC COMMAND | ARM\n- GLARESHIELD | SET/ HPA/INHG\n- NAV EQUIPMENT | CHECKED\n- OXYGEN SYSTEM/MASK | CHECKED/100%\n- IRS | NAV\n- T/O WARNING SYS/GPWS | CHECKED\n- STATUS | CHECKED\n- RUDDER/AIL TRIM | SET\n- FMS | SET\n- FLAP T/O SEL | SET\n## BEFORE START\n- PARKING BRAKE | ON\n- PAX SIGNS | ON\n- DOORS/WINDOWS | CLOSED\n- HYD AUX PUMP 1 | ON\n- TRANSPONDER/BEACON | XPDR/ON\n- ENGINE IGNITION | A or B\n## BEFORE TAXI\n- APU | OFF\n- FLAPS | FLAPS\n- SPOILERS | ARMED\n- AUTO BRAKE | T.O.\n- STAB TRIM | SET, GRN BAND\n- GROUND EQUIPMENT | REMOVED\n- FLIGHT CONTROLS | CHECKED\n## RWY or DEPT CHANGE {special}\n- RWY & SID | RWY SID CHECKED\n- PERF CALCULATIONS | DONE\n- FLAPS SETTINGS | FLAPS\n- T/O DATA | CONFIRMED\n- FCP ALT | SET\n- DEPT PROCEDURES | CHECKED AND BRIEFED\n## BEFORE TAKEOFF\n- TAKEOFF DATA | CHECKED\n- EAD | CHECKED\n- CABIN | READY\n- EXT LIGHTS | SET\n- RADAR/TRANSPONDER | SET\n## AFTER TAKEOFF\n- GEAR | UP/LIGHTS OFF\n- SPOILERS | DISARMED\n- AUTO BRAKE | OFF\n- FLAPS/SLATS | UP/RETRACTED\n- EAD | CHECKED\n- ALTIMETERS | SET/X-CHECKED\n- SEAT BELT SIGNS | AUTO or ON\n- EXTERIOR LIGHTS | SET\n## DESCENT\n- STATUS | CHECKED\n- LANDING DATA | CHECKED/SET\n- WINDSHIELD ANTI ICE | AS RQRD\n- DESCENT LIMIT | SET\n## APPROACH\n- PREPARE FOR LDG | ANNOUNCED\n- PAX SIGNS | ON\n- MINIMUMS | SET\n- EXTERIOR LIGHTS | SET\n- ALTIMETERS | SET/X-CHECKED\n## LANDING\n- SECURE CABIN | ANNOUNCED\n- GEAR | DOWN/3 GREEN\n- SPOILERS | ARMED\n- AUTO BRAKE | SET\n- ALTIMETERS | SET/X-CHECKED\n- FLAPS | FLAPS\n- EAD | CHECKED\n- FCP | SET\n## TAXI IN\n- SPOILERS | RETRACTED\n- FLAPS/SLATS | UP/RETRACTED\n- RADAR/TRANSPONDER | OFF\n- AUTO BRAKE | OFF\n- STAB TRIM | 3° ANU\n- EXTERIOR LIGHTS | SET\n- APU | AS RQRD\n- TAIL FUEL QUANTITY | CHECKED\n## AFTER PARKING\n- FUEL SWITCHES | OFF\n- TRANSPONDER | STBY\n- PAX SIGNS | OFF\n- EXTERIOR LIGHTS | SET\n- OPEN DOORS | ANNOUNCED\n## LEAVING THE AIRCRAFT\n- IRS | AS RQRD\n- EMER PWR | OFF\n- WINDSHIELD ANTI ICE | OFF\n- STATUS | CHECKED\n- PARKING BRAKE | AS RQRD\n- EMER EXIT LIGHTS | OFF\n- APU | OFF\n- BATTERIES | OFF\n## COLD WEATHER PROCEDURES {special}\n> BEFORE DE-ICE\n- ANTI ICE | AS RQRD\n- AIR SYSTEM | MANUAL\n- PACKS & BLEED AIR | OFF\n> AFTER DE-ICE\n- AIR SYSTEM | AUTO\n- PACKS & BLEED AIR | ON/AS RQRD\n- FLAPS | CYCLE 0 > 50 > T/O SETTING\n- FLIGHT CONTROLS | CHECKED\n> BEFORE TAKEOFF\n- ENGINE RUNUP | 60% N1 FOR 30 SEC\n", "# Lockheed L1011\n## PILOT SYSTEMS\n- A/C ACCEPTANCE | COMPLETED\n- ACARS | INITIALISED\n- FLIGHT DIRECTOR | CHECKED\n- INSTRUMENTS | CHECKED\n- AFCS WARNING & MODE ANNUN | CHECKED\n- RADIOS | CHECKED\n- RADAR | CHECKED\n- GPWS | CHECKED\n## BEFORE START\n- OXYGEN MASKS | TESTED 100%\n- MSU | ALIGN\n- COMPASSES | MAG & SYNC\n- ANTISKID | CHECKED & OFF\n- EMER EXIT LIGHTS & STBY POWER | ARMED\n- PAX SIGNS | AS RQRD\n- AFCS PANEL | SET\n- ANNUNCIATORS | CHECKED\n- ENGINE INSTRUMENTS | CHECKED\n- BRAKE SYSTEM | NORMAL\n- RADIOS & RADAR | SET\n- INS | CHECKED & SET\n- THROTTLE QUADRANT | CHECKED IDLE\n- LANDING GEAR | CONFIRMED DOWN 3 GRN\n- TRIM | ZERO\n- FUEL QUANTITY | CHECKED BALANCED\n- FIRE WARNINGS & OVERHEAT | CHECKED\n- ELECTRICAL PANEL | SET\n- BATTERY SWITCH | ON\n- FUEL PANEL | SET\n- PRESSURIZATION | SET & NORMAL\n## START\n- MSU | NAV\n- ANTI COLLISION LIGHT | ON\n- PARKING BRAKE | SET\n- ELECTRICAL PANEL | SET\n- FUEL PANEL & WEIGHTS | SET & CHECKED\n- APU | MIN MODE\n- PACK FLOW | ONE PACK ON\n## AFTER START\n- ENGINE ANTI ICE | AS RQRD\n- PITOT, ALPHA & WINDSHIELD HEAT | ON\n- START IGNITION | BOTH\n- ANNUNCIATORS | CHECKED\n- HYDRAULIC PANEL | SET\n- ELECTRICAL PANEL | SET\n- FUEL PANEL | SET\n- APU | AS RQRD\n## BEFORE TAKEOFF\n- BRAKE SYSTEM | CHECKED\n- CONTINUOUS IGNITION | AS RQRD\n- FLAPS/SLATS | SET, GRN LIGHT\n- STAB TRIM | SET UNITS\n- FLIGHT CONTROLS | CHECKED\n- FLIGHT & NAV INSTRUMENTS | SET\n- TAKEOFF DATA | CHECKED & SET\n- BRIEFING | CONFIRMED\n- ATM'S | CHECKED AUTO\n- APU | AS RQRD\n- CABIN | INFORMED\n- EXTERNAL LIGHTS | SET\n- ANTISKID | ON\n- ALPHA HEAT OFF LIGHTS | OUT\n- TRANSPONDER | SET & ON\n- PACK FLOW | AS RQRD\n## AFTER TAKEOFF\n- LANDING GEAR | UP & NEUTRAL\n- FLAPS & SLATS | UP & RETRACTED\n- CONTINUOUS IGNITION | AS RQRD\n- CABIN SIGNS | AS RQRD\n- TEMP PROBE HEAT | CHECKED ON\n- HYDRAULIC PANEL | SET\n- FUEL PANEL | SET\n- ECS PANEL | CHECKED\n- APU | OFF\n## DESCENT\n- FLIGHT INSTRUMENTS | CHECKED\n- LANDING DATA | CHECKED & ON\n- ANNUNCIATORS | RECALL\n- BRIEFING | CONFIRMED\n- ECS PANEL | SET\n## APPROACH\n- PAX SIGNS | ON\n- EXTERIOR LIGHTS | AS RQRD\n- ALTIMETERS | SET & CHECKED\n- FLAPS/SLATS | SET\n- RAD/NAV | RADIO\n## LANDING\n- ALTIMETER | SET CONFIRMED\n- LANDING GEAR | DOWN 3 GRN\n- CONTINUOUS IGNITION | AS RQRD\n- CABIN | INFORMED\n- HYDRAULIC PANEL | SET\n- BRAKE SYSTEM & ANTISKID | CHECKED\n- FLAPS | SET\n- DLC/ALPHA | CHECKED\n## AFTER LANDING\n- ANTI ICE | OFF\n- WINDSHIELD HEAT | IDLE\n- AIR DATA SENSOR | OFF\n- CONTINUOUS IGNITION | OFF\n- ANTISKID | OFF\n- EXTERIOR LIGHTS | AS RQRD\n- SPEED BRAKE LEVER | FORWARD\n- FLAPS/SLATS | UP & RETRACTED\n- TRIM | ZERO\n- RADAR & TRANSPONDER | STANDBY\n- ELECTRICAL PANEL | SET\n- ECS STATUS | CHECKED\n- APU | ON\n- BRAKE SYSTEM | CHECKED\n## SHUTDOWN\n- FUEL PANEL | SET & CHECKED\n- ENGINE RUNDOWN | NORMAL\n- PARKING BRAKE | ON\n- STANDBY POWER | OFF/STANDBY\n- EXTERIOR LIGHTS | AS RQRD\n- PAX SIGNS | OFF\n- MAX INDICATOR | RESET\n- ATM'S | OFF\n- HYDRAULIC PANEL | SET\n- BATTERY SWITCH | OFF\n- FUEL PANEL | SET\n- ECS PANEL | CHECKED\n## SECURING THE AIRCRAFT\n- WINDOW HEAT | OFF\n- RADAR | OFF\n- CREW OXYGEN | OFF\n- INTERIOR LIGHTS | DIM/OFF\n", "# Bombardier CRJ\n## COCKPIT PREPARATION\n- COCKPIT PREPARATION | COMPLETED\n- ACARS | INITIALISED\n- OXYGEN MASKS | CHECKED\n- OVERHEAD PANEL | CHECKED\n- FIRE DET/EXT PANEL | CHECKED & TESTED\n- APU | AS RQRD\n- HYDRAULIC PANEL | CHECKED, AUTO, 3A ON\n- ELT SWITCH | ARM/RESET\n- AIR CONDITIONING PANEL | CHECKED\n- ANTI ICE PANEL | AS RQRD\n- WINDSHIELD HEAT | AS RQRD\n- EMER EXIT LIGHTS | ARMED\n- AVIONICS & RADIOS | CHECKED\n- TRIMS | CHECKED\n- YAW DAMPERS | ENGAGED\n- SOURCE SEL PANEL | NORM\n## BEFORE START\n- PARKING BRAKE | SET\n- DOORS | CLOSED & LOCKED\n- APU | AS RQRD\n- PAX SIGNS | ON\n- LDG ELEV | FT SET\n- ALTIMETERS | HPA/INHG SET\n- T/O DATA | SET & CONFIRMED\n- FMS | SET\n- IRS | SET\n- NAVAIDS | SET\n- T/O BRIEFING | PERFORMED\n- BEACON | ON\n## AFTER START\n- GENERATORS | AUTO\n- BLEED VALVES | AUTO\n- PACKS | ON\n- APU | AS RQRD\n- ANTI ICE | AS RQRD\n- N/W STEERING | ARMED\n## TAXI\n- SLATS/FLAPS | SET\n- FLIGHT CONTROLS | CHECKED\n- TRIMS | GREEN & UNITS\n- THRUST REVERSERS | ARMED\n- FLIGHT INSTRUMENTS | CHECKED\n- BRAKE TEMP | CHECKED\n## RWY or DEPT CHANGE {special}\n- RWY & SID | RWY SID CHECKED\n- PERF CALCULATIONS | DONE\n- FLAPS SETTINGS | SET\n- T/O DATA | CONFIRMED\n- MCP ALT | SET\n- DEPT PROCEDURES | CHECKED AND BRIEFED\n## BEFORE TAKEOFF\n- LIGHTS & STROBES | ON\n- FUEL X-FLOW | MANUAL\n- CONT IGNITION | AS RQRD\n- CABIN | ADVISED\n- TRANSPONDER | TCAS ON, SET\n- RADAR/TERR DISPLAY | AS RQRD\n- CAS | CHECKED\n## CLIMB\n- FUEL X-FLOW | AUTO\n- CONT IGNITION | AS RQRD\n- BLEEDS & APU | SET\n- THRUST REVERSERS | OFF\n- CAS | CHECKED\n## DESCENT\n- LDG ELEV | FT SET\n- FUEL | CHECKED\n- TCAS | SET\n- RADAR | AS RQRD\n- LANDING DATA | SET\n- APPROACH BRIEFING | PERFORMED\n## BEFORE LANDING\n- CABIN | ADVISED\n- PAX SIGNS | ON\n- THRUST REVERSERS | ARMED\n- FLAPS | SET\n- LANDING GEAR | DOWN\n- RUNWAY | CONFIRMED\n## AFTER LANDING\n- APU | AS RQRD\n- TRANSPONDER/RADAR | STBY/OFF\n- FLAPS | UP/ZERO\n- LIGHTS & STROBES | OFF\n- PROBES | OFF\n## SHUTDOWN\n- PARKING BRAKE | SET\n- PAX SIGNS | AS RQRD\n- THRUST LEVERS | SHUT OFF\n- ANTI ICE | OFF\n- FUEL PUMPS | OFF\n- BEACON | OFF\n- N/W STEERING | OFF\n## LEAVING THE AIRCRAFT\n- CHOCKS & BRAKES | IN/OFF\n- IRS | OFF\n- EMER EXIT LIGHTS | OFF\n- ANTI ICE | OFF\n- HYDRAULIC PANEL | OFF\n- EXTERNAL LIGHTS | OFF\n- APU | OFF\n- BATTERY MASTER | OFF\n- COCKPIT LIGHTS | OFF\n## COLD WEATHER OPS {special}\n- FLAPS | UP\n- PACKS | OFF\n- ANTI ICE | OFF\n> IF NO DE-ICING FLUID AVAILABLE\n- WING ANTI ICE | ON IN PRE-FLT\n", "# Avro RJ\n## COCKPIT PREPARATION\n- A/C ACCEPTANCE | COMPLETED\n- ACARS | INITIALISED\n- CIRCUIT BREAKERS | CHECKED IN\n- RADAR | OFF\n- ELECTRIC/GPU/APU | SET\n- PANELS & PEDESTAL | CHECKED\n- OXYGEN VALVE AND PRESSURE | CHECKED\n## CREW AT STATION\n- PINS & COVERS | ON BOARD\n- AIRCRAFT LOG | CHECKED\n- PARKING BRAKE | SET\n- FUEL QUANTITY & FLOW METERS | CHECKED\n- ALTIMETERS | CHECKED\n- PRESSURIZATION | CHECKED\n- IRS | SET\n- FMS | SET\n- FLIGHT GUIDANCE | CHECKED\n- T/O DATA | CHECKED\n- TRIMS | SET\n- T/O BRIEFING | CHECKED\n## BEFORE ENGINE START\n- PAX SIGNS | ON\n- PACKS & APU AIR | OFF\n- BEACON | ON\n- FUEL PANEL | SET\n- DOORS/WINDOWS | CLOSED\n- SLIDES | ARMED\n- TCAS | TA/RA\n## AFTER ENGINE START\n- GENERATORS | ONLINE\n- BRAKE FANS | AUTO\n- HYDRAULICS | ON/AUTO\n- ICE PROTECTION | AS RQRD\n- AIR CONDITION | AS RQRD\n- AUTO-THROTTLE | ARMED\n- FLAPS | SET\n- FLIGHT CONTROLS | CHECKED\n- CLEAR SIGNAL | RECEIVED\n## TAXI CHECK\n- THRUST & T/O DATA | RECHECKED\n- FLAPS & SPEEDS | CHECKED\n- T/O BRIEFING | COMPLETED\n- CONFIG | CHECKED\n- MWS | SET\n- CABIN | SECURED\n## RWY or DEPT CHANGE {special}\n- RWY & SID | RWY SID CHECKED\n- PERF CALCULATIONS | DONE\n- FLAPS SETTINGS | SET\n- T/O DATA | CONFIRMED\n- MCP ALT | SET\n- DEPT PROCEDURES | CHECKED AND BRIEFED\n## SYSTEM CHECK / AFTER TAKEOFF\n- ENG AIR | ON\n- APU AIR | OFF\n- LIGHTS | AS RQRD\n- FLAPS | UP\n- GEAR | UP\n- TRP | CLIMB\n- ALTIMETERS | HPA/INCH SET & X-CHECKED\n## PREPARATION FOR APPROACH\n- FMS | SET\n- ACTUAL FUEL | CHECKED & NOTED\n- LANDING DATA | SET & CHECKED\n- LANDING FLAPS & STEEP APPROACH | AS RQRD\n- PRESSURIZATION | LAND ALT FT SET\n- BRIEFING | COMPLETED\n## AFTER LANDING\n- GUST LOCK/AIRBRAKE | SET/IN\n- RADAR | OFF\n- APU | AS RQRD\n- FLAPS | UP\n## PARKING\n- PARKING BRAKE | SET\n- SLIDES | DISARMED\n- XPDR/TCAS | STBY\n- HYDRAULICS | OFF\n- GENERATORS | OFF/RESET\n- AIR CONDITIONING | AS RQRD\n- ENGINE SHUTDOWN | PERFORMED\n- PAX SIGNS | AS RQRD\n- EXTERNAL LIGHTS | AS RQRD\n- BRAKE FANS | AS RQRD\n- FUEL PUMPS | OFF\n- IGNITION | OFF\n- ICE PROTECTION | AS RQRD\n## LEAVING THE AIRCRAFT\n- EMER EXIT LIGHTS | OFF\n- ELEVATOR TRIM | POS 1\n- AVIONICS | OFF\n- FUEL PUMPS | OFF\n- AIR CONDITIONING | OFF\n- LIGHTS & NOTICES | OFF\n- APU | OFF\n- ELECTRICS | OFF\n## ELEVATOR TRIM SETTING FOR TAKEOFF\n### RJ70\n| CG% SMC | 28 | 31 | 32 | 34 | 36 | 38 | 40 | 42 | 44 |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| **ELEV TRIM** | 4.0 | 4.0 | 3.9 | 3.7 | 3.5 | 3.3 | 3.1 | 2.9 | 2.7 |\n### RJ85\n| CG% SMC | 27 | 28 | 30 | 32 | 34 | 36 | 38 | 40 | 42 | 44 | 46 | 47 |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| **ELEV TRIM** | 4.4 | 4.3 | 4.1 | 3.9 | 3.7 | 3.5 | 3.2 | 3.0 | 2.8 | 2.6 | 2.4 | 2.3 |\n### RJ100\n| CG% SMC | 22.5 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43 | 45 | 47 | 48.5 |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| **ELEV TRIM** | 4.7 | 4.5 | 4.3 | 4.1 | 4.0 | 3.8 | 3.6 | 3.5 | 3.3 | 3.1 | 3.0 | 2.8 | 2.6 | 2.5 |\n"];
+const SEED=[A320,A330,NG,MAX,...EXTRA];
+
+/* ---------- helpers & settings ---------- */
+const K='jrsim.hub.v1',SV=2;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10),slug=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const title=md=>(md.match(/^#\s+(.*)/m)||[,'Untitled checklist'])[1].trim(),sname=md=>title(md).replace(/\s*Normal Checklist$/i,'');
+let ST={lang:'en',net:'vatsim'};try{Object.assign(ST,JSON.parse(localStorage.getItem('jrsim.set')))}catch(e){}
+ST.ch=Object.assign({chartfox:'https://chartfox.org/{ICAO}',navweb:'https://charts.navigraph.com/airport/{ICAO}',navapp:'',lido:''},ST.ch);ST.gsx=ST.gsx||'';ST.hop=Object.assign({code:'',call:'',auto:false},ST.hop);ST.rd=ST.rd||'vatsim';ST.nf=Object.assign({topic:'',server:'https://ntfy.sh',on:true,vol:0.8},ST.nf);ST.nf.types=Object.assign({contactme:1,pm:1,selcal:1},ST.nf.types);ST.nf.snd=Object.assign({contactme:'alarm',pm:'ping',selcal:'chime'},ST.nf.snd);ST.bgd=ST.bgd===undefined?0.6:ST.bgd;ST.penOnly=!!ST.penOnly;ST.src=ST.src||'chartfox';
+const NAVAPP='intent:#Intent;package=com.navigraph.charts;S.browser_fallback_url=https%3A%2F%2Fcharts.navigraph.com%2F;end';if(!ST.ch.navapp)ST.ch.navapp=NAVAPP;
+if(true){ST.ch.chartfox='https://chartfox.org/';ST.ch.lido='https://planner.flightsimulator.com/landing.html';ST.ch.navweb='https://charts.navigraph.com/flights/current';ST.chv=2;try{localStorage.setItem('jrsim.set',JSON.stringify(ST))}catch(e){}}
+const normU=v=>{v=(v||'').trim();return v&&!/^https?:\/\//i.test(v)?'http://'+v:v};
+const saveS=()=>{try{localStorage.setItem('jrsim.set',JSON.stringify(ST))}catch(e){}};
+const LANGS=[['en','English'],['nl','Nederlands'],['de','Deutsch'],['fr','Français'],['es','Español'],['pt','Português']];
+document.documentElement.lang=ST.lang;
+
+/* ---------- i18n (English key ¦ nl ¦ de ¦ fr ¦ es ¦ pt) ---------- */
+const LI={nl:0,de:1,fr:2,es:3,pt:4},D={};
+`Checklists¦Checklists¦Checklisten¦Check-lists¦Listas de comprobación¦Checklists
+Documentation¦Documentatie¦Dokumentation¦Documentation¦Documentación¦Documentação
+Weather¦Weer¦Wetter¦Météo¦Clima¦Meteorologia
+Refresh OFP¦OFP verversen¦OFP aktualisieren¦Actualiser l'OFP¦Actualizar OFP¦Atualizar OFP
+Settings¦Instellingen¦Einstellungen¦Paramètres¦Ajustes¦Configurações
+FOR FLIGHT SIMULATION ONLY¦ALLEEN VOOR VLUCHTSIMULATIE¦NUR FÜR FLUGSIMULATION¦UNIQUEMENT POUR LA SIMULATION DE VOL¦SOLO PARA SIMULACIÓN DE VUELO¦APENAS PARA SIMULAÇÃO DE VOO
+Flight Deck EFB¦Flight Deck EFB¦Flight Deck EFB¦Flight Deck EFB¦Flight Deck EFB¦Flight Deck EFB
++ Folder¦+ Map¦+ Ordner¦+ Dossier¦+ Carpeta¦+ Pasta
+Upload¦Uploaden¦Hochladen¦Téléverser¦Subir¦Carregar
+Delete¦Verwijderen¦Löschen¦Supprimer¦Eliminar¦Excluir
+No folder selected¦Geen map geselecteerd¦Kein Ordner ausgewählt¦Aucun dossier sélectionné¦Ninguna carpeta seleccionada¦Nenhuma pasta selecionada
+No folders yet. Click “+ Folder”.¦Nog geen mappen. Klik op “+ Map”.¦Noch keine Ordner. Klicke auf „+ Ordner“.¦Aucun dossier. Cliquez sur « + Dossier ».¦Aún no hay carpetas. Haz clic en «+ Carpeta».¦Ainda não há pastas. Clique em “+ Pasta”.
+Select a checklist to tick off its items, or create your own in the editor.¦Kies een checklist om items af te vinken, of maak er zelf een in de editor.¦Wähle eine Checkliste zum Abhaken oder erstelle im Editor eine eigene.¦Choisissez une checklist pour cocher ses éléments, ou créez la vôtre dans l'éditeur.¦Elige una lista para marcar sus elementos o crea la tuya en el editor.¦Escolha uma checklist para marcar os itens ou crie a sua no editor.
+Create folders per aircraft and per document type (FCOM, SOP, QRH…) and upload your PDF files.¦Maak mappen per vliegtuig en per documenttype (FCOM, SOP, QRH…) en upload je PDF-bestanden.¦Erstelle Ordner pro Flugzeug und Dokumenttyp (FCOM, SOP, QRH…) und lade deine PDF-Dateien hoch.¦Créez des dossiers par appareil et par type de document (FCOM, SOP, QRH…) et téléversez vos PDF.¦Crea carpetas por aeronave y tipo de documento (FCOM, SOP, QRH…) y sube tus archivos PDF.¦Crie pastas por aeronave e tipo de documento (FCOM, SOP, QRH…) e carregue seus arquivos PDF.
+This folder is empty. Use “+ Folder” to create a subfolder or “Upload” to add a file.¦Deze map is leeg. Gebruik “+ Map” voor een submap of “Uploaden” om een bestand toe te voegen.¦Dieser Ordner ist leer. Nutze „+ Ordner“ für einen Unterordner oder „Hochladen“ für eine Datei.¦Ce dossier est vide. Utilisez « + Dossier » pour créer un sous-dossier ou « Téléverser » pour ajouter un fichier.¦Esta carpeta está vacía. Usa «+ Carpeta» para crear una subcarpeta o «Subir» para añadir un archivo.¦Esta pasta está vazia. Use “+ Pasta” para criar uma subpasta ou “Carregar” para adicionar um arquivo.
+Interactive checklist¦Interactieve checklist¦Interaktive Checkliste¦Checklist interactive¦Lista interactiva¦Checklist interativa
+PDF document¦PDF-document¦PDF-Dokument¦Document PDF¦Documento PDF¦Documento PDF
+Reset¦Resetten¦Zurücksetzen¦Réinitialiser¦Restablecer¦Redefinir
+Edit¦Bewerken¦Bearbeiten¦Modifier¦Editar¦Editar
+Export .md¦Exporteer .md¦.md exportieren¦Exporter .md¦Exportar .md¦Exportar .md
+Print¦Afdrukken¦Drucken¦Imprimer¦Imprimir¦Imprimir
+All items checked.¦Alle items afgevinkt.¦Alle Punkte abgehakt.¦Tous les éléments sont cochés.¦Todos los elementos marcados.¦Todos os itens marcados.
+Normal¦Normaal¦Normal¦Normal¦Normal¦Normal
+Special Procedures¦Speciale procedures¦Spezialverfahren¦Procédures spéciales¦Procedimientos especiales¦Procedimentos especiais
+Open in new tab¦Open in nieuw tabblad¦In neuem Tab öffnen¦Ouvrir dans un nouvel onglet¦Abrir en una pestaña nueva¦Abrir em nova aba
+Download¦Download¦Herunterladen¦Télécharger¦Descargar¦Baixar
+Zoom out¦Uitzoomen¦Verkleinern¦Zoom arrière¦Alejar¦Diminuir zoom
+Zoom in¦Inzoomen¦Vergrößern¦Zoom avant¦Acercar¦Aumentar zoom
+Fit¦Passend¦Anpassen¦Ajuster¦Ajustar¦Ajustar
+Page¦Pagina¦Seite¦Page¦Página¦Página
+Loading PDF…¦PDF laden…¦PDF wird geladen…¦Chargement du PDF…¦Cargando PDF…¦Carregando PDF…
+This file is no longer in browser storage. Please upload it again.¦Dit bestand staat niet meer in de browseropslag. Upload het opnieuw.¦Diese Datei ist nicht mehr im Browser-Speicher. Bitte erneut hochladen.¦Ce fichier n'est plus dans le stockage du navigateur. Veuillez le téléverser à nouveau.¦Este archivo ya no está en el almacenamiento del navegador. Vuelve a subirlo.¦Este arquivo não está mais no armazenamento do navegador. Carregue-o novamente.
+Edit checklist¦Checklist bewerken¦Checkliste bearbeiten¦Modifier la checklist¦Editar lista¦Editar checklist
+Checklist editor¦Checklist-editor¦Checklisten-Editor¦Éditeur de checklist¦Editor de listas¦Editor de checklist
+Two spaces + - for a sub-item. Mark a section with {special} to show it in the Special Procedures tab with an orange border. Upload a .md file or type directly.¦Twee spaties + - voor een sub-item. Markeer een sectie met {special} om hem in het tabblad Speciale procedures te tonen met een oranje rand. Upload een .md-bestand of typ direct.¦Zwei Leerzeichen + - für ein Unterelement. Markiere einen Abschnitt mit {special}, um ihn im Tab Spezialverfahren mit orangefarbenem Rahmen anzuzeigen. Lade eine .md-Datei hoch oder tippe direkt.¦Deux espaces + - pour un sous-élément. Marquez une section avec {special} pour l'afficher dans l'onglet Procédures spéciales avec une bordure orange. Téléversez un fichier .md ou saisissez directement.¦Dos espacios + - para un subelemento. Marca una sección con {special} para mostrarla en la pestaña Procedimientos especiales con borde naranja. Sube un archivo .md o escribe directamente.¦Dois espaços + - para um subitem. Marque uma seção com {special} para exibi-la na aba Procedimentos especiais com borda laranja. Carregue um arquivo .md ou digite diretamente.
+Upload .md¦.md uploaden¦.md hochladen¦Téléverser .md¦Subir .md¦Carregar .md
+Save¦Opslaan¦Speichern¦Enregistrer¦Guardar¦Salvar
+Cancel¦Annuleren¦Abbrechen¦Annuler¦Cancelar¦Cancelar
+Select folder…¦Kies map…¦Ordner wählen…¦Choisir un dossier…¦Elegir carpeta…¦Escolher pasta…
+Name (empty = title from file)¦Naam (leeg = titel uit bestand)¦Name (leer = Titel aus Datei)¦Nom (vide = titre du fichier)¦Nombre (vacío = título del archivo)¦Nome (vazio = título do arquivo)
+A preview appears here once you add items.¦Een voorbeeld verschijnt hier zodra je items toevoegt.¦Eine Vorschau erscheint hier, sobald du Punkte hinzufügst.¦Un aperçu apparaîtra ici dès que vous ajoutez des éléments.¦Aquí aparecerá una vista previa cuando añadas elementos.¦Uma prévia aparecerá aqui quando você adicionar itens.
+Show your latest generated SimBrief plan. Enter your Pilot ID (numbers) or username.¦Toon je laatst gegenereerde SimBrief-plan. Vul je Pilot ID (cijfers) of gebruikersnaam in.¦Zeige deinen zuletzt erstellten SimBrief-Plan. Gib deine Pilot-ID (Zahlen) oder deinen Benutzernamen ein.¦Affichez votre dernier plan SimBrief. Saisissez votre Pilot ID (chiffres) ou nom d'utilisateur.¦Muestra tu último plan de SimBrief. Introduce tu Pilot ID (números) o nombre de usuario.¦Mostre seu último plano do SimBrief. Informe seu Pilot ID (números) ou nome de usuário.
+SimBrief Pilot ID or username¦SimBrief Pilot ID of gebruikersnaam¦SimBrief-Pilot-ID oder Benutzername¦Pilot ID ou nom d'utilisateur SimBrief¦Pilot ID o usuario de SimBrief¦Pilot ID ou usuário do SimBrief
+Fetch¦Ophalen¦Abrufen¦Récupérer¦Obtener¦Obter
+Create new OFP¦Nieuwe OFP maken¦Neuen OFP erstellen¦Créer un nouvel OFP¦Crear nuevo OFP¦Criar novo OFP
+Weight unit of this OFP¦Gewichtseenheid van deze OFP¦Gewichtseinheit dieses OFP¦Unité de poids de cet OFP¦Unidad de peso de este OFP¦Unidade de peso deste OFP
+No OFP loaded yet. Generate a flight plan in SimBrief first, then click Fetch.¦Nog geen OFP geladen. Maak eerst een vluchtplan in SimBrief en klik daarna op Ophalen.¦Noch kein OFP geladen. Erstelle zuerst einen Flugplan in SimBrief und klicke dann auf Abrufen.¦Aucun OFP chargé. Générez d'abord un plan de vol dans SimBrief, puis cliquez sur Récupérer.¦Aún no hay OFP cargado. Genera primero un plan de vuelo en SimBrief y pulsa Obtener.¦Nenhum OFP carregado. Gere primeiro um plano de voo no SimBrief e clique em Obter.
+Flight¦Vlucht¦Flug¦Vol¦Vuelo¦Voo
+Callsign¦Callsign¦Rufzeichen¦Indicatif¦Indicativo¦Indicativo
+Route¦Route¦Route¦Route¦Ruta¦Rota
+Aircraft¦Toestel¦Luftfahrzeug¦Appareil¦Aeronave¦Aeronave
+Distance¦Afstand¦Distanz¦Distance¦Distancia¦Distância
+Flight Time¦Vliegtijd¦Flugzeit¦Durée de vol¦Tiempo de vuelo¦Tempo de voo
+Cost Index¦Cost Index¦Cost Index¦Cost Index¦Cost Index¦Cost Index
+AVG Wind¦Gem. wind¦Ø Wind¦Vent moyen¦Viento medio¦Vento médio
+AVG ISA¦Gem. ISA¦Ø ISA¦ISA moyen¦ISA medio¦ISA médio
+Estimated TOW¦Geschat TOW¦Geschätztes TOW¦TOW estimé¦TOW estimado¦TOW estimado
+Estimated LAW¦Geschat LAW¦Geschätztes LAW¦LAW estimé¦LAW estimado¦LAW estimado
+Estimated ZFW¦Geschat ZFW¦Geschätztes ZFW¦ZFW estimé¦ZFW estimado¦ZFW estimado
+Cruise Level (Initial)¦Kruishoogte (initieel)¦Reiseflughöhe (initial)¦Niveau de croisière (initial)¦Nivel de crucero (inicial)¦Nível de cruzeiro (inicial)
+SimBrief PDF¦SimBrief PDF¦SimBrief-PDF¦PDF SimBrief¦PDF de SimBrief¦PDF do SimBrief
+Download PDF¦PDF downloaden¦PDF herunterladen¦Télécharger le PDF¦Descargar PDF¦Baixar PDF
+Download .txt¦.txt downloaden¦.txt herunterladen¦Télécharger .txt¦Descargar .txt¦Baixar .txt
+Download .html¦.html downloaden¦.html herunterladen¦Télécharger .html¦Descargar .html¦Baixar .html
+Live METAR and ATIS from the selected network (VATSIM or IVAO) · TAF and NOTAMs from your SimBrief OFP. Green = departure/arrival, orange = alternate. Double-click an airport to remove it.¦Live METAR en ATIS van het gekozen netwerk (VATSIM of IVAO) · TAF en NOTAMs uit je SimBrief-OFP. Groen = vertrek/aankomst, oranje = alternate. Dubbelklik op een luchthaven om hem te verwijderen.¦Live-METAR und -ATIS vom gewählten Netzwerk (VATSIM oder IVAO) · TAF und NOTAMs aus deinem SimBrief-OFP. Grün = Abflug/Ankunft, Orange = Ausweichflughafen. Doppelklick auf einen Flughafen entfernt ihn.¦METAR et ATIS en direct du réseau choisi (VATSIM ou IVAO) · TAF et NOTAM de votre OFP SimBrief. Vert = départ/arrivée, orange = dégagement. Double-cliquez sur un aéroport pour le retirer.¦METAR y ATIS en vivo de la red elegida (VATSIM o IVAO) · TAF y NOTAM de tu OFP de SimBrief. Verde = salida/llegada, naranja = alternativo. Haz doble clic en un aeropuerto para quitarlo.¦METAR e ATIS ao vivo da rede escolhida (VATSIM ou IVAO) · TAF e NOTAMs do seu OFP do SimBrief. Verde = partida/chegada, laranja = alternativo. Clique duas vezes em um aeroporto para removê-lo.
+ICAO, e.g. EHAM¦ICAO, bijv. EHAM¦ICAO, z. B. EHAM¦OACI, p. ex. EHAM¦OACI, p. ej. EHAM¦ICAO, ex.: EHAM
+Add¦Toevoegen¦Hinzufügen¦Ajouter¦Añadir¦Adicionar
+Refresh live¦Live verversen¦Live aktualisieren¦Actualiser en direct¦Actualizar en vivo¦Atualizar ao vivo
+No OFP data yet. Click “Refresh OFP” at the top.¦Nog geen OFP-data. Klik bovenin op “OFP verversen”.¦Noch keine OFP-Daten. Klicke oben auf „OFP aktualisieren“.¦Pas encore de données OFP. Cliquez en haut sur « Actualiser l'OFP ».¦Aún no hay datos de OFP. Pulsa «Actualizar OFP» arriba.¦Ainda não há dados do OFP. Clique em “Atualizar OFP” no topo.
+Enter an ICAO code, or click “Refresh OFP” at the top to load the airports from your OFP.¦Voer een ICAO-code in, of klik bovenin op “OFP verversen” om de luchthavens uit je OFP te laden.¦Gib einen ICAO-Code ein oder klicke oben auf „OFP aktualisieren“, um die Flughäfen aus deinem OFP zu laden.¦Saisissez un code OACI, ou cliquez en haut sur « Actualiser l'OFP » pour charger les aéroports de votre OFP.¦Introduce un código OACI o pulsa «Actualizar OFP» arriba para cargar los aeropuertos de tu OFP.¦Digite um código ICAO ou clique em “Atualizar OFP” no topo para carregar os aeroportos do seu OFP.
+Double-click to remove¦Dubbelklik om te verwijderen¦Doppelklick zum Entfernen¦Double-clic pour retirer¦Doble clic para quitar¦Clique duas vezes para remover
+Search NOTAMs (e.g. RWY, ILS, CLSD)¦Zoek in NOTAMs (bijv. RWY, ILS, CLSD)¦NOTAMs durchsuchen (z. B. RWY, ILS, CLSD)¦Rechercher dans les NOTAM (p. ex. RWY, ILS, CLSD)¦Buscar en NOTAM (p. ej. RWY, ILS, CLSD)¦Pesquisar NOTAMs (ex.: RWY, ILS, CLSD)
+Preferences are stored in this browser.¦Voorkeuren worden in deze browser opgeslagen.¦Einstellungen werden in diesem Browser gespeichert.¦Les préférences sont enregistrées dans ce navigateur.¦Las preferencias se guardan en este navegador.¦As preferências são salvas neste navegador.
+Save ID¦ID opslaan¦ID speichern¦Enregistrer l'ID¦Guardar ID¦Salvar ID
+Language¦Taal¦Sprache¦Langue¦Idioma¦Idioma
+Interface language¦Taal van de interface¦Sprache der Oberfläche¦Langue de l'interface¦Idioma de la interfaz¦Idioma da interface
+Live weather network¦Netwerk voor live weer¦Netzwerk für Live-Wetter¦Réseau météo en direct¦Red de clima en vivo¦Rede de meteorologia ao vivo
+Source for live METAR and ATIS¦Bron voor live METAR en ATIS¦Quelle für Live-METAR und -ATIS¦Source des METAR et ATIS en direct¦Fuente de METAR y ATIS en vivo¦Fonte de METAR e ATIS ao vivo
+Data¦Gegevens¦Daten¦Données¦Datos¦Dados
+Export backup¦Back-up exporteren¦Backup exportieren¦Exporter la sauvegarde¦Exportar copia¦Exportar backup
+Import backup¦Back-up importeren¦Backup importieren¦Importer la sauvegarde¦Importar copia¦Importar backup
+Reset all data¦Alle gegevens resetten¦Alle Daten zurücksetzen¦Réinitialiser toutes les données¦Restablecer todos los datos¦Redefinir todos os dados
+Backups include checklists, folders, progress and settings. Uploaded PDFs are not included.¦Back-ups bevatten checklists, mappen, voortgang en instellingen. Geüploade PDF's zitten er niet in.¦Backups enthalten Checklisten, Ordner, Fortschritt und Einstellungen. Hochgeladene PDFs sind nicht enthalten.¦Les sauvegardes contiennent les checklists, dossiers, progression et paramètres. Les PDF téléversés n'y sont pas inclus.¦Las copias incluyen listas, carpetas, progreso y ajustes. Los PDF subidos no se incluyen.¦Os backups incluem checklists, pastas, progresso e configurações. Os PDFs carregados não estão incluídos.
+Language changes apply after the page reloads.¦Taalwijzigingen worden toegepast nadat de pagina herlaadt.¦Sprachänderungen werden nach dem Neuladen der Seite wirksam.¦Les changements de langue s'appliquent après le rechargement de la page.¦Los cambios de idioma se aplican tras recargar la página.¦As mudanças de idioma são aplicadas após recarregar a página.
+{0} of {1} items checked ({2}%)¦{0} van {1} items afgevinkt ({2}%)¦{0} von {1} Punkten abgehakt ({2}%)¦{0} sur {1} éléments cochés ({2}%)¦{0} de {1} elementos marcados ({2}%)¦{0} de {1} itens marcados ({2}%)
+{0} items¦{0} items¦{0} Einträge¦{0} éléments¦{0} elementos¦{0} itens
+Last fetched: {0}¦Laatst opgehaald: {0}¦Zuletzt abgerufen: {0}¦Dernière récupération : {0}¦Última obtención: {0}¦Última obtenção: {0}
+OFP data from: {0}¦OFP-data van: {0}¦OFP-Daten vom: {0}¦Données OFP du : {0}¦Datos de OFP del: {0}¦Dados do OFP de: {0}
+Fetching…¦Bezig met ophalen…¦Wird abgerufen…¦Récupération…¦Obteniendo…¦Obtendo…
+Fetch failed: {0}. Check your ID and that you have generated an OFP.¦Ophalen mislukt: {0}. Controleer je ID en of je een OFP hebt gegenereerd.¦Abruf fehlgeschlagen: {0}. Prüfe deine ID und ob du einen OFP erstellt hast.¦Échec de la récupération : {0}. Vérifiez votre ID et que vous avez généré un OFP.¦Error al obtener: {0}. Comprueba tu ID y que hayas generado un OFP.¦Falha ao obter: {0}. Verifique seu ID e se você gerou um OFP.
+Your last saved OFP remains visible.¦Je laatst opgeslagen OFP blijft zichtbaar.¦Dein zuletzt gespeicherter OFP bleibt sichtbar.¦Votre dernier OFP enregistré reste visible.¦Tu último OFP guardado sigue visible.¦Seu último OFP salvo continua visível.
+Failed to display PDF: {0}¦PDF weergeven mislukt: {0}¦PDF konnte nicht angezeigt werden: {0}¦Échec de l'affichage du PDF : {0}¦No se pudo mostrar el PDF: {0}¦Falha ao exibir o PDF: {0}
+Use “Open in new tab” or “Download”.¦Gebruik “Open in nieuw tabblad” of “Download”.¦Nutze „In neuem Tab öffnen“ oder „Herunterladen“.¦Utilisez « Ouvrir dans un nouvel onglet » ou « Télécharger ».¦Usa «Abrir en una pestaña nueva» o «Descargar».¦Use “Abrir em nova aba” ou “Baixar”.
+The PDF reader could not be loaded (internet connection required).¦De PDF-lezer kon niet worden geladen (internetverbinding nodig).¦Der PDF-Reader konnte nicht geladen werden (Internetverbindung erforderlich).¦Le lecteur PDF n'a pas pu être chargé (connexion Internet requise).¦No se pudo cargar el lector de PDF (se requiere conexión a Internet).¦Não foi possível carregar o leitor de PDF (conexão com a internet necessária).
+PDF library could not be loaded (internet connection required).¦PDF-bibliotheek kon niet worden geladen (internetverbinding nodig).¦PDF-Bibliothek konnte nicht geladen werden (Internetverbindung erforderlich).¦La bibliothèque PDF n'a pas pu être chargée (connexion Internet requise).¦No se pudo cargar la biblioteca de PDF (se requiere conexión a Internet).¦Não foi possível carregar a biblioteca de PDF (conexão com a internet necessária).
+PDF export failed: {0}¦PDF-export mislukt: {0}¦PDF-Export fehlgeschlagen: {0}¦Échec de l'export PDF : {0}¦Error al exportar el PDF: {0}¦Falha ao exportar o PDF: {0}
+Delete "{0}" and everything inside it? This cannot be undone.¦"{0}" en alles daarin verwijderen? Dit kan niet ongedaan worden gemaakt.¦„{0}“ und alles darin löschen? Dies kann nicht rückgängig gemacht werden.¦Supprimer « {0} » et tout son contenu ? Cette action est irréversible.¦¿Eliminar «{0}» y todo su contenido? No se puede deshacer.¦Excluir "{0}" e tudo dentro dele? Isso não pode ser desfeito.
+Clear all checkmarks of this checklist?¦Alle vinkjes van deze checklist wissen?¦Alle Häkchen dieser Checkliste löschen?¦Effacer toutes les coches de cette checklist ?¦¿Borrar todas las marcas de esta lista?¦Limpar todas as marcações desta checklist?
+Select General or Airline Specific first.¦Kies eerst General of Airline Specific.¦Wähle zuerst General oder Airline Specific.¦Sélectionnez d'abord General ou Airline Specific.¦Selecciona primero General o Airline Specific.¦Selecione primeiro General ou Airline Specific.
+Folder name (e.g. aircraft, airline or topic):¦Naam van de map (bijv. vliegtuig, airline of onderwerp):¦Ordnername (z. B. Flugzeug, Airline oder Thema):¦Nom du dossier (p. ex. appareil, compagnie ou sujet) :¦Nombre de la carpeta (p. ej. aeronave, aerolínea o tema):¦Nome da pasta (ex.: aeronave, companhia ou assunto):
+Select a folder (General or an airline) first to place the checklist in.¦Kies eerst een map (General of een airline) om de checklist in te plaatsen.¦Wähle zuerst einen Ordner (General oder eine Airline) für die Checkliste.¦Sélectionnez d'abord un dossier (General ou une compagnie) pour y placer la checklist.¦Selecciona primero una carpeta (General o una aerolínea) para la lista.¦Selecione primeiro uma pasta (General ou uma companhia) para a checklist.
+{0} is not a PDF.¦{0} is geen PDF.¦{0} ist kein PDF.¦{0} n'est pas un PDF.¦{0} no es un PDF.¦{0} não é um PDF.
+Saving failed: browser storage is full or blocked.¦Opslaan mislukt: browseropslag is vol of geblokkeerd.¦Speichern fehlgeschlagen: Browser-Speicher ist voll oder blockiert.¦Échec de l'enregistrement : stockage du navigateur plein ou bloqué.¦Error al guardar: el almacenamiento del navegador está lleno o bloqueado.¦Falha ao salvar: armazenamento do navegador cheio ou bloqueado.
+Select a folder to save the checklist in.¦Kies een map waarin de checklist moet komen.¦Wähle einen Ordner zum Speichern der Checkliste.¦Choisissez un dossier pour enregistrer la checklist.¦Elige una carpeta para guardar la lista.¦Escolha uma pasta para salvar a checklist.
+The checklist has no items yet. Use lines like "- ITEM | RESPONSE".¦De checklist bevat nog geen items. Gebruik regels als "- ITEM | RESPONSE".¦Die Checkliste enthält noch keine Punkte. Nutze Zeilen wie "- ITEM | RESPONSE".¦La checklist ne contient pas encore d'éléments. Utilisez des lignes comme "- ITEM | RESPONSE".¦La lista aún no tiene elementos. Usa líneas como "- ITEM | RESPONSE".¦A checklist ainda não tem itens. Use linhas como "- ITEM | RESPONSE".
+Are you sure to refresh?¦Weet je zeker dat je wilt verversen?¦Wirklich aktualisieren?¦Voulez-vous vraiment actualiser ?¦¿Seguro que quieres actualizar?¦Tem certeza de que deseja atualizar?
+Enter your SimBrief ID in Settings first.¦Vul eerst je SimBrief ID in bij Instellingen.¦Gib zuerst deine SimBrief-ID in den Einstellungen ein.¦Saisissez d'abord votre ID SimBrief dans les Paramètres.¦Introduce primero tu ID de SimBrief en Ajustes.¦Informe primeiro seu ID do SimBrief em Configurações.
+Refresh failed: {0}¦Verversen mislukt: {0}¦Aktualisierung fehlgeschlagen: {0}¦Échec de l'actualisation : {0}¦Error al actualizar: {0}¦Falha ao atualizar: {0}
+Refreshing…¦Verversen…¦Aktualisiere…¦Actualisation…¦Actualizando…¦Atualizando…
+Refreshed ✓¦Ververst ✓¦Aktualisiert ✓¦Actualisé ✓¦Actualizado ✓¦Atualizado ✓
+Enter a 4-character ICAO code.¦Voer een ICAO-code van 4 tekens in.¦Gib einen 4-stelligen ICAO-Code ein.¦Saisissez un code OACI de 4 caractères.¦Introduce un código OACI de 4 caracteres.¦Digite um código ICAO de 4 caracteres.
+Loading…¦Laden…¦Lädt…¦Chargement…¦Cargando…¦Carregando…
+No METAR available for {0}.¦Geen METAR beschikbaar voor {0}.¦Kein METAR für {0} verfügbar.¦Aucun METAR disponible pour {0}.¦No hay METAR disponible para {0}.¦Nenhum METAR disponível para {0}.
+{0} data could not be loaded.¦{0}-data kon niet worden geladen.¦{0}-Daten konnten nicht geladen werden.¦Les données {0} n'ont pas pu être chargées.¦No se pudieron cargar los datos de {0}.¦Não foi possível carregar os dados de {0}.
+No {0} ATIS online for {1}.¦Geen {0}-ATIS online voor {1}.¦Kein {0}-ATIS online für {1}.¦Aucun ATIS {0} en ligne pour {1}.¦No hay ATIS de {0} en línea para {1}.¦Nenhum ATIS da {0} online para {1}.
+No TAF in your OFP data for {0}.¦Geen TAF in je OFP-data voor {0}.¦Kein TAF in deinen OFP-Daten für {0}.¦Aucun TAF dans vos données OFP pour {0}.¦No hay TAF en tus datos de OFP para {0}.¦Nenhum TAF nos dados do seu OFP para {0}.
+TAF comes from your OFP; this airport is not in it.¦TAF komt uit je OFP; deze luchthaven staat er niet in.¦TAF stammt aus deinem OFP; dieser Flughafen ist nicht enthalten.¦Le TAF provient de votre OFP ; cet aéroport n'y figure pas.¦El TAF proviene de tu OFP; este aeropuerto no está incluido.¦O TAF vem do seu OFP; este aeroporto não está incluído.
+No NOTAMs found.¦Geen NOTAMs gevonden.¦Keine NOTAMs gefunden.¦Aucun NOTAM trouvé.¦No se encontraron NOTAM.¦Nenhum NOTAM encontrado.
+No NOTAMs for {0} in your OFP.¦Geen NOTAMs voor {0} in je OFP.¦Keine NOTAMs für {0} in deinem OFP.¦Aucun NOTAM pour {0} dans votre OFP.¦No hay NOTAM para {0} en tu OFP.¦Nenhum NOTAM para {0} no seu OFP.
+Your OFP contains no NOTAMs. Enable NOTAMs in the SimBrief options and generate the OFP again.<br>(Fields received: {0})¦Je OFP bevat geen NOTAMs. Zet NOTAMs aan in de SimBrief-opties en genereer de OFP opnieuw.<br>(Ontvangen velden: {0})¦Dein OFP enthält keine NOTAMs. Aktiviere NOTAMs in den SimBrief-Optionen und erstelle den OFP neu.<br>(Empfangene Felder: {0})¦Votre OFP ne contient aucun NOTAM. Activez les NOTAM dans les options SimBrief et régénérez l'OFP.<br>(Champs reçus : {0})¦Tu OFP no contiene NOTAM. Activa los NOTAM en las opciones de SimBrief y genera el OFP de nuevo.<br>(Campos recibidos: {0})¦Seu OFP não contém NOTAMs. Ative os NOTAMs nas opções do SimBrief e gere o OFP novamente.<br>(Campos recebidos: {0})
+{0} · live {1}¦{0} · live {1}¦{0} · live {1}¦{0} · en direct {1}¦{0} · en vivo {1}¦{0} · ao vivo {1}
+SimBrief (OFP) · {0} unavailable¦SimBrief (OFP) · {0} niet beschikbaar¦SimBrief (OFP) · {0} nicht verfügbar¦SimBrief (OFP) · {0} indisponible¦SimBrief (OFP) · {0} no disponible¦SimBrief (OFP) · {0} indisponível
+{0} NOTAMs¦{0} NOTAMs¦{0} NOTAMs¦{0} NOTAM¦{0} NOTAM¦{0} NOTAMs
+ (all airports)¦ (alle luchthavens)¦ (alle Flughäfen)¦ (tous les aéroports)¦ (todos los aeropuertos)¦ (todos os aeroportos)
+Reset everything? All checklists, folders, uploaded PDFs and settings will be deleted.¦Alles resetten? Alle checklists, mappen, geüploade PDF's en instellingen worden verwijderd.¦Alles zurücksetzen? Alle Checklisten, Ordner, hochgeladenen PDFs und Einstellungen werden gelöscht.¦Tout réinitialiser ? Toutes les checklists, dossiers, PDF téléversés et paramètres seront supprimés.¦¿Restablecer todo? Se eliminarán todas las listas, carpetas, PDF subidos y ajustes.¦Redefinir tudo? Todas as checklists, pastas, PDFs carregados e configurações serão excluídos.
+Backup restored.¦Back-up hersteld.¦Backup wiederhergestellt.¦Sauvegarde restaurée.¦Copia restaurada.¦Backup restaurado.
+Invalid backup file.¦Ongeldig back-upbestand.¦Ungültige Backup-Datei.¦Fichier de sauvegarde invalide.¦Archivo de copia no válido.¦Arquivo de backup inválido.
+Notifications¦Meldingen¦Benachrichtigungen¦Notifications¦Notificaciones¦Notificações
+vPilot messages, SELCAL and contact me¦vPilot-berichten, SELCAL en contact me¦vPilot-Nachrichten, SELCAL und Contact me¦Messages vPilot, SELCAL et contact me¦Mensajes de vPilot, SELCAL y contact me¦Mensagens do vPilot, SELCAL e contact me
+Get a sound and a message for vPilot “contact me”, private messages and SELCAL, even when you are away from your PC. Needs the vPilot plugin (see below).¦Krijg een geluid en een bericht bij vPilot “contact me”, privéberichten en SELCAL, ook als je niet achter je pc zit. Vereist de vPilot-plugin (zie onder).¦Erhalte Ton und Nachricht bei vPilot „Contact me“, privaten Nachrichten und SELCAL, auch wenn du nicht am PC bist. Benötigt das vPilot-Plugin (siehe unten).¦Recevez un son et un message pour « contact me », les messages privés et SELCAL de vPilot, même loin de votre PC. Nécessite le plugin vPilot (voir ci-dessous).¦Recibe un sonido y un mensaje para «contact me», mensajes privados y SELCAL de vPilot, incluso lejos de tu PC. Requiere el plugin de vPilot (ver abajo).¦Receba som e mensagem para “contact me”, mensagens privadas e SELCAL do vPilot, mesmo longe do seu PC. Requer o plugin do vPilot (veja abaixo).
+Connection problem: {0}¦Verbindingsprobleem: {0}¦Verbindungsproblem: {0}¦Problème de connexion : {0}¦Problema de conexión: {0}¦Problema de conexão: {0}
+Listening · last check {0}¦Luistert · laatste controle {0}¦Hört zu · letzte Prüfung {0}¦À l’écoute · dernière vérification {0}¦Escuchando · última comprobación {0}¦Ouvindo · última verificação {0}
+Not set up yet. Enter a topic below.¦Nog niet ingesteld. Voer hieronder een topic in.¦Noch nicht eingerichtet. Gib unten ein Topic ein.¦Pas encore configuré. Saisissez un topic ci-dessous.¦Aún sin configurar. Introduce un topic abajo.¦Ainda não configurado. Digite um tópico abaixo.
+Enable sound¦Geluid inschakelen¦Ton aktivieren¦Activer le son¦Activar sonido¦Ativar som
+Test¦Test¦Test¦Test¦Prueba¦Teste
+Setup¦Instellen¦Einrichtung¦Configuration¦Configuración¦Configuração
+Topic (keep it secret)¦Topic (houd geheim)¦Topic (geheim halten)¦Topic (à garder secret)¦Topic (mantenlo en secreto)¦Tópico (mantenha em segredo)
+Server¦Server¦Server¦Serveur¦Servidor¦Servidor
+Generate topic¦Topic genereren¦Topic erzeugen¦Générer un topic¦Generar topic¦Gerar tópico
+Download plugin config¦Plugin-config downloaden¦Plugin-Konfiguration herunterladen¦Télécharger la config du plugin¦Descargar config del plugin¦Baixar config do plugin
+The plugin sends each message to this topic. Download the config file and place it next to the plugin DLL. For background alerts on a phone, install the free ntfy app and subscribe to the same topic.¦De plugin stuurt elk bericht naar dit topic. Download het configbestand en zet het naast de plugin-DLL. Voor meldingen op de achtergrond op een telefoon installeer je de gratis ntfy-app en abonneer je op hetzelfde topic.¦Das Plugin sendet jede Nachricht an dieses Topic. Lade die Konfigurationsdatei herunter und lege sie neben die Plugin-DLL. Für Hintergrundmeldungen auf dem Handy installiere die kostenlose ntfy-App und abonniere dasselbe Topic.¦Le plugin envoie chaque message à ce topic. Téléchargez le fichier de config et placez-le à côté de la DLL du plugin. Pour des alertes en arrière-plan sur téléphone, installez l’app gratuite ntfy et abonnez-vous au même topic.¦El plugin envía cada mensaje a este topic. Descarga el archivo de config y colócalo junto a la DLL del plugin. Para alertas en segundo plano en el móvil, instala la app gratuita ntfy y suscríbete al mismo topic.¦O plugin envia cada mensagem para este tópico. Baixe o arquivo de config e coloque-o ao lado da DLL do plugin. Para alertas em segundo plano no celular, instale o app gratuito ntfy e assine o mesmo tópico.
+Alerts¦Meldingen¦Alarme¦Alertes¦Alertas¦Alertas
+Notifications on¦Meldingen aan¦Benachrichtigungen an¦Notifications activées¦Notificaciones activadas¦Notificações ativadas
+Volume¦Volume¦Lautstärke¦Volume¦Volumen¦Volume
+No notifications yet.¦Nog geen meldingen.¦Noch keine Benachrichtigungen.¦Aucune notification.¦Aún no hay notificaciones.¦Nenhuma notificação ainda.
+Clear all notifications?¦Alle meldingen wissen?¦Alle Benachrichtigungen löschen?¦Effacer toutes les notifications ?¦¿Borrar todas las notificaciones?¦Limpar todas as notificações?
+Enter or generate a topic first.¦Voer eerst een topic in of genereer er een.¦Gib zuerst ein Topic ein oder erzeuge eines.¦Saisissez ou générez d’abord un topic.¦Introduce o genera primero un topic.¦Digite ou gere primeiro um tópico.
+Hoppie ACARS¦Hoppie ACARS¦Hoppie ACARS¦Hoppie ACARS¦Hoppie ACARS¦Hoppie ACARS
+Hoppie logon code¦Hoppie-inlogcode¦Hoppie-Logon-Code¦Code de connexion Hoppie¦Código de acceso de Hoppie¦Código de logon do Hoppie
+Callsign (empty = from your OFP)¦Callsign (leeg = uit je OFP)¦Rufzeichen (leer = aus deinem OFP)¦Indicatif (vide = depuis votre OFP)¦Indicativo (vacío = de tu OFP)¦Indicativo (vazio = do seu OFP)
+Your logon code is stored only in this browser.¦Je inlogcode wordt alleen in deze browser opgeslagen.¦Dein Logon-Code wird nur in diesem Browser gespeichert.¦Votre code n’est stocké que dans ce navigateur.¦Tu código solo se guarda en este navegador.¦Seu código é armazenado apenas neste navegador.
+Background¦Achtergrond¦Hintergrund¦Arrière-plan¦Fondo¦Plano de fundo
+Upload an image to use as app background.¦Upload een afbeelding als achtergrond van de app.¦Lade ein Bild als App-Hintergrund hoch.¦Téléversez une image comme arrière-plan de l’app.¦Sube una imagen como fondo de la app.¦Envie uma imagem como plano de fundo do app.
+Dimming¦Verdonkering¦Abdunkelung¦Assombrissement¦Atenuación¦Escurecimento
+Upload background¦Achtergrond uploaden¦Hintergrund hochladen¦Téléverser l’arrière-plan¦Subir fondo¦Enviar plano de fundo
+Remove¦Verwijderen¦Entfernen¦Supprimer¦Quitar¦Remover
+Hoppie telex and CPDLC¦Hoppie-telex en CPDLC¦Hoppie-Telex und CPDLC¦Télex et CPDLC Hoppie¦Télex y CPDLC de Hoppie¦Telex e CPDLC do Hoppie
+VATSIM Radar and IVAO Webeye¦VATSIM Radar en IVAO Webeye¦VATSIM Radar und IVAO Webeye¦VATSIM Radar et IVAO Webeye¦VATSIM Radar e IVAO Webeye¦VATSIM Radar e IVAO Webeye
+Radar¦Radar¦Radar¦Radar¦Radar¦Radar
+Live traffic maps of the online networks. If the map stays blank, the site may not allow embedding. Use “Open in new tab”.¦Live verkeerskaarten van de online netwerken. Blijft de kaart leeg, dan staat de site inbedden mogelijk niet toe. Gebruik “Open in nieuw tabblad”.¦Live-Verkehrskarten der Online-Netzwerke. Bleibt die Karte leer, erlaubt die Seite das Einbetten möglicherweise nicht. Nutze „In neuem Tab öffnen“.¦Cartes du trafic en direct des réseaux en ligne. Si la carte reste vide, le site n’autorise peut-être pas l’intégration. Utilisez « Ouvrir dans un nouvel onglet ».¦Mapas de tráfico en vivo de las redes online. Si el mapa queda en blanco, puede que el sitio no permita la incrustación. Usa «Abrir en una pestaña nueva».¦Mapas de tráfego ao vivo das redes online. Se o mapa ficar em branco, o site pode não permitir incorporação. Use “Abrir em nova aba”.
+Hoppie ACARS: telex and CPDLC for your flight. Set your logon code in Settings.¦Hoppie ACARS: telex en CPDLC voor je vlucht. Stel je inlogcode in bij Instellingen.¦Hoppie ACARS: Telex und CPDLC für deinen Flug. Lege deinen Logon-Code in den Einstellungen fest.¦Hoppie ACARS : télex et CPDLC pour votre vol. Définissez votre code dans les Paramètres.¦Hoppie ACARS: télex y CPDLC para tu vuelo. Introduce tu código en Ajustes.¦Hoppie ACARS: telex e CPDLC para o seu voo. Defina seu código em Configurações.
+Enter your Hoppie logon code in Settings first.¦Voer eerst je Hoppie-inlogcode in bij Instellingen.¦Gib zuerst deinen Hoppie-Logon-Code in den Einstellungen ein.¦Saisissez d’abord votre code Hoppie dans les Paramètres.¦Introduce primero tu código de Hoppie en Ajustes.¦Digite primeiro seu código do Hoppie em Configurações.
+No callsign. Set one in Settings or load your OFP.¦Geen callsign. Stel er een in bij Instellingen of laad je OFP.¦Kein Rufzeichen. Lege eines in den Einstellungen fest oder lade deinen OFP.¦Aucun indicatif. Définissez-en un dans les Paramètres ou chargez votre OFP.¦Sin indicativo. Define uno en Ajustes o carga tu OFP.¦Sem indicativo. Defina um em Configurações ou carregue seu OFP.
+ACARS error: {0}¦ACARS-fout: {0}¦ACARS-Fehler: {0}¦Erreur ACARS : {0}¦Error de ACARS: {0}¦Erro do ACARS: {0}
+Clear all ACARS messages?¦Alle ACARS-berichten wissen?¦Alle ACARS-Nachrichten löschen?¦Effacer tous les messages ACARS ?¦¿Borrar todos los mensajes ACARS?¦Limpar todas as mensagens ACARS?
+Enter the ATC unit first.¦Voer eerst de ATC-eenheid in.¦Gib zuerst die ATC-Stelle ein.¦Saisissez d’abord l’unité ATC.¦Introduce primero la unidad ATC.¦Digite primeiro a unidade ATC.
+Poll¦Ophalen¦Abrufen¦Interroger¦Consultar¦Consultar
+No messages yet. Click “Poll” to check for messages.¦Nog geen berichten. Klik op “Ophalen” om te controleren.¦Noch keine Nachrichten. Klicke auf „Abrufen“, um zu prüfen.¦Aucun message. Cliquez sur « Interroger » pour vérifier.¦Aún no hay mensajes. Pulsa «Consultar» para comprobar.¦Nenhuma mensagem ainda. Clique em “Consultar” para verificar.
+Welcome aboard¦Welkom aan boord¦Willkommen an Bord¦Bienvenue à bord¦Bienvenido a bordo¦Bem-vindo a bordo
+Home¦Start¦Start¦Accueil¦Inicio¦Início
+Current flight¦Huidige vlucht¦Aktueller Flug¦Vol actuel¦Vuelo actual¦Voo atual
+Open OFP¦OFP openen¦OFP öffnen¦Ouvrir l’OFP¦Abrir OFP¦Abrir OFP
+Open Weather¦Weer openen¦Wetter öffnen¦Ouvrir la météo¦Abrir el tiempo¦Abrir o clima
+Airports¦Luchthavens¦Flughäfen¦Aéroports¦Aeropuertos¦Aeroportos
+Recent¦Recent¦Zuletzt¦Récents¦Recientes¦Recentes
+Local¦Lokaal¦Lokal¦Local¦Local¦Local
+No OFP loaded yet. Click “Refresh OFP” at the top to load your latest SimBrief plan.¦Nog geen OFP geladen. Klik bovenin op “OFP verversen” om je laatste SimBrief-plan te laden.¦Noch kein OFP geladen. Klicke oben auf „OFP aktualisieren“, um deinen letzten SimBrief-Plan zu laden.¦Aucun OFP chargé. Cliquez en haut sur « Actualiser l’OFP » pour charger votre dernier plan SimBrief.¦Aún no hay OFP cargado. Pulsa «Actualizar OFP» arriba para cargar tu último plan de SimBrief.¦Nenhum OFP carregado. Clique em “Atualizar OFP” no topo para carregar seu último plano do SimBrief.
+Normal and special procedures¦Normale en speciale procedures¦Normal- und Sonderverfahren¦Procédures normales et spéciales¦Procedimientos normales y especiales¦Procedimentos normais e especiais
+FCOM, SOP, QRH and more¦FCOM, SOP, QRH en meer¦FCOM, SOP, QRH und mehr¦FCOM, SOP, QRH et plus¦FCOM, SOP, QRH y más¦FCOM, SOP, QRH e mais
+Your SimBrief flight plan¦Je SimBrief-vluchtplan¦Dein SimBrief-Flugplan¦Votre plan de vol SimBrief¦Tu plan de vuelo de SimBrief¦Seu plano de voo do SimBrief
+METAR, ATIS, TAF and NOTAMs¦METAR, ATIS, TAF en NOTAMs¦METAR, ATIS, TAF und NOTAMs¦METAR, ATIS, TAF et NOTAM¦METAR, ATIS, TAF y NOTAM¦METAR, ATIS, TAF e NOTAMs
+Chartfox, Navigraph and Lido¦Chartfox, Navigraph en Lido¦Chartfox, Navigraph und Lido¦Chartfox, Navigraph et Lido¦Chartfox, Navigraph y Lido¦Chartfox, Navigraph e Lido
+Ground services remote¦Grondservice-afstandsbediening¦GSX-Fernbedienung¦Télécommande des services au sol¦Control remoto de servicios en tierra¦Controle remoto dos serviços de solo
+Pen and keyboard notes¦Notities met pen en toetsenbord¦Notizen mit Stift und Tastatur¦Notes au stylet et au clavier¦Notas con lápiz y teclado¦Notas com caneta e teclado
+Language, network and backup¦Taal, netwerk en back-up¦Sprache, Netzwerk und Backup¦Langue, réseau et sauvegarde¦Idioma, red y copia de seguridad¦Idioma, rede e backup
+Skip this section? All open items will be marked as overridden.¦Deze sectie overslaan? Alle openstaande items worden als overschreven gemarkeerd.¦Diesen Abschnitt überspringen? Alle offenen Punkte werden als übersteuert markiert.¦Ignorer cette section ? Tous les points ouverts seront marqués comme contournés.¦¿Omitir esta sección? Todos los puntos abiertos se marcarán como omitidos.¦Pular esta seção? Todos os itens abertos serão marcados como ignorados.
+Skip¦Overslaan¦Überspringen¦Ignorer¦Omitir¦Pular
+★ Special¦★ Speciaal¦★ Spezial¦★ Spécial¦★ Especial¦★ Especial
+SPECIAL¦SPECIAAL¦SPEZIAL¦SPÉCIAL¦ESPECIAL¦ESPECIAL
+Click “Refresh OFP” at the top to load the airports from your OFP, or add an airport on the Weather tab.¦Klik bovenin op “OFP verversen” om de luchthavens uit je OFP te laden, of voeg een luchthaven toe op de Weer-tab.¦Klicke oben auf „OFP aktualisieren“, um die Flughäfen aus deinem OFP zu laden, oder füge einen Flughafen im Wetter-Tab hinzu.¦Cliquez en haut sur « Actualiser l’OFP » pour charger les aéroports de votre OFP, ou ajoutez un aéroport dans l’onglet Météo.¦Haz clic arriba en «Actualizar OFP» para cargar los aeropuertos de tu OFP, o añade uno en la pestaña Meteorología.¦Clique em “Atualizar OFP” no topo para carregar os aeroportos do seu OFP, ou adicione um aeroporto na aba Meteorologia.
+Navigraph does not allow its charts to be shown inside other apps. Open it in a new tab instead.¦Navigraph staat niet toe dat de kaarten in andere apps worden getoond. Open het in plaats daarvan in een nieuw tabblad.¦Navigraph erlaubt nicht, dass seine Karten in anderen Apps angezeigt werden. Öffne es stattdessen in einem neuen Tab.¦Navigraph n’autorise pas l’affichage de ses cartes dans d’autres applications. Ouvrez-le plutôt dans un nouvel onglet.¦Navigraph no permite mostrar sus cartas dentro de otras aplicaciones. Ábrelo en una pestaña nueva.¦A Navigraph não permite exibir suas cartas dentro de outros aplicativos. Abra em uma nova aba.
+Pick a chart source. All sources open externally in a new tab. The Navigraph app button (orange border) opens the Navigraph app on your tablet.¦Kies een kaartbron. Webbronnen worden op deze pagina getoond. De Navigraph-appknop (oranje rand) opent de Navigraph-app op je tablet.¦Wähle eine Kartenquelle. Web-Quellen werden auf dieser Seite angezeigt. Die Navigraph-App-Schaltfläche (orange Rand) öffnet die Navigraph-App auf deinem Tablet.¦Choisissez une source de cartes. Les sources web s’affichent sur cette page. Le bouton de l’app Navigraph (bordure orange) ouvre l’app Navigraph sur votre tablette.¦Elige una fuente de cartas. Las fuentes web se muestran en esta página. El botón de la app Navigraph (borde naranja) abre la app Navigraph en tu tableta.¦Escolha uma fonte de cartas. As fontes web são exibidas nesta página. O botão do app Navigraph (borda laranja) abre o app Navigraph no seu tablet.
+Blank or an error message? This provider may not allow embedding, or needs you to log in on its own page first. Use “Open in new tab”.¦Leeg of een foutmelding? Deze aanbieder staat inbedden mogelijk niet toe, of je moet eerst inloggen op de eigen pagina. Gebruik “Open in nieuw tabblad”.¦Leer oder eine Fehlermeldung? Dieser Anbieter erlaubt das Einbetten möglicherweise nicht oder du musst dich zuerst auf seiner eigenen Seite anmelden. Nutze „In neuem Tab öffnen“.¦Page vide ou message d’erreur ? Ce fournisseur n’autorise peut-être pas l’intégration, ou vous devez d’abord vous connecter sur sa propre page. Utilisez « Ouvrir dans un nouvel onglet ».¦¿En blanco o con un error? Puede que este proveedor no permita la incrustación o que primero debas iniciar sesión en su propia página. Usa «Abrir en una pestaña nueva».¦Em branco ou com erro? Este provedor pode não permitir incorporação ou exigir login na própria página antes. Use “Abrir em nova aba”.
+No PDFs in Documentation yet. Upload your chart PDFs there.¦Nog geen PDF's in Documentation. Upload daar je kaart-PDF's.¦Noch keine PDFs in der Dokumentation. Lade dort deine Karten-PDFs hoch.¦Aucun PDF dans la documentation. Téléversez-y vos cartes en PDF.¦Aún no hay PDF en Documentación. Sube allí tus cartas en PDF.¦Ainda não há PDFs na Documentação. Envie lá suas cartas em PDF.
+Scratchpad¦Kladblok¦Notizblock¦Bloc-notes¦Bloc de notas¦Bloco de notas
+Charts¦Kaarten¦Karten¦Cartes¦Cartas¦Cartas
+Block Fuel¦Blokbrandstof¦Blockkraftstoff¦Carburant bloc¦Combustible en bloque¦Combustível de bloco
+BAX (Bag/Cargo)¦BAX (bagage/vracht)¦BAX (Gepäck/Fracht)¦BAX (bagages/fret)¦BAX (equipaje/carga)¦BAX (bagagem/carga)
+Payload¦Payload¦Nutzlast¦Charge marchande¦Carga de pago¦Carga paga
+Could not read this image.¦Kan deze afbeelding niet lezen.¦Dieses Bild konnte nicht gelesen werden.¦Impossible de lire cette image.¦No se pudo leer esta imagen.¦Não foi possível ler esta imagem.
+Skip checklist¦Checklist overslaan¦Checkliste überspringen¦Ignorer la checklist¦Omitir lista¦Pular checklist
+Skip this checklist? All open items will be marked as overridden.¦Deze checklist overslaan? Alle openstaande items worden als overschreven gemarkeerd.¦Diese Checkliste überspringen? Alle offenen Punkte werden als übersteuert markiert.¦Ignorer cette checklist ? Tous les points ouverts seront marqués comme contournés.¦¿Omitir esta lista? Todos los puntos abiertos se marcarán como omitidos.¦Pular esta checklist? Todos os itens abertos serão marcados como ignorados.
+overridden¦overschreven¦übersteuert¦contourné(s)¦omitido(s)¦ignorado(s)
+Checklist skipped.¦Checklist overgeslagen.¦Checkliste übersprungen.¦Checklist ignorée.¦Lista omitida.¦Checklist ignorada.
+Open airport charts in your preferred chart app. Charts open in a new tab, because these services cannot be embedded. Edit the link templates in Settings.¦Open luchthavenkaarten in je favoriete kaartenapp. Kaarten openen in een nieuw tabblad, omdat deze diensten niet kunnen worden ingebed. Pas de linksjablonen aan in Instellingen.¦Öffne Flughafenkarten in deiner bevorzugten Karten-App. Karten öffnen sich in einem neuen Tab, da diese Dienste nicht eingebettet werden können. Passe die Link-Vorlagen in den Einstellungen an.¦Ouvrez les cartes d’aéroport dans votre application préférée. Les cartes s’ouvrent dans un nouvel onglet, car ces services ne peuvent pas être intégrés. Modifiez les modèles de liens dans les Paramètres.¦Abre las cartas de aeropuerto en tu aplicación preferida. Se abren en una pestaña nueva porque estos servicios no se pueden incrustar. Edita las plantillas de enlace en Ajustes.¦Abra as cartas do aeroporto no seu aplicativo preferido. Elas abrem em uma nova aba, pois esses serviços não podem ser incorporados. Edite os modelos de link em Configurações.
+Open {0}¦Open {0}¦{0} öffnen¦Ouvrir {0}¦Abrir {0}¦Abrir {0}
+Not configured. Add a link in Settings.¦Niet ingesteld. Voeg een link toe in Instellingen.¦Nicht konfiguriert. Füge einen Link in den Einstellungen hinzu.¦Non configuré. Ajoutez un lien dans les Paramètres.¦No configurado. Añade un enlace en Ajustes.¦Não configurado. Adicione um link em Configurações.
+Enter the address of your GSX remote page (http://<address>/).¦Voer het adres van je GSX-remotepagina in (http://<adres>/).¦Gib die Adresse deiner GSX-Remote-Seite ein (http://<Adresse>/).¦Saisissez l’adresse de votre page distante GSX (http://<adresse>/).¦Introduce la dirección de tu página remota de GSX (http://<dirección>/).¦Digite o endereço da sua página remota do GSX (http://<endereço>/).
+If the page stays blank, your browser may block http content inside an https page. Use “Open in new tab”, or open this hub over http.¦Blijft de pagina leeg, dan blokkeert je browser mogelijk http-inhoud op een https-pagina. Gebruik “Open in nieuw tabblad” of open deze hub via http.¦Bleibt die Seite leer, blockiert dein Browser möglicherweise http-Inhalte auf einer https-Seite. Nutze „In neuem Tab öffnen“ oder öffne diesen Hub über http.¦Si la page reste vide, votre navigateur bloque peut-être le contenu http dans une page https. Utilisez « Ouvrir dans un nouvel onglet » ou ouvrez ce hub en http.¦Si la página queda en blanco, tu navegador puede estar bloqueando contenido http dentro de una página https. Usa «Abrir en una pestaña nueva» o abre este hub por http.¦Se a página ficar em branco, seu navegador pode estar bloqueando conteúdo http em uma página https. Use “Abrir em nova aba” ou abra este hub por http.
+No GSX address set yet.¦Nog geen GSX-adres ingesteld.¦Noch keine GSX-Adresse festgelegt.¦Aucune adresse GSX définie.¦Aún no hay dirección de GSX.¦Nenhum endereço do GSX definido ainda.
+Reload¦Herladen¦Neu laden¦Recharger¦Recargar¦Recarregar
+Saved ✓¦Opgeslagen ✓¦Gespeichert ✓¦Enregistré ✓¦Guardado ✓¦Salvo ✓
+GSX address¦GSX-adres¦GSX-Adresse¦Adresse GSX¦Dirección de GSX¦Endereço do GSX
+Chart links¦Kaartlinks¦Karten-Links¦Liens des cartes¦Enlaces de cartas¦Links das cartas
+Link templates use {ICAO} as a placeholder. Leave empty to disable a provider.¦Linksjablonen gebruiken {ICAO} als plaatshouder. Laat leeg om een aanbieder uit te schakelen.¦Link-Vorlagen verwenden {ICAO} als Platzhalter. Leer lassen, um einen Anbieter zu deaktivieren.¦Les modèles utilisent {ICAO} comme paramètre. Laissez vide pour désactiver un fournisseur.¦Las plantillas usan {ICAO} como marcador. Déjalo vacío para desactivar un proveedor.¦Os modelos usam {ICAO} como espaço reservado. Deixe vazio para desativar um provedor.
+Save links¦Links opslaan¦Links speichern¦Enregistrer les liens¦Guardar enlaces¦Salvar links
+Write with a pen or finger and type notes with the keyboard. Everything is saved automatically.¦Schrijf met een pen of vinger en typ notities met het toetsenbord. Alles wordt automatisch opgeslagen.¦Schreibe mit Stift oder Finger und tippe Notizen mit der Tastatur. Alles wird automatisch gespeichert.¦Écrivez au stylet ou au doigt et saisissez des notes au clavier. Tout est enregistré automatiquement.¦Escribe con lápiz o dedo y teclea notas con el teclado. Todo se guarda automáticamente.¦Escreva com caneta ou dedo e digite notas com o teclado. Tudo é salvo automaticamente.
+Pen¦Pen¦Stift¦Stylo¦Lápiz¦Caneta
+Eraser¦Gum¦Radierer¦Gomme¦Borrador¦Borracha
+Pen only¦Alleen pen¦Nur Stift¦Stylet uniquement¦Solo lápiz¦Somente caneta
+Undo¦Ongedaan maken¦Rückgängig¦Annuler¦Deshacer¦Desfazer
+Clear¦Wissen¦Löschen¦Effacer¦Borrar¦Limpar
+Export PNG¦PNG exporteren¦PNG exportieren¦Exporter en PNG¦Exportar PNG¦Exportar PNG
+Notes¦Notities¦Notizen¦Notes¦Notas¦Notas
+Type notes here…¦Typ hier notities…¦Notizen hier eingeben…¦Saisissez vos notes ici…¦Escribe tus notas aquí…¦Digite suas notas aqui…
+Clear the whole scratchpad?¦Het hele kladblok wissen?¦Den gesamten Notizblock löschen?¦Effacer tout le bloc-notes ?¦¿Borrar todo el bloc de notas?¦Limpar todo o bloco de notas?
+`.split('\n').forEach(l=>{const p=l.split('¦');D[p[0]]=p.slice(1)});
+const t=(k,...a)=>{let v=(ST.lang!='en'&&D[k]&&D[k][LI[ST.lang]])||k;a.forEach((x,i)=>v=v.split('{'+i+'}').join(x));return v};
+const SKIP='.row,.sec,.ti,pre,textarea,.chips,.mt,.card b,.note,.tr,option,.unit';
+function xt(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;const v=n.nodeValue.trim();if(v&&D[v]&&D[v][LI[ST.lang]])n.nodeValue=n.nodeValue.replace(v,D[v][LI[ST.lang]])}
+function xl(r){if(ST.lang=='en')return;if(!(r.closest&&r.closest(SKIP))){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(xt)}
+  [r,...r.querySelectorAll('[placeholder],[title],[aria-label]')].forEach(e=>['placeholder','title','aria-label'].forEach(at=>{const v=e.getAttribute&&e.getAttribute(at);if(v&&D[v]&&D[v][LI[ST.lang]])e.setAttribute(at,D[v][LI[ST.lang]])}))}
+if(ST.lang!='en')new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>n.nodeType==3?xt(n):n.nodeType==1&&xl(n)))).observe(document.body,{childList:true,subtree:true});
 
 /* ---------- storage ---------- */
-const K='jrsim.hub.v1';
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const uid=()=>Math.random().toString(36).slice(2,10);
-const title=md=>(md.match(/^#\s+(.*)/m)||[,'Untitled checklist'])[1].trim();
-function fresh(){const n=[{id:'cl-gen',sec:'cl',parent:null,type:'folder',name:'General',lock:1},{id:'cl-air',sec:'cl',parent:null,type:'folder',name:'Airline Specific',lock:1}];
-  SEED.forEach(md=>n.push({id:uid(),sec:'cl',parent:'cl-gen',type:'file',name:title(md),md}));return{nodes:n,checks:{},open:{'cl-gen':1}}}
+const folders=()=>[{id:'cl-gen',sec:'cl',parent:null,type:'folder',name:'General',lock:1},{id:'cl-air',sec:'cl',parent:null,type:'folder',name:'Airline Specific',lock:1}];
+function fresh(){const n=folders();SEED.forEach(md=>n.push({id:uid(),sec:'cl',parent:'cl-gen',type:'file',name:sname(md),md,seed:slug(sname(md))}));return{nodes:n,checks:{},open:{'cl-gen':1},seedV:SV}}
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}S=S||fresh();
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('Saving failed: browser storage is full or blocked.')}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert(t('Saving failed: browser storage is full or blocked.'))}};
+if((S.seedV||0)<SV){SEED.forEach(md=>{const nm=sname(md),k=slug(nm),n=S.nodes.find(x=>x.sec=='cl'&&x.type=='file'&&(x.seed===k||(!x.seed&&x.name===nm)));if(n){n.md=md;n.seed=k}else S.nodes.push({id:uid(),sec:'cl',parent:'cl-gen',type:'file',name:nm,md,seed:k})});S.seedV=SV;save()}
 const db=new Promise(r=>{const q=indexedDB.open('jrsim-hub',1);q.onupgradeneeded=()=>q.result.createObjectStore('pdf');q.onsuccess=()=>r(q.result)});
 const tx=async(m,f)=>{const d=await db;return new Promise((res,rej)=>{const t=d.transaction('pdf',m),o=f(t.objectStore('pdf'));t.oncomplete=()=>res(o.result);t.onerror=()=>rej(t.error)})};
 
 /* ---------- state ---------- */
-let sec='cl',sel=null,V={t:'folder',id:null},url=null;
+let sec='home',sel=null,V={t:'home',id:null},url=null;const NT=['home','ofp','wx','set','ch','gsx','pad','acars','radar','notif'];
 const get=id=>S.nodes.find(n=>n.id===id);
-const kids=(s,p)=>S.nodes.filter(n=>n.sec===s&&n.parent===p).sort((a,b)=>(b.type=='folder')-(a.type=='folder')||a.name.localeCompare(b.name,'nl'));
+const logoOf=n=>{for(let x=n,i=0;x&&i<12;x=get(x.parent),i++)if(x.logo)return{src:x.logo,own:x===n};return null};
+const lgi=n=>{const L=logoOf(n);return L?`<img class="lgi ${L.own?'':'inh'}" src="${L.src}" alt="">`:''};
+const kids=(s,p)=>S.nodes.filter(n=>n.sec===s&&n.parent===p).sort((a,b)=>(b.type=='folder')-(a.type=='folder')||a.name.localeCompare(b.name,'en'));
 const path=id=>{const n=get(id);return n?(n.parent?path(n.parent)+' / ':'')+n.name:''};
+const dl=(name,content,type)=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+const exportMd=(name,md)=>{if(!/^#\s/m.test(md))md='# '+name+'\n'+md;dl((name.replace(/[^\w.-]+/g,'_').replace(/^_+|_+$/g,'')||'checklist')+'.md',md,'text/markdown;charset=utf-8')};
 
 /* ---------- checklist parser ---------- */
-function parse(md){const T={secs:[],n:0};let s=null,m;
+function parse(md,ov){const T={secs:[],n:0};let s=null,m;
   md.split(/\r?\n/).forEach(l=>{if(!l.trim()||/^#\s/.test(l))return;
-    if(m=l.match(/^##\s+(.*)/)){T.secs.push(s={name:m[1].trim(),rows:[]});return}
-    if(!s)T.secs.push(s={name:'Checklist',rows:[]});
-    if(m=l.match(/^>\s*(.*)/))s.rows.push({note:m[1]});
+    if(m=l.match(/^##\s+(.*)/)){const sp=/\{special\}\s*$/i.test(m[1]);const nm=m[1].replace(/\s*\{special\}\s*$/i,'').trim();T.secs.push(s={name:nm,sp:ov&&nm in ov?!!ov[nm]:sp,i:T.secs.length,rows:[]});return}
+    if(!s)T.secs.push(s={name:'Checklist',sp:false,i:T.secs.length,rows:[]});
+    m=l.match(/^###\s+(.*)/)||l.match(/^>\s*(.*)/);
+    if(m)s.rows.push({note:m[1]});
+    else if(/^\s*\|/.test(l)){if(/^\s*\|[\s:|-]+\|?\s*$/.test(l))return;s.rows.push({tr:l.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.replace(/\*\*/g,'').trim())})}
     else if(m=l.match(/^(\s*)[-*]\s+(.*)/)){const[a,...b]=m[2].split('|');s.rows.push({k:T.n++,sub:!!m[1].length,a:a.trim(),b:b.join('|').trim()})}});
   return T}
-function secsHTML(T,c){return`<div class="secs">`+T.secs.map(s=>{const it=s.rows.filter(r=>r.a!==undefined),ok=c&&it.length&&it.every(r=>c[r.k]);
-  return`<section class="sec ${ok?'ok':''}"><h3><span>${esc(s.name)}</span><span>${c?it.filter(r=>c[r.k]).length+'/'+it.length:''}</span></h3>`+s.rows.map(r=>r.note!==undefined?`<div class="note">${esc(r.note)}</div>`:
-  `<div class="row ${r.sub?'sub':''} ${c&&c[r.k]?'d':''}" data-k="${r.k}" tabindex="0" role="checkbox" aria-checked="${!!(c&&c[r.k])}"><span class="box"></span><span class="a">${esc(r.a)}</span>${r.b?`<span class="dots"></span><span class="b">${esc(r.b)}</span>`:''}</div>`).join('')+`</section>`}).join('')+`</div>`}
+function secsHTML(T,c,mode,ed){return`<div class="secs">`+T.secs.filter(s=>mode==2||(mode==1)===s.sp).map(s=>{const it=s.rows.filter(r=>r.k!==undefined),ok=c&&it.length&&it.every(r=>c[r.k]);
+  return`<section class="sec ${s.sp?'sp':''} ${ok?'ok':''}"><h3><span>${s.sp?'<span class="spb">SPECIAL</span> ':''}${esc(s.name)}</span><span class="hr">${c?it.filter(r=>c[r.k]).length+'/'+it.length:''}${ed?`<button class="mini" data-skip="${s.i}" title="Skip this section">Skip</button><button class="mini ${s.sp?'on':''}" data-sp="${s.i}" title="Mark as special procedure">★ Special</button>`:''}</span></h3>`+s.rows.map(r=>r.note!==undefined?`<div class="note">${esc(r.note)}</div>`:r.tr?`<div class="tr">${r.tr.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:
+  `<div class="row ${r.sub?'sub':''} ${c&&c[r.k]?(c[r.k]==2?'d ov':'d'):''}" data-k="${r.k}" tabindex="0" role="checkbox" aria-checked="${!!(c&&c[r.k])}"><span class="box"></span><span class="a">${esc(r.a)}</span>${r.b?`<span class="dots"></span><span class="b">${esc(r.b)}</span>`:''}</div>`).join('')+`</section>`}).join('')+`</div>`}
 
 /* ---------- actions ---------- */
-function newFolder(){if(sec=='cl'&&!sel)return alert('Select General or Airline Specific first.');
-  const n=prompt('Folder name (e.g. aircraft, airline or topic):');if(!n||!n.trim())return;
-  const id=uid();S.nodes.push({id,sec,parent:sel,type:'folder',name:n.trim()});if(sel)S.open[sel]=1;save();render()}
-function upload(){if(sec=='cl'&&!sel)return alert('Select a folder (General or an airline) first to place the checklist in.');
+function newFolder(){if(sec=='cl'&&!sel)return alert(t('Select General or Airline Specific first.'));
+  const n=prompt(t('Folder name (e.g. aircraft, airline or topic):'));if(!n||!n.trim())return;
+  S.nodes.push({id:uid(),sec,parent:sel,type:'folder',name:n.trim()});if(sel)S.open[sel]=1;save();render()}
+function upload(){if(sec=='cl'&&!sel)return alert(t('Select a folder (General or an airline) first to place the checklist in.'));
   const f=$('#file');f.accept=sec=='cl'?'.md,.markdown,.txt':'application/pdf,.pdf';f.multiple=true;f.value='';f.onchange=async()=>{
     for(const x of f.files){const nm=x.name.replace(/\.[^.]+$/,'');
-      if(sec=='cl'){const md=await x.text();S.nodes.push({id:uid(),sec,parent:sel,type:'file',name:title(md)==='Untitled checklist'?nm:title(md),md})}
-      else{if(!/pdf$/i.test(x.name)){alert(x.name+' is not a PDF.');continue}const id=uid();await tx('readwrite',o=>o.put(x,id));S.nodes.push({id,sec,parent:sel,type:'file',name:nm})}}
+      if(sec=='cl'){const md=await x.text();S.nodes.push({id:uid(),sec,parent:sel,type:'file',name:title(md)==='Untitled checklist'?nm:sname(md),md})}
+      else{if(!/pdf$/i.test(x.name)){alert(t('{0} is not a PDF.',x.name));continue}const id=uid();await tx('readwrite',o=>o.put(x,id));S.nodes.push({id,sec,parent:sel,type:'file',name:nm})}}
     if(sel)S.open[sel]=1;save();render()};f.click()}
 async function del(){const n=get(sel);if(!n||n.lock)return;
-  if(!confirm(`Delete "${n.name}" and everything inside it? This cannot be undone.`))return;
+  if(!confirm(t('Delete "{0}" and everything inside it? This cannot be undone.',n.name)))return;
   const ids=[],walk=i=>{ids.push(i);S.nodes.filter(x=>x.parent===i).forEach(x=>walk(x.id))};walk(n.id);
   for(const i of ids)if(sec=='doc'&&get(i).type=='file')await tx('readwrite',o=>o.delete(i));
   S.nodes=S.nodes.filter(x=>!ids.includes(x.id));ids.forEach(i=>delete S.checks[i]);
   sel=n.parent;V={t:'folder',id:sel};save();render()}
 function open(id){const n=get(id);if(n.type=='folder'){S.open[id]=!S.open[id]||V.id!==id?1:0;sel=id;V={t:'folder',id};save()}
-  else{sel=n.parent;V={t:n.sec=='cl'?'cl':'pdf',id}}render()}
-function exportMd(name,md){if(!/^#\s/m.test(md))md='# '+name+'\n'+md;
-  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));
-  a.href=u;a.download=(name.replace(/[^\w.-]+/g,'_').replace(/^_+|_+$/g,'')||'checklist')+'.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function tab(s){sec=s;sel=null;V={t:s=='ofp'||s=='wx'?s:'folder',id:null};render()}
+  else{sel=n.parent;V={t:n.sec=='cl'?'cl':'pdf',id,tab:0};S.recent=[id,...(S.recent||[]).filter(x=>x!==id)].slice(0,6);save()}render()}
+function tab(s){sec=s;sel=null;V={t:NT.includes(s)?s:'folder',id:null};render()}
 
-/* ---------- OFP (SimBrief) ---------- */
-const OK='jrsim.ofp.v1';let O;try{O=JSON.parse(localStorage.getItem(OK))}catch(e){}O=O||{id:'',data:null,at:null};
-const saveO=()=>{try{localStorage.setItem(OK,JSON.stringify(O))}catch(e){}};
-function ofpView(msg,err){const d=O.data,un=d&&d.params&&d.params.units?(/^K/i.test(d.params.units)?'KG':'LBS'):'–';
-  let h=`<h1>OFP</h1><div class="mu">Show your latest generated SimBrief plan. Enter your Pilot ID (numbers) or username.</div>
-  <div class="bar2"><input id="oid" placeholder="SimBrief Pilot ID or username" value="${esc(O.id)}" size="30"><button class="btn pri" id="ofetch">Fetch</button><a class="btn" href="https://dispatch.simbrief.com/" target="_blank" rel="noopener">Create new OFP</a><div class="unit" title="Weight unit of this OFP">${un}</div></div>
-  <div class="hint" id="omsg" ${err?'style="color:var(--rd)"':''}>${msg||(O.at?'Last fetched: '+esc(O.at):'')}</div>`;
-  if(!d)return h+'<div class="empty">No OFP loaded yet. Generate a flight plan in SimBrief first, then click Fetch.</div>';
-  const g=d.general||{},o=d.origin||{},de=d.destination||{},a=d.aircraft||{},w=d.weights||{},e=+((d.times||{}).est_time_enroute||0),
-  num=(v,x)=>v===undefined||v===null||v===''||isNaN(+v)?'':(+v).toLocaleString('en-GB')+(x||''),sg=v=>v===undefined||v===null||v===''||isNaN(+v)?'':(+v>=0?'+':'')+(+v),
-  wind=g.avg_wind_dir!==undefined&&g.avg_wind_spd!==undefined?String(g.avg_wind_dir).padStart(3,'0')+'/'+g.avg_wind_spd+' kt':g.avg_wind_comp!==undefined?sg(g.avg_wind_comp)+' kt':'',
-  cell=(l,v)=>`<div class="card" style="cursor:default"><span>${l}</span><b>${esc(v||'–')}</b></div>`,
-  pu=d.files&&d.files.pdf?(d.files.directory||'https://www.simbrief.com/ofp/flightplans/')+d.files.pdf.link:'';
-  return h+`<div class="kp c6">`+cell('Flight',(g.icao_airline||'')+(g.flight_number||''))+cell('Callsign',(d.atc&&d.atc.callsign)||g.callsign)+cell('Route',(o.icao_code||'')+' → '+(de.icao_code||''))+cell('Aircraft',(a.icaocode||'')+(a.reg?' ('+a.reg+')':''))+cell('Distance',num(g.route_distance,' NM'))+cell('Flight Time',e?Math.floor(e/3600)+':'+String(Math.floor(e%3600/60)).padStart(2,'0'):'')+`</div>
-  <div class="kp c7">`+cell('Cost Index',g.costindex)+cell('AVG Wind',wind)+cell('AVG ISA',g.avg_temp_dev!==undefined?sg(g.avg_temp_dev)+'°C':'')+cell('Estimated TOW',num(w.est_tow,' '+un))+cell('Estimated LAW',num(w.est_ldw,' '+un))+cell('Estimated ZFW',num(w.est_zfw,' '+un))+cell('Cruise Level (Initial)',g.initial_altitude?'FL'+Math.round(g.initial_altitude/100):'')+`</div>
-  <div class="head" style="margin-top:16px"><div class="mu" style="max-width:70ch">${esc(g.route||'')}</div><div class="sp"></div>${pu?`<a class="btn" href="${esc(pu)}" target="_blank" rel="noopener">SimBrief PDF</a>`:''}<button class="btn" id="dpf">Download PDF</button><button class="btn" id="dtx">Download .txt</button><button class="btn" id="dht">Download .html</button></div>
-  <iframe id="ofr" sandbox title="OFP"></iframe>`}
-const JP='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';let jsP;
-const loadJs=()=>jsP||(jsP=new Promise((ok,no)=>{if(window.jspdf)return ok();const e=document.createElement('script');e.src=JP;e.onload=ok;e.onerror=()=>{jsP=null;no(new Error('PDF library could not be loaded (internet connection required).'))};document.head.append(e)}));
-async function ofpPdf(txt,nm){await loadJs();const doc=new jspdf.jsPDF({unit:'pt',format:'a4'}),m=32,lh=8.6,H=doc.internal.pageSize.getHeight(),Wd=doc.internal.pageSize.getWidth()-2*m;
-  doc.setFont('courier','normal');doc.setFontSize(7);let y=m+6;
-  txt.replace(/\t/g,'    ').replace(/[^\x00-\xFF]/g,'?').split(/\r?\n/).forEach(l=>doc.splitTextToSize(l.replace(/\s+$/,''),Wd).forEach(r=>{if(y>H-m){doc.addPage();y=m+6}doc.text(r,m,y);y+=lh}));
-  doc.save(nm+'.pdf')}
-function dl(name,content,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function bindOfp(){const d=O.data;
-  if(d&&d.text&&$('#dtx')){const g=d.general||{},o=d.origin||{},de=d.destination||{},nm=('OFP_'+(g.icao_airline||'')+(g.flight_number||'')+'_'+(o.icao_code||'')+'-'+(de.icao_code||'')).replace(/[^\w-]+/g,'_'),h=d.text.plan_html||'';
-    const T=()=>new DOMParser().parseFromString(h.replace(/<br\s*\/?>/gi,'\n'),'text/html').body.textContent;
-    $('#dtx').onclick=()=>dl(nm+'.txt',T(),'text/plain;charset=utf-8');
-    $('#dpf').onclick=async()=>{try{await ofpPdf(T(),nm)}catch(x){alert('PDF export failed: '+x.message)}};
-    $('#dht').onclick=()=>dl(nm+'.html','<!doctype html><meta charset="utf-8"><title>'+nm+'</title><style>body{font:13px/1.35 ui-monospace,Consolas,monospace;padding:16px}</style>'+h,'text/html;charset=utf-8')}
-  if(d&&d.text)$('#ofr').srcdoc='<style>body{margin:0;padding:16px;background:#0d1726;color:#dbe5f3;font:13px/1.35 ui-monospace,Consolas,monospace}pre{margin:0}</style>'+d.text.plan_html;
-  const go=async()=>{const id=$('#oid').value.trim();if(!id)return;$('#omsg').textContent='Fetching…';
-    try{await loadOfp(id);$('#main').innerHTML=ofpView();bindOfp()}
-    catch(x){$('#main').innerHTML=ofpView('Fetch failed: '+x.message+'. Check your ID and that you have generated an OFP. '+(O.data?'Your last saved OFP remains visible.':''),1);$('#oid').value=id;bindOfp()}};
-  $('#ofetch').onclick=go;$('#oid').onkeydown=e=>{if(e.key=='Enter')go()}}
-
-/* ---------- views ---------- */
+/* ---------- folder & checklist views ---------- */
 function folderView(){const kk=kids(sec,sel),n=get(sel);
-  let h=`<div class="crumb">${sel?esc(path(sel)):sec=='cl'?'Checklists':'Documentation'}</div><h1>${n?esc(n.name):sec=='cl'?'Checklists':'Documentation'}</h1>
+  let h=`<div class="crumb">${sel?esc(path(sel)):sec=='cl'?'Checklists':'Documentation'}</div><div class="fh">${n?`<button class="lgbox ${logoOf(n)?'has':''}" id="fl" aria-label="Logo">${logoOf(n)?`<img class="${logoOf(n).own?'':'inh'}" src="${logoOf(n).src}" alt="">`:'+ Logo'}</button>`:''}<h1>${n?esc(n.name):sec=='cl'?'Checklists':'Documentation'}</h1></div>
   <div class="mu">${sec=='cl'?'Select a checklist to tick off its items, or create your own in the editor.':'Create folders per aircraft and per document type (FCOM, SOP, QRH…) and upload your PDF files.'}</div>`;
-  if(!kk.length)h+=`<div class="empty">${sec=='cl'&&!sel?'':'This folder is empty. Use “+ Folder” to create a subfolder or “Upload” to add a file.'}</div>`;
-  else h+=`<div class="grid">`+kk.map(k=>`<div class="card" data-id="${k.id}"><b>${k.type=='folder'?'▸ ':''}${esc(k.name)}</b><span>${k.type=='folder'?kids(sec,k.id).length+' items':sec=='cl'?'Interactive checklist':'PDF document'}</span></div>`).join('')+`</div>`;
+  if(!kk.length)h+=sec=='cl'&&!sel?'':`<div class="empty">This folder is empty. Use “+ Folder” to create a subfolder or “Upload” to add a file.</div>`;
+  else h+=`<div class="grid">`+kk.map(k=>`<div class="card" data-id="${k.id}"><b>${lgi(k)}${k.type=='folder'?'▸ ':''}${esc(k.name)}</b><span>${k.type=='folder'?t('{0} items',kids(sec,k.id).length):sec=='cl'?'Interactive checklist':'PDF document'}</span></div>`).join('')+`</div>`;
   return h}
-function clView(){const n=get(V.id),T=parse(n.md),c=S.checks[n.id]||(S.checks[n.id]={}),d=Object.values(c).filter(Boolean).length,pct=T.n?Math.round(d/T.n*100):0;
-  return`<div class="crumb">${esc(path(n.parent))}</div><div class="head"><div><h1>${esc(n.name)}</h1><div class="mu">${d} of ${T.n} items checked (${pct}%)</div></div><div class="sp"></div>
-  <div class="bar"><i style="width:${pct}%"></i></div><button class="btn" id="reset">Reset</button><button class="btn" id="edit">Edit</button><button class="btn" id="xmd">Export .md</button><button class="btn" onclick="print()">Print</button></div>
-  ${T.n&&d==T.n?'<div class="done">All items checked.</div>':''}`+secsHTML(T,c)}
+function clView(){const n=get(V.id),T=parse(n.md,n.spo),c=S.checks[n.id]||(S.checks[n.id]={}),hasSp=T.secs.some(s=>s.sp),tb=hasSp?(V.tab|0):0,
+  N=T.secs.filter(s=>!s.sp).flatMap(s=>s.rows.filter(r=>r.k!==undefined)),d=N.filter(r=>c[r.k]).length,pct=N.length?Math.round(d/N.length*100):0,ov=N.filter(r=>c[r.k]==2).length;
+  return`<div class="crumb">${esc(path(n.parent))}</div><div class="head"><div><h1>${logoOf(n)?`<img class="lgh" src="${logoOf(n).src}" alt="">`:''}${esc(n.name)}</h1><div class="mu">${t('{0} of {1} items checked ({2}%)',d,N.length,pct)}${ov?` · <span style="color:var(--am)">${ov} <span>overridden</span></span>`:''}</div></div><div class="sp"></div>
+  <div class="bar"><i style="width:${pct}%"></i></div><button class="btn" id="skip">Skip checklist</button><button class="btn" id="reset">Reset</button><button class="btn" id="clg">Logo</button><button class="btn" id="edit">Edit</button><button class="btn" id="xmd">Export .md</button><button class="btn" onclick="print()">Print</button></div>
+  ${hasSp?`<div class="tabs"><button class="tb2 ${tb?'':'on'}" data-t="0">Normal</button><button class="tb2 sp ${tb?'on':''}" data-t="1">Special Procedures</button></div>`:''}
+  ${!tb&&N.length&&d==N.length?`<div class="done">${ov==N.length?'Checklist skipped.':'All items checked.'}</div>`:''}`+secsHTML(T,c,tb,1)}
+function paintCl(){const m=$('#main'),st=m.scrollTop;m.innerHTML=clView();m.scrollTop=st;const n=get(V.id);
+  $('#reset').onclick=()=>{if(confirm(t('Clear all checkmarks of this checklist?'))){S.checks[V.id]={};save();paintCl()}};
+  $('#edit').onclick=()=>{V.t='edit';render()};$('#xmd').onclick=()=>exportMd(n.name,n.md);$('#clg').onclick=()=>pickLogo(n);
+  $('#skip').onclick=()=>{if(!confirm(t('Skip this checklist? All open items will be marked as overridden.')))return;const T=parse(n.md,n.spo),c=S.checks[n.id]||(S.checks[n.id]={});T.secs.filter(x=>!x.sp).forEach(x=>x.rows.forEach(r=>{if(r.k!==undefined&&!c[r.k])c[r.k]=2}));save();paintCl()}}
+
+/* ---------- PDF viewer (pdf.js) ---------- */
 const PJ='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';let pdfjsP,cur=null;
 function loadPdfJs(){return pdfjsP||(pdfjsP=(async()=>{
-  await new Promise((ok,no)=>{const e=document.createElement('script');e.src=PJ+'pdf.min.js';e.onload=ok;e.onerror=()=>no(new Error('The PDF reader could not be loaded (internet connection required).'));document.head.append(e)});
+  await new Promise((ok,no)=>{const e=document.createElement('script');e.src=PJ+'pdf.min.js';e.onload=ok;e.onerror=()=>no(new Error(t('The PDF reader could not be loaded (internet connection required).')));document.head.append(e)});
   const w=await(await fetch(PJ+'pdf.worker.min.js')).text();
   pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([w],{type:'text/javascript'}));return pdfjsLib})().catch(e=>{pdfjsP=null;throw e}))}
 async function pdfView(){const n=get(V.id);let b;try{b=await tx('readonly',o=>o.get(n.id))}catch(e){}
   if(url)URL.revokeObjectURL(url);cur=null;
   if(!b)return`<h1>${esc(n.name)}</h1><div class="empty">This file is no longer in browser storage. Please upload it again.</div>`;
   url=URL.createObjectURL(b);cur={id:n.id,b};
-  return`<div class="crumb">${esc(path(n.parent))}</div><div class="head"><h1>${esc(n.name)}</h1><div class="sp"></div><a class="btn" href="${url}" target="_blank" rel="noopener">Open in new tab</a><a class="btn" href="${url}" download="${esc(n.name)}.pdf">Download</a></div><div class="pt" id="pt"></div><div class="pdfc" id="pdfc"></div>`}
+  return`<div class="crumb">${esc(path(n.parent))}</div><div class="head"><h1>${logoOf(n)?`<img class="lgh" src="${logoOf(n).src}" alt="">`:''}${esc(n.name)}</h1><div class="sp"></div><a class="btn" href="${url}" target="_blank" rel="noopener">Open in new tab</a><a class="btn" href="${url}" download="${esc(n.name)}.pdf">Download</a></div><div class="pt" id="pt"></div><div class="pdfc" id="pdfc"></div>`}
 async function bindPdf(){const box=$('#pdfc');if(!box||!cur||cur.id!==V.id)return;const id=cur.id,pt=$('#pt'),root=$('#main');
   box.innerHTML='<div class="mu" style="padding:20px">Loading PDF…</div>';
   try{const lib=await loadPdfJs(),doc=await lib.getDocument({data:await cur.b.arrayBuffer()}).promise;if(V.id!==id)return;
-    const N=doc.numPages,w1=(await doc.getPage(1)).getViewport({scale:1}),els=[];let z=1,gen=0,fit=1;
+    const N=doc.numPages,w1=(await doc.getPage(1)).getViewport({scale:1}),els=[];let z=1,gen=0;
     const W=()=>Math.max(260,box.clientWidth-20)*z;
     const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&draw(e.target)),{root,rootMargin:'800px 0px'});
     async function draw(el){if(el._d)return;el._d=1;const g=gen,pg=await doc.getPage(+el.dataset.n),s=W()/pg.getViewport({scale:1}).width,vp=pg.getViewport({scale:s}),r=Math.min(devicePixelRatio||1,2),c=document.createElement('canvas');
       c.width=vp.width*r;c.height=vp.height*r;c.style.width=vp.width+'px';c.style.height=vp.height+'px';
       await pg.render({canvasContext:c.getContext('2d'),viewport:pg.getViewport({scale:s*r})}).promise;
       if(g!==gen)return;el.style.height=vp.height+'px';el.replaceChildren(c)}
-    const pageNow=()=>{const t=root.getBoundingClientRect().top+80;let lo=0,hi=N-1;while(lo<hi){const m=(lo+hi)>>1;els[m].getBoundingClientRect().bottom>t?hi=m:lo=m+1}return lo+1};
+    const pageNow=()=>{const tp=root.getBoundingClientRect().top+80;let lo=0,hi=N-1;while(lo<hi){const m=(lo+hi)>>1;els[m].getBoundingClientRect().bottom>tp?hi=m:lo=m+1}return lo+1};
     function layout(keep){const p=keep?pageNow():1;gen++;io.disconnect();const w=W(),h=w/w1.width*w1.height;
       els.forEach(el=>{el._d=0;el.replaceChildren();el.style.width=w+'px';el.style.height=h+'px';io.observe(el)});
       $('#zv').textContent=Math.round(z*100)+'%';if(keep)els[p-1].scrollIntoView()}
@@ -495,25 +760,64 @@ async function bindPdf(){const box=$('#pdfc');if(!box||!cur||cur.id!==V.id)retur
     layout(0);
     const zoom=v=>{z=Math.min(2.5,Math.max(.4,v));layout(1)};
     $('#zo').onclick=()=>zoom(z-.25);$('#zi').onclick=()=>zoom(z+.25);$('#zf').onclick=()=>zoom(1);
-    $('#pn').onchange=e=>{const n=Math.min(N,Math.max(1,+e.target.value||1));els[n-1].scrollIntoView()};
+    $('#pn').onchange=e=>{els[Math.min(N,Math.max(1,+e.target.value||1))-1].scrollIntoView()};
     let tk=0;root.onscroll=()=>{if(tk||V.t!='pdf'||V.id!==id)return;tk=requestAnimationFrame(()=>{tk=0;const i=$('#pn');if(i&&document.activeElement!==i)i.value=pageNow()})}
-  }catch(x){box.innerHTML=`<div class="empty">Failed to display PDF: ${esc(x.message)}<br>Use “Open in new tab” or “Download”.</div>`}}
+  }catch(x){box.innerHTML=`<div class="empty">${esc(t('Failed to display PDF: {0}',x.message))}<br>${esc(t('Use “Open in new tab” or “Download”.'))}</div>`}}
+
+/* ---------- checklist editor ---------- */
 function editView(){const n=V.id&&get(V.id),opts=S.nodes.filter(x=>x.sec=='cl'&&x.type=='folder').map(x=>`<option value="${x.id}" ${(n?n.parent:sel)===x.id?'selected':''}>${esc(path(x.id))}</option>`).join('');
-  const tpl=`# Checklist name\n## BEFORE START\n- PARKING BRAKE | SET\n- BEACON | ON\n> Optional note\n## BEFORE TAKEOFF\n- FLAPS | SET\n  - Sub-item (indented)\n`;
+  const tpl=`# Checklist name\n## BEFORE START\n- PARKING BRAKE | SET\n- BEACON | ON\n> Optional note\n## BEFORE TAKEOFF\n- FLAPS | SET\n  - Sub-item (indented)\n## DE-ICE PROCEDURE {special}\n- ANTI ICE | OFF\n- PACKS | OFF\n`;
   return`<div class="ed"><h1>${n?'Edit checklist':'Checklist editor'}</h1>
-  <p class="hint"><code># Title</code> · <code>## Section</code> · <code>- ITEM | RESPONSE</code> · <code>&gt; note</code> · two spaces + <code>-</code> for a sub-item. Upload a .md file or type directly.</p>
+  <p class="hint"><code># Title</code> · <code>## Section</code> · <code>## Section {special}</code> · <code>- ITEM | RESPONSE</code> · <code>&gt; note</code> · <code>### subheading</code> · <code>| table | row |</code></p>
+  <p class="hint">Two spaces + - for a sub-item. Mark a section with {special} to show it in the Special Procedures tab with an orange border. Upload a .md file or type directly.</p>
   <div class="bar2"><input id="en" placeholder="Name (empty = title from file)" value="${n?esc(n.name):''}" size="28"><select id="ef"><option value="">Select folder…</option>${opts}</select>
   <button class="btn" id="eu">Upload .md</button><button class="btn" id="ex">Export .md</button><button class="btn pri" id="es">Save</button><button class="btn" id="ec">Cancel</button></div>
   <div class="split"><textarea id="md" spellcheck="false">${esc(n?n.md:tpl)}</textarea><div id="pv"></div></div></div>`}
-function pv(){const T=parse($('#md').value);$('#pv').innerHTML=T.n?secsHTML(T,null):'<div class="empty">A preview appears here once you add items.</div>'}
+function pv(){const T=parse($('#md').value);$('#pv').innerHTML=T.n?secsHTML(T,null,2):'<div class="empty">A preview appears here once you add items.</div>'}
 function bindEdit(){const n=V.id&&get(V.id);pv();$('#md').oninput=pv;
-  $('#eu').onclick=()=>{const f=$('#file');f.accept='.md,.markdown,.txt';f.multiple=false;f.value='';f.onchange=async()=>{if(f.files[0]){$('#md').value=await f.files[0].text();if(!$('#en').value)$('#en').value=title($('#md').value);pv()}};f.click()};
-  $('#ex').onclick=()=>exportMd($('#en').value.trim()||title($('#md').value),$('#md').value);
-  $('#ec').onclick=()=>{V=n?{t:'cl',id:n.id}:{t:'folder',id:sel};render()};
-  $('#es').onclick=()=>{const md=$('#md').value,f=$('#ef').value,nm=$('#en').value.trim()||title(md);
-    if(!f)return alert('Select a folder to save the checklist in.');if(!parse(md).n)return alert('The checklist has no items yet. Use lines like "- ITEM | RESPONSE".');
-    if(n){n.md=md;n.name=nm;n.parent=f;delete S.checks[n.id];V={t:'cl',id:n.id}}else{const id=uid();S.nodes.push({id,sec:'cl',parent:f,type:'file',name:nm,md});V={t:'cl',id}}
+  $('#eu').onclick=()=>{const f=$('#file');f.accept='.md,.markdown,.txt';f.multiple=false;f.value='';f.onchange=async()=>{if(f.files[0]){$('#md').value=await f.files[0].text();if(!$('#en').value)$('#en').value=sname($('#md').value);pv()}};f.click()};
+  $('#ex').onclick=()=>exportMd($('#en').value.trim()||sname($('#md').value),$('#md').value);
+  $('#ec').onclick=()=>{V=n?{t:'cl',id:n.id,tab:0}:{t:'folder',id:sel};render()};
+  $('#es').onclick=()=>{const md=$('#md').value,f=$('#ef').value,nm=$('#en').value.trim()||sname(md);
+    if(!f)return alert(t('Select a folder to save the checklist in.'));if(!parse(md).n)return alert(t('The checklist has no items yet. Use lines like "- ITEM | RESPONSE".'));
+    if(n){n.md=md;n.name=nm;n.parent=f;delete S.checks[n.id];V={t:'cl',id:n.id,tab:0}}else{const id=uid();S.nodes.push({id,sec:'cl',parent:f,type:'file',name:nm,md});V={t:'cl',id,tab:0}}
     sel=f;S.open[f]=1;save();render()}}
+
+/* ---------- OFP (SimBrief) ---------- */
+const OK='jrsim.ofp.v1';let O;try{O=JSON.parse(localStorage.getItem(OK))}catch(e){}O=O||{id:'',data:null,at:null};
+const saveO=()=>{try{localStorage.setItem(OK,JSON.stringify(O))}catch(e){}};
+function ofpView(msg,err){const d=O.data,un=d&&d.params&&d.params.units?(/^K/i.test(d.params.units)?'KG':'LBS'):'–';
+  let h=`<h1>OFP</h1><div class="mu">Show your latest generated SimBrief plan. Enter your Pilot ID (numbers) or username.</div>
+  <div class="bar2"><input id="oid" placeholder="SimBrief Pilot ID or username" value="${esc(O.id)}" size="30"><button class="btn pri" id="ofetch">Fetch</button><a class="btn" href="https://dispatch.simbrief.com/" target="_blank" rel="noopener">Create new OFP</a><div class="unit" title="Weight unit of this OFP">${un}</div></div>
+  <div class="hint" id="omsg" ${err?'style="color:var(--rd)"':''}>${msg?esc(msg):O.at?esc(t('Last fetched: {0}',O.at)):''}</div>`;
+  if(!d)return h+'<div class="empty">No OFP loaded yet. Generate a flight plan in SimBrief first, then click Fetch.</div>';
+  const g=d.general||{},o=d.origin||{},de=d.destination||{},a=d.aircraft||{},w=d.weights||{},e=+((d.times||{}).est_time_enroute||0),
+  num=(v,x)=>v===undefined||v===null||v===''||isNaN(+v)?'':(+v).toLocaleString('en-GB')+(x||''),sg=v=>v===undefined||v===null||v===''||isNaN(+v)?'':(+v>=0?'+':'')+(+v),
+  wind=g.avg_wind_dir!==undefined&&g.avg_wind_spd!==undefined?String(g.avg_wind_dir).padStart(3,'0')+'/'+g.avg_wind_spd+' kt':g.avg_wind_comp!==undefined?sg(g.avg_wind_comp)+' kt':'',
+  fu=d.fuel||{},cell=(l,v)=>`<div class="card" style="cursor:default"><span>${l}</span><b>${esc(v||'–')}</b></div>`,
+  pu=d.files&&d.files.pdf?(d.files.directory||'https://www.simbrief.com/ofp/flightplans/')+d.files.pdf.link:'';
+  return h+`<div class="kp c6">`+cell('Flight',(g.icao_airline||'')+(g.flight_number||''))+cell('Callsign',(d.atc&&d.atc.callsign)||g.callsign)+cell('Route',(o.icao_code||'')+' → '+(de.icao_code||''))+cell('Aircraft',(a.icaocode||'')+(a.reg?' ('+a.reg+')':''))+cell('Distance',num(g.route_distance,' NM'))+cell('Flight Time',e?Math.floor(e/3600)+':'+String(Math.floor(e%3600/60)).padStart(2,'0'):'')+`</div>
+  <div class="kp c7">`+cell('Cost Index',g.costindex)+cell('AVG Wind',wind)+cell('AVG ISA',g.avg_temp_dev!==undefined?sg(g.avg_temp_dev)+'°C':'')+cell('Estimated TOW',num(w.est_tow,' '+un))+cell('Estimated LAW',num(w.est_ldw,' '+un))+cell('Estimated ZFW',num(w.est_zfw,' '+un))+cell('Cruise Level (Initial)',g.initial_altitude?'FL'+Math.round(g.initial_altitude/100):'')+`</div>
+  <div class="kp c4">`+cell('Block Fuel',num(fu.plan_ramp,' '+un))+cell('PAX',w.pax_count!==undefined?String(w.pax_count):'')+cell('BAX (Bag/Cargo)',w.bag_count!==undefined||w.cargo!==undefined?(w.bag_count!==undefined?w.bag_count:'–')+' / '+(num(w.cargo!==undefined?w.cargo:w.freight_added,' '+un)||'–'):'')+cell('Payload',num(w.payload,' '+un))+`</div>
+  <div class="head" style="margin-top:16px"><div class="mu" style="max-width:70ch">${esc(g.route||'')}</div><div class="sp"></div>${pu?`<a class="btn" href="${esc(pu)}" target="_blank" rel="noopener">SimBrief PDF</a>`:''}<button class="btn" id="dpf">Download PDF</button><button class="btn" id="dtx">Download .txt</button><button class="btn" id="dht">Download .html</button></div>
+  <iframe id="ofr" sandbox title="OFP"></iframe>`}
+const JP='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';let jsP;
+const loadJs=()=>jsP||(jsP=new Promise((ok,no)=>{if(window.jspdf)return ok();const e=document.createElement('script');e.src=JP;e.onload=ok;e.onerror=()=>{jsP=null;no(new Error(t('PDF library could not be loaded (internet connection required).')))};document.head.append(e)}));
+async function ofpPdf(txt,nm){await loadJs();const doc=new jspdf.jsPDF({unit:'pt',format:'a4'}),m=32,lh=8.6,H=doc.internal.pageSize.getHeight(),Wd=doc.internal.pageSize.getWidth()-2*m;
+  doc.setFont('courier','normal');doc.setFontSize(7);let y=m+6;
+  txt.replace(/\t/g,'    ').replace(/[^\x00-\xFF]/g,'?').split(/\r?\n/).forEach(l=>doc.splitTextToSize(l.replace(/\s+$/,''),Wd).forEach(r=>{if(y>H-m){doc.addPage();y=m+6}doc.text(r,m,y);y+=lh}));
+  doc.save(nm+'.pdf')}
+function bindOfp(){const d=O.data;
+  if(d&&d.text&&$('#dtx')){const g=d.general||{},o=d.origin||{},de=d.destination||{},nm=('OFP_'+(g.icao_airline||'')+(g.flight_number||'')+'_'+(o.icao_code||'')+'-'+(de.icao_code||'')).replace(/[^\w-]+/g,'_'),h=d.text.plan_html||'';
+    const T=()=>new DOMParser().parseFromString(h.replace(/<br\s*\/?>/gi,'\n'),'text/html').body.textContent;
+    $('#dtx').onclick=()=>dl(nm+'.txt',T(),'text/plain;charset=utf-8');
+    $('#dpf').onclick=async()=>{try{await ofpPdf(T(),nm)}catch(x){alert(t('PDF export failed: {0}',x.message))}};
+    $('#dht').onclick=()=>dl(nm+'.html','<!doctype html><meta charset="utf-8"><title>'+nm+'</title><style>body{font:13px/1.35 ui-monospace,Consolas,monospace;padding:16px}</style>'+h,'text/html;charset=utf-8')}
+  if(d&&d.text)$('#ofr').srcdoc='<style>body{margin:0;padding:16px;background:#0d1726;color:#dbe5f3;font:13px/1.35 ui-monospace,Consolas,monospace}pre{margin:0}</style>'+d.text.plan_html;
+  const go=async()=>{const id=$('#oid').value.trim();if(!id)return;$('#omsg').textContent=t('Fetching…');
+    try{await loadOfp(id);$('#main').innerHTML=ofpView();bindOfp()}
+    catch(x){$('#main').innerHTML=ofpView(t('Fetch failed: {0}. Check your ID and that you have generated an OFP.',x.message)+' '+(O.data?t('Your last saved OFP remains visible.'):''),1);$('#oid').value=id;bindOfp()}};
+  $('#ofetch').onclick=go;$('#oid').onkeydown=e=>{if(e.key=='Enter')go()}}
 
 /* ---------- Weather ---------- */
 let W;try{W=JSON.parse(localStorage.getItem('jrsim.wx.v2'))}catch(e){}if(W&&!W.aps)W=null;
@@ -524,78 +828,335 @@ async function loadOfp(id){
   const r=await fetch('https://www.simbrief.com/api/xml.fetcher.php?'+(/^\d+$/.test(id)?'userid=':'username=')+encodeURIComponent(id)+'&json=1'),j=await r.json();
   if(!j.fetch||j.fetch.status!=='Success')throw new Error((j.fetch&&j.fetch.status)||'Unknown error');
   const{general,origin,destination,aircraft,fuel,params,times,text,files,weights,atc}=j,w=j.weather||{};
-  O={id,at:new Date().toLocaleString('en-GB'),data:{general,origin,destination,aircraft,fuel,params,times,weights,atc,text:{plan_html:text&&text.plan_html},files}};saveO();
+  O={id,at:new Date().toLocaleString(),data:{general,origin,destination,aircraft,fuel,params,times,weights,atc,text:{plan_html:text&&text.plan_html},files}};saveO();
   const AP=(o,role,pre)=>o&&o.icao_code?{icao:o.icao_code,role,name:o.name||'',metar:o.metar||w[pre+'_metar']||'',taf:o.taf||w[pre+'_taf']||''}:null;
   W={at:O.at,aps:[AP(origin,'DEP','orig'),AP(destination,'ARR','dest'),...[].concat(j.alternate||[]).map((a,i)=>AP(a,'ALT',i?'x':'altn'))].filter(Boolean),notams:normN(j.notams),keys:Object.keys(j).join(', ')};
   try{localStorage.setItem('jrsim.wx.v2',JSON.stringify(W))}catch(e){}
   WH=[];saveH();WC={};vd=null}
 async function refreshOfp(){
-  if(!confirm('Are you sure to refresh?'))return;
-  if(!O.id){alert('Enter your SimBrief ID on the OFP tab first.');tab('ofp');return}
-  const b=$('#rfo');b.disabled=true;b.textContent='Refreshing…';
-  try{await loadOfp(O.id);b.textContent='Refreshed ✓';if(sec=='ofp'){$('#main').innerHTML=ofpView();bindOfp()}else if(sec=='wx')wxRender()}
-  catch(x){b.textContent='Refresh OFP';alert('Refresh failed: '+x.message)}
-  b.disabled=false;setTimeout(()=>{b.textContent='Refresh OFP'},2500)}
+  if(!confirm(t('Are you sure to refresh?')))return;
+  if(!O.id){alert(t('Enter your SimBrief ID in Settings first.'));tab('set');return}
+  const b=$('#rfo');b.disabled=true;b.textContent=t('Refreshing…');
+  try{await loadOfp(O.id);b.textContent=t('Refreshed ✓');if(sec=='ofp'){$('#main').innerHTML=ofpView();bindOfp()}else if(sec=='wx')wxRender()}
+  catch(x){b.textContent=t('Refresh OFP');alert(t('Refresh failed: {0}',x.message))}
+  b.disabled=false;setTimeout(()=>{b.textContent=t('Refresh OFP')},2500)}
 let WX={ap:null,extra:[],tk:0},vd=null,WC={};
-async function vatsim(){if(vd&&Date.now()-vd.t<60000)return vd.d;const d=await(await fetch('https://data.vatsim.net/v3/vatsim-data.json')).json();vd={t:Date.now(),d};return d}
+const NN=()=>ST.net=='ivao'?'IVAO':'VATSIM';
+async function netData(){if(vd&&vd.k==ST.net&&Date.now()-vd.t<60000)return vd.d;const d=await(await fetch(ST.net=='ivao'?'https://api.ivao.aero/v2/tracker/whazzup':'https://data.vatsim.net/v3/vatsim-data.json')).json();vd={t:Date.now(),k:ST.net,d};return d}
+const atisOf=(d,ic)=>ST.net=='ivao'?((d.clients&&d.clients.atcs)||[]).filter(a=>(a.callsign||'').toUpperCase().startsWith(ic+'_')&&/ATIS/i.test(a.callsign)).map(a=>({callsign:a.callsign,frequency:a.atcSession&&a.atcSession.frequency,atis_code:a.atis&&a.atis.revision,text_atis:(a.atis&&a.atis.lines)||[]})):(d.atis||[]).filter(a=>(a.callsign||'').toUpperCase().startsWith(ic+'_'));
 const info=ic=>W&&W.aps.find(a=>a.icao===ic)||{};
 const wxAps=()=>[...new Set([...(W?W.aps.map(a=>a.icao):[]),...WX.extra])].filter(i=>!WH.includes(i));
 const role=ic=>info(ic).role||'';
 const getLive=ic=>WC[ic]||(WC[ic]=(async()=>{const o={};
-  try{const r=await fetch('https://metar.vatsim.net/'+ic),x=(await r.text()).trim();if(r.ok&&x)o.metar=x}catch(e){}
-  try{const d=await vatsim();o.atis=(d.atis||[]).filter(a=>(a.callsign||'').toUpperCase().startsWith(ic+'_'))}catch(e){o.aerr=1}
-  o.t=new Date().toLocaleTimeString('en-GB');return o})());
+  try{const r=await fetch(ST.net=='ivao'?'https://wx.ivao.aero/metar.php?id='+ic:'https://metar.vatsim.net/'+ic),x=(await r.text()).trim();if(r.ok&&x&&!/<html/i.test(x))o.metar=x}catch(e){}
+  try{o.atis=atisOf(await netData(),ic)}catch(e){o.aerr=1}
+  o.t=new Date().toLocaleTimeString();return o})());
 function wxRender(){const as=wxAps();if(!WX.ap||!as.includes(WX.ap))WX.ap=as[0]||null;
-  $('#main').innerHTML=`<h1>Weather</h1><div class="mu">Live METAR and ATIS from VATSIM · TAF and NOTAMs from your SimBrief OFP. Green = departure/arrival, orange = alternate. Double-click an airport to remove it.</div>
-  <div class="bar2"><input id="wi" placeholder="ICAO, e.g. EHAM" size="14" maxlength="4"><button class="btn" id="wa">Add</button><button class="btn" id="wr">Refresh live</button></div>
-  <div class="hint">${W?'OFP data from: '+esc(W.at||''):'No OFP data yet. Click “Refresh OFP” at the top.'}</div>
+  $('#main').innerHTML=`<h1>Weather</h1><div class="mu">Live METAR and ATIS from the selected network (VATSIM or IVAO) · TAF and NOTAMs from your SimBrief OFP. Green = departure/arrival, orange = alternate. Double-click an airport to remove it.</div>
+  <div class="bar2"><input id="wi" placeholder="ICAO, e.g. EHAM" size="14" maxlength="4"><button class="btn" id="wa">Add</button><button class="btn" id="wr">Refresh live</button><select id="wnet" class="sel"><option value="vatsim">VATSIM</option><option value="ivao">IVAO</option></select></div>
+  <div class="hint">${W?esc(t('OFP data from: {0}',W.at||'')):'No OFP data yet. Click “Refresh OFP” at the top.'}</div>
   <div class="chips">${as.map(a=>`<button class="btn ${role(a)=='ALT'?'o':role(a)?'g':''} ${a==WX.ap?'on':''}" data-ap="${a}" title="Double-click to remove">${a}<small>${role(a)}</small></button>`).join('')}</div><div id="wb">${as.length?'':'<div class="empty">Enter an ICAO code, or click “Refresh OFP” at the top to load the airports from your OFP.</div>'}</div>`;
-  const add=()=>{const v=$('#wi').value.trim().toUpperCase();if(/^[A-Z0-9]{4}$/.test(v)){WH=WH.filter(x=>x!=v);saveH();if(!wxAps().includes(v))WX.extra.push(v);WX.ap=v;wxRender()}else alert('Enter a 4-character ICAO code.')};
+  $('#wnet').value=ST.net;$('#wnet').onchange=e=>{ST.net=e.target.value;saveS();WC={};vd=null;wxRender()};
+  const add=()=>{const v=$('#wi').value.trim().toUpperCase();if(/^[A-Z0-9]{4}$/.test(v)){WH=WH.filter(x=>x!=v);saveH();if(!wxAps().includes(v))WX.extra.push(v);WX.ap=v;wxRender()}else alert(t('Enter a 4-character ICAO code.'))};
   $('#wa').onclick=add;$('#wi').onkeydown=e=>{if(e.key=='Enter')add()};$('#wr').onclick=()=>{WC={};vd=null;wxRender()};
   document.querySelectorAll('.chips .btn').forEach(b=>{b.onclick=()=>{WX.ap=b.dataset.ap;document.querySelectorAll('.chips .btn').forEach(x=>x.classList.toggle('on',x==b));wxLoad()};
     b.ondblclick=()=>{const a=b.dataset.ap;WX.extra=WX.extra.filter(x=>x!=a);if(!WH.includes(a))WH.push(a);saveH();wxRender()}});
   as.forEach(getLive);if(WX.ap)wxLoad()}
-function wxLoad(){const ic=WX.ap,t=++WX.tk,I=info(ic),live=()=>t===WX.tk&&sec=='wx';
-  const card=(h,id,sm)=>`<div class="wc"><h3><span>${h}</span><small id="${id}s">${sm||''}</small></h3><div id="${id}"><pre class="mu">Loading…</pre></div></div>`;
+function wxLoad(){const ic=WX.ap,tk=++WX.tk,I=info(ic),live=()=>tk===WX.tk&&sec=='wx',nn=NN();
+  const card=(h,id,sm)=>`<div class="wc"><h3><span>${h}</span><small id="${id}s">${sm||''}</small></h3><div id="${id}"><pre class="mu">${esc(t('Loading…'))}</pre></div></div>`;
   $('#wb').innerHTML=`<h2 style="margin-bottom:10px">${ic} <span class="mu" style="font-weight:400">${esc(I.name||'')}</span></h2><div class="wg">${card('METAR','wm')}${card('ATIS','wa2')}${card('TAF','wt','SimBrief')}</div>${card('NOTAMs','wn')}`;
   const put=(id,h,sm)=>{if(!live())return;$('#'+id).innerHTML=h;if(sm!==undefined)$('#'+id+'s').textContent=sm};
   const pre=x=>`<pre>${esc(x)}</pre>`,none=x=>`<pre class="mu">${x}</pre>`;
   getLive(ic).then(o=>{
-    put('wm',o.metar?pre(o.metar):I.metar?pre(I.metar):none('No METAR available for '+ic+'.'),o.metar?'VATSIM · live '+o.t:I.metar?'SimBrief (OFP) · VATSIM unavailable':'');
-    put('wa2',o.aerr?none('VATSIM data could not be loaded.'):o.atis.length?o.atis.map(a=>`<div class="mt"><b>${esc(a.callsign)} · ${esc(a.frequency||'')}${a.atis_code?' · Info '+esc(a.atis_code):''}</b><pre>${esc([].concat(a.text_atis||[]).join(' '))}</pre></div>`).join(''):none('No VATSIM ATIS online for '+ic+'.'),'VATSIM · live '+o.t)});
-  put('wt',I.taf?pre(I.taf):none(I.role?'No TAF in your OFP data for '+ic+'.':'TAF comes from your OFP; this airport is not in it.'));
+    put('wm',o.metar?pre(o.metar):I.metar?pre(I.metar):none(esc(t('No METAR available for {0}.',ic))),o.metar?t('{0} · live {1}',nn,o.t):I.metar?t('SimBrief (OFP) · {0} unavailable',nn):'');
+    put('wa2',o.aerr?none(esc(t('{0} data could not be loaded.',nn))):o.atis.length?o.atis.map(a=>`<div class="mt"><b>${esc(a.callsign)} · ${esc(a.frequency||'')}${a.atis_code?' · Info '+esc(a.atis_code):''}</b><pre>${esc([].concat(a.text_atis||[]).join(' '))}</pre></div>`).join(''):none(esc(t('No {0} ATIS online for {1}.',nn,ic))),t('{0} · live {1}',nn,o.t))});
+  put('wt',I.taf?pre(I.taf):none(esc(I.role?t('No TAF in your OFP data for {0}.',ic):t('TAF comes from your OFP; this airport is not in it.'))));
   const N=W?W.notams:[],loc=n=>[n.location_icao,n.icao_id,n.location_id,n.location].find(x=>typeof x=='string'&&/^[A-Za-z0-9]{4}$/.test(x)),has=N.some(loc),L=has?N.filter(n=>(loc(n)||'').toUpperCase()==ic):N;
   const list=q=>{const f=L.filter(n=>!q||JSON.stringify(n).toLowerCase().includes(q.toLowerCase()));
-    $('#wnl').innerHTML=f.length?f.map(n=>`<div class="mt"><b>${esc(n.notam_id_icao||n.notam_id||'NOTAM')}${n.notam_qcode_category?' · '+esc(n.notam_qcode_category):''}${n.notam_qcode_subject?' / '+esc(n.notam_qcode_subject):''}</b>${n.date_effective||n.date_expire?`<div class="mu" style="font-size:12px">${esc(n.date_effective||'')} → ${esc(n.date_expire||'')}</div>`:''}<pre>${esc(n.notam_text||n.notam_report||'')}</pre></div>`).join(''):none('No NOTAMs found.')};
-  if(!W)put('wn',none('No OFP data yet. Click “Refresh OFP” at the top.'),'');
-  else if(!L.length)put('wn',none(N.length?'No NOTAMs for '+ic+' in your OFP.':'Your OFP contains no NOTAMs. Enable NOTAMs in the SimBrief options and generate the OFP again.<br>(Fields received: '+esc(W.keys||'')+')'),'');
-  else{put('wn',`<div class="wf"><input id="wnq" placeholder="Search NOTAMs (e.g. RWY, ILS, CLSD)"></div><div class="wn" id="wnl"></div>`,L.length+' NOTAMs'+(has?'':' (all airports)'));list('');$('#wnq').oninput=e=>list(e.target.value)}}
+    $('#wnl').innerHTML=f.length?f.map(n=>`<div class="mt"><b>${esc(n.notam_id_icao||n.notam_id||'NOTAM')}${n.notam_qcode_category?' · '+esc(n.notam_qcode_category):''}${n.notam_qcode_subject?' / '+esc(n.notam_qcode_subject):''}</b>${n.date_effective||n.date_expire?`<div class="mu" style="font-size:12px">${esc(n.date_effective||'')} → ${esc(n.date_expire||'')}</div>`:''}<pre>${esc(n.notam_text||n.notam_report||'')}</pre></div>`).join(''):none(esc(t('No NOTAMs found.')))};
+  if(!W)put('wn',none(esc(t('No OFP data yet. Click “Refresh OFP” at the top.'))),'');
+  else if(!L.length)put('wn',none(N.length?esc(t('No NOTAMs for {0} in your OFP.',ic)):t('Your OFP contains no NOTAMs. Enable NOTAMs in the SimBrief options and generate the OFP again.<br>(Fields received: {0})',esc(W.keys||''))),'');
+  else{put('wn',`<div class="wf"><input id="wnq" placeholder="Search NOTAMs (e.g. RWY, ILS, CLSD)"></div><div class="wn" id="wnl"></div>`,t('{0} NOTAMs',L.length)+(has?'':t(' (all airports)')));list('');$('#wnq').oninput=e=>list(e.target.value)}}
+
+/* ---------- Settings ---------- */
+function setView(){return`<h1>Settings</h1><div class="mu">Preferences are stored in this browser.</div>
+  <div class="sg"><div class="wc"><h3><span>SimBrief</span></h3><div class="sb"><label>SimBrief Pilot ID or username<input id="sid" value="${esc(O.id)}"></label><button class="btn pri" id="ssave">Save ID</button></div></div>
+  <div class="wc"><h3><span>Hoppie ACARS</span></h3><div class="sb"><label>Hoppie logon code<input id="hcode" type="password" autocomplete="off" value="${esc(ST.hop.code)}"></label><label>Callsign (empty = from your OFP)<input id="hcall" maxlength="10" value="${esc(ST.hop.call)}"></label><button class="btn pri" id="hsave">Save</button><div class="hint">Your logon code is stored only in this browser.</div></div></div>
+  <div class="wc"><h3><span>Background</span></h3><div class="sb"><div class="hint">Upload an image to use as app background.</div><label>Dimming<input type="range" id="bgd" min="0" max="95" value="${Math.round(ST.bgd*100)}"></label><div class="bar2" style="margin:0"><button class="btn" id="bgu">Upload background</button><button class="btn dan" id="bgx">Remove</button></div></div></div>
+  <div class="wc"><h3><span>Language</span></h3><div class="sb"><label>Interface language<select id="slang">${LANGS.map(l=>`<option value="${l[0]}" ${ST.lang==l[0]?'selected':''}>${l[1]}</option>`).join('')}</select></label><div class="hint">Language changes apply after the page reloads.</div></div></div>
+  <div class="wc"><h3><span>Live weather network</span></h3><div class="sb"><label>Source for live METAR and ATIS<select id="snet"><option value="vatsim">VATSIM</option><option value="ivao">IVAO</option></select></label></div></div>
+  <div class="wc"><h3><span>Data</span></h3><div class="sb"><div class="hint">Backups include checklists, folders, progress and settings. Uploaded PDFs are not included.</div><div class="bar2" style="margin:0"><button class="btn" id="sexp">Export backup</button><button class="btn" id="simp">Import backup</button><button class="btn dan" id="srst">Reset all data</button></div></div></div></div>`}
+function bindSet(){$('#snet').value=ST.net;
+  $('#hsave').onclick=()=>{ST.hop.code=$('#hcode').value.trim();ST.hop.call=$('#hcall').value.trim().toUpperCase();saveS();$('#hsave').textContent=t('Saved ✓')};
+  $('#bgd').oninput=e=>{ST.bgd=e.target.value/100;saveS();paintBg()};$('#bgx').onclick=async()=>{await tx('readwrite',o=>o.delete('bg'));paintBg()};
+  $('#bgu').onclick=()=>{const f=$('#file');f.accept='image/*';f.multiple=false;f.value='';f.onchange=async()=>{const x=f.files[0];if(!x)return;if(!/^image\//.test(x.type))return alert(t('Could not read this image.'));await tx('readwrite',o=>o.put(x,'bg'));paintBg()};f.click()};
+  $('#ssave').onclick=()=>{O.id=$('#sid').value.trim();saveO();$('#ssave').textContent='✓'};
+  $('#slang').onchange=e=>{ST.lang=e.target.value;saveS();location.reload()};
+  $('#snet').onchange=e=>{ST.net=e.target.value;saveS();WC={};vd=null};
+  $('#sexp').onclick=()=>dl('jrsim-backup.json',JSON.stringify({app:'jrsim-hub',S,ST,id:O.id}),'application/json');
+  $('#simp').onclick=()=>{const f=$('#file');f.accept='.json,application/json';f.multiple=false;f.value='';f.onchange=async()=>{try{const j=JSON.parse(await f.files[0].text());if(j.app!=='jrsim-hub'||!j.S||!j.S.nodes)throw 0;S=j.S;save();ST=Object.assign(ST,j.ST||{});saveS();if(j.id){O.id=j.id;saveO()}alert(t('Backup restored.'));location.reload()}catch(e){alert(t('Invalid backup file.'))}};f.click()};
+  $('#srst').onclick=async()=>{if(!confirm(t('Reset everything? All checklists, folders, uploaded PDFs and settings will be deleted.')))return;
+    Object.keys(localStorage).filter(k=>k.startsWith('jrsim')).forEach(k=>localStorage.removeItem(k));
+    try{(await db).close();indexedDB.deleteDatabase('jrsim-hub')}catch(e){}setTimeout(()=>location.reload(),300)}}
+
+
+/* ---------- logos ---------- */
+function pickLogo(n){if(!n)return;const f=$('#file');f.accept='image/*';f.multiple=false;f.value='';f.onchange=()=>{const x=f.files[0];if(!x)return;const im=new Image(),u=URL.createObjectURL(x);
+  im.onload=()=>{const k=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);n.logo=c.toDataURL('image/png');URL.revokeObjectURL(u);save();render()};
+  im.onerror=()=>alert(t('Could not read this image.'));im.src=u};f.click()}
+
+/* ---------- Charts ---------- */
+const CHSRC=[['chartfox','Chartfox'],['navweb','Navigraph Charts (web)'],['lido','MSFS Lido']];
+let CHP=null;const docPdfs=()=>S.nodes.filter(n=>n.sec=='doc'&&n.type=='file');
+function chView(){const as=wxAps(),ic=WX.ap&&as.includes(WX.ap)?WX.ap:as[0]||null;if(ic)WX.ap=ic;const src=CHSRC.some(x=>x[0]==ST.src)?ST.src:'chartfox',u=k=>(ST.ch[k]||'').replace(/\{ICAO\}/gi,ic||''),url=u(src);let body;
+  if(false){}
+  else body=`<div class="empty" style="text-align:center"><b style="display:block;font-size:16px;margin-bottom:6px">${CHSRC.find(x=>x[0]==src)[1]}</b>Opens in a new tab.<div style="margin-top:14px"><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">Open ${CHSRC.find(x=>x[0]==src)[1].replace(/ Charts \(web\)/,'')} (External)</a></div></div>`;
+  return`<h1>Charts</h1><div class="mu">Pick a chart source. All sources open externally in a new tab. The Navigraph app button (orange border) opens the Navigraph app on your tablet.</div>
+  <div class="srcbar">${CHSRC.map(([k,n])=>`<button class="btn srcb ${src==k?'on':''}" data-src="${k}">${n}</button>`).join('')}<a class="btn srcb ext" id="navapp" href="${esc(ST.ch.navapp||NAVAPP)}">Navigraph (app) ↗</a>${url?`<span style="flex:1"></span><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open in new tab</a>`:''}</div>
+  ${body}`}
+function bindCh(){const re=()=>{$('#main').innerHTML=chView();bindCh()};
+  document.querySelectorAll('.srcb[data-src]').forEach(b=>b.onclick=()=>{ST.src=b.dataset.src;saveS();re()});
+  $('#navapp').onclick=e=>{if(!/Android/i.test(navigator.userAgent)){e.preventDefault();window.open((ST.ch.navweb||'https://charts.navigraph.com/flights/current').replace(/\{ICAO\}/gi,WX.ap||''),'_blank')}};}
+
+/* ---------- GSX ---------- */
+function gsxView(){const u=ST.gsx;return`<h1>GSX</h1><div class="mu">Enter the address of your GSX remote page (http://&lt;address&gt;/).</div>
+  <div class="bar2"><input id="gu" placeholder="http://&lt;address&gt;/" value="${esc(u)}" size="34"><button class="btn pri" id="gs">Save</button>${u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Open in new tab</a><button class="btn" id="gr">Reload</button>`:''}</div>
+  <div class="hint">If the page stays blank, your browser may block http content inside an https page. Use “Open in new tab”, or open this hub over http.</div>
+  ${u?`<iframe id="gf" class="gf" src="${esc(u)}" title="GSX"></iframe>`:'<div class="empty">No GSX address set yet.</div>'}`}
+function bindGsx(){$('#gs').onclick=()=>{ST.gsx=normU($('#gu').value);saveS();$('#main').innerHTML=gsxView();bindGsx()};$('#gu').onkeydown=e=>{if(e.key=='Enter')$('#gs').click()};if($('#gr'))$('#gr').onclick=()=>{$('#gf').src=ST.gsx}}
+
+/* ---------- Scratchpad ---------- */
+const PAD={tool:'pen',color:'#ffffff',w:4,undo:[]};
+function padView(){return`<h1>Scratchpad</h1><div class="mu">Write with a pen or finger and type notes with the keyboard. Everything is saved automatically.</div>
+  <div class="bar2"><button class="btn" id="ppen">Pen</button><button class="btn" id="perase">Eraser</button>${['#ffffff','#f2b134','#46d39a','#5aa9ff','#ff6b5e'].map(c=>`<button class="cdot" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="range" id="pw" min="1" max="24" value="${PAD.w}"><label class="mu"><input type="checkbox" id="ppo" ${ST.penOnly?'checked':''}> <span>Pen only</span></label><span style="flex:1"></span><button class="btn" id="pund">Undo</button><button class="btn" id="pclr">Clear</button><button class="btn" id="pexp">Export PNG</button></div>
+  <canvas id="pad" width="1600" height="900"></canvas><h2 style="margin:16px 0 6px">Notes</h2><textarea id="padt" class="padt" placeholder="Type notes here…"></textarea>`}
+function bindPad(){const cv=$('#pad'),cx=cv.getContext('2d'),KI='jrsim.pad.img',KT='jrsim.pad.txt';cx.lineCap='round';cx.lineJoin='round';
+  const keep=()=>{try{localStorage.setItem(KI,cv.toDataURL('image/png'))}catch(e){}},
+  load=(src,clr)=>{const i=new Image();i.onload=()=>{if(clr)cx.clearRect(0,0,cv.width,cv.height);cx.globalCompositeOperation='source-over';cx.drawImage(i,0,0)};i.src=src};
+  let im=null;try{im=localStorage.getItem(KI)}catch(e){}if(im)load(im);
+  const nt=$('#padt');try{nt.value=localStorage.getItem(KT)||''}catch(e){}nt.oninput=()=>{try{localStorage.setItem(KT,nt.value)}catch(e){}};
+  const mark=()=>{$('#ppen').classList.toggle('on',PAD.tool=='pen');$('#perase').classList.toggle('on',PAD.tool=='eraser');document.querySelectorAll('.cdot').forEach(b=>b.classList.toggle('on',b.dataset.c==PAD.color))};mark();
+  $('#ppen').onclick=()=>{PAD.tool='pen';mark()};$('#perase').onclick=()=>{PAD.tool='eraser';mark()};
+  document.querySelectorAll('.cdot').forEach(b=>b.onclick=()=>{PAD.color=b.dataset.c;PAD.tool='pen';mark()});
+  $('#pw').oninput=e=>PAD.w=+e.target.value;$('#ppo').onchange=e=>{ST.penOnly=e.target.checked;saveS()};
+  const snap=()=>{PAD.undo.push(cv.toDataURL());if(PAD.undo.length>20)PAD.undo.shift()};
+  $('#pund').onclick=()=>{const u=PAD.undo.pop();if(u){load(u,1);setTimeout(keep,150)}};
+  $('#pclr').onclick=()=>{if(!confirm(t('Clear the whole scratchpad?')))return;snap();cx.clearRect(0,0,cv.width,cv.height);keep()};
+  $('#pexp').onclick=()=>{const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const x=c.getContext('2d');x.fillStyle='#0a111c';x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0);c.toBlob(b=>dl('scratchpad.png',b,'image/png'))};
+  let down=0,lp=null;const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+  const seg=(e,a,b)=>{const er=PAD.tool=='eraser'||(e.pointerType=='pen'&&(e.buttons&32)),pr=e.pointerType=='pen'&&e.pressure>0?.25+e.pressure*1.5:1;
+    cx.globalCompositeOperation=er?'destination-out':'source-over';cx.strokeStyle=PAD.color;cx.lineWidth=(er?PAD.w*3:PAD.w)*pr*(cv.width/cv.getBoundingClientRect().width);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()};
+  cv.onpointerdown=e=>{if(ST.penOnly&&e.pointerType=='touch')return;e.preventDefault();cv.setPointerCapture(e.pointerId);snap();down=1;lp=pt(e);seg(e,lp,[lp[0]+.01,lp[1]])};
+  cv.onpointermove=e=>{if(!down)return;(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(q=>{const p=pt(q);seg(q,lp,p);lp=p})};
+  const up=()=>{if(down){down=0;keep()}};cv.onpointerup=up;cv.onpointercancel=up}
+
+
+/* ---------- Home ---------- */
+let HT=0;
+const TILES=[['cl','☑','Checklists','Normal and special procedures'],['doc','▤','Documentation','FCOM, SOP, QRH and more'],['ofp','✈','OFP','Your SimBrief flight plan'],['wx','☁','Weather','METAR, ATIS, TAF and NOTAMs'],['ch','⌖','Charts','Chartfox, Navigraph and Lido'],['notif','🔔','Notifications','vPilot messages, SELCAL and contact me'],['acars','✉','ACARS','Hoppie telex and CPDLC'],['radar','◉','Radar','VATSIM Radar and IVAO Webeye'],['gsx','⛽','GSX','Ground services remote'],['pad','✎','Scratchpad','Pen and keyboard notes'],['set','⚙','Settings','Language, network and backup']];
+const clk=()=>{const d=new Date(),f=(o)=>d.toLocaleTimeString('en-GB',o);return[f({timeZone:'UTC',hour:'2-digit',minute:'2-digit'}),f({hour:'2-digit',minute:'2-digit'})]};
+function homeView(){const d=O&&O.data,[u,l]=clk();let fl;
+  if(d){const g=d.general||{},o=d.origin||{},de=d.destination||{},a=d.aircraft||{},e=+((d.times||{}).est_time_enroute||0),un=d.params&&d.params.units&&/^K/i.test(d.params.units)?'KG':'LBS';
+    const it=(k,v)=>`<div class="hi"><span>${k}</span><b>${esc(v||'–')}</b></div>`;
+    fl=`<div class="hc"><div class="hh"><h2>Current flight</h2><button class="btn" data-go="ofp">Open OFP</button></div><div class="hroute">${esc(o.icao_code||'')} <i>→</i> ${esc(de.icao_code||'')}</div><div class="hg">${it('Flight',(g.icao_airline||'')+(g.flight_number||''))}${it('Aircraft',(a.icaocode||'')+(a.reg?' ('+a.reg+')':''))}${it('Flight Time',e?Math.floor(e/3600)+':'+String(Math.floor(e%3600/60)).padStart(2,'0'):'')}${it('Distance',g.route_distance?g.route_distance+' NM':'')}${it('Block Fuel',d.fuel&&d.fuel.plan_ramp?(+d.fuel.plan_ramp).toLocaleString('en-GB')+' '+un:'')}${it('PAX',d.weights&&d.weights.pax_count!==undefined?String(d.weights.pax_count):'')}</div><div class="hint" style="margin:8px 0 0">${esc(t('Last fetched: {0}',O.at||''))}</div></div>`}
+  else fl=`<div class="hc"><div class="hh"><h2>Current flight</h2></div><div class="mu">No OFP loaded yet. Click “Refresh OFP” at the top to load your latest SimBrief plan.</div></div>`;
+  const aps=W&&W.aps?W.aps.filter(a=>!WH.includes(a.icao)):[];
+  const ac=aps.length?`<div class="hc"><div class="hh"><h2>Airports</h2><button class="btn" data-go="wx">Open Weather</button></div><div class="chips" style="margin:0">${aps.map(a=>`<button class="btn ${a.role=='ALT'?'o':'g'}" data-wx="${a.icao}">${a.icao}<small>${a.role}</small></button>`).join('')}</div></div>`:'';
+  const rc=(S.recent||[]).map(get).filter(Boolean);
+  const rl=rc.length?`<div class="hc"><div class="hh"><h2>Recent</h2></div>${rc.map(n=>{let pr='';if(n.sec=='cl'){const T=parse(n.md,n.spo),c=S.checks[n.id]||{},N=T.secs.filter(x=>!x.sp).flatMap(x=>x.rows.filter(r=>r.k!==undefined));pr=N.length?Math.round(N.filter(r=>c[r.k]).length/N.length*100)+'%':''}
+    return`<div class="hrec" data-rec="${n.id}">${lgi(n)}<span>${n.sec=='cl'?'☑':'▤'} ${esc(n.name)}</span><small>${esc(path(n.parent))}</small><b>${pr}</b></div>`}).join('')}</div>`:'';
+  return`<div class="hero"><div><h1>Welcome aboard</h1><div class="mu">JR Sim Solutions · Flight Deck EFB</div></div><div class="clk"><div><span>UTC</span><b id="hu">${u}</b></div><div><span>Local</span><b id="hl">${l}</b></div></div></div>
+  <div class="hgrid">${fl}<div style="display:grid;gap:14px;align-content:start">${ac}${rl}</div></div>
+  <div class="grid" style="margin-top:20px">${TILES.map(([k,i,n,d])=>`<div class="card tile" data-go="${k}"><b><span class="ti-i">${i}</span> ${n}</b><span>${d}</span></div>`).join('')}</div>`}
+function bindHome(){HT=setInterval(()=>{if(sec!='home'||!$('#hu'))return clearInterval(HT);const[u,l]=clk();$('#hu').textContent=u;$('#hl').textContent=l},15000)}
+
+
+/* ---------- background ---------- */
+let bgUrl=null;
+async function paintBg(){let el=$('#bgl');if(!el){el=document.createElement('div');el.id='bgl';document.body.prepend(el)}
+  let b=null;try{b=await tx('readonly',o=>o.get('bg'))}catch(e){}if(bgUrl){URL.revokeObjectURL(bgUrl);bgUrl=null}
+  if(!b){el.style.backgroundImage='none';return}bgUrl=URL.createObjectURL(b);const a=ST.bgd;
+  el.style.backgroundImage=`linear-gradient(rgba(13,23,38,${a}),rgba(13,23,38,${a})),url(${bgUrl})`}
+
+/* ---------- Radar (VATSIM Radar / IVAO Webeye) ---------- */
+const RD={vatsim:['VATSIM Radar','https://vatsim-radar.com/'],ivao:['IVAO Webeye','https://webeye.ivao.aero/']};
+function rdView(){const k=RD[ST.rd]?ST.rd:'vatsim',[n,u]=RD[k];
+  return`<h1>Radar</h1><div class="mu">Live traffic maps of the online networks. If the map stays blank, the site may not allow embedding. Use “Open in new tab”.</div>
+  <div class="srcbar">${Object.entries(RD).map(([i,v])=>`<button class="btn srcb ${k==i?'on':''}" data-rd="${i}">${v[0]}</button>`).join('')}<span style="flex:1"></span><a class="btn" href="${u}" target="_blank" rel="noopener">Open in new tab</a></div>
+  <iframe class="gf" style="height:calc(100vh - 260px)" src="${u}" title="${n}" allow="fullscreen;geolocation"></iframe>`}
+function bindRd(){document.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{ST.rd=b.dataset.rd;saveS();$('#main').innerHTML=rdView();bindRd()})}
+
+/* ---------- Hoppie ACARS + CPDLC ---------- */
+let AT=0,AC={msgs:[],min:0,atc:'',busy:0};try{Object.assign(AC,JSON.parse(localStorage.getItem('jrsim.acars')))}catch(e){}AC.busy=0;
+const saveAc=()=>{AC.msgs=AC.msgs.slice(0,150);try{localStorage.setItem('jrsim.acars',JSON.stringify({msgs:AC.msgs,min:AC.min,atc:AC.atc}))}catch(e){}};
+const acCall=()=>(ST.hop.call||(O&&O.data&&((O.data.atc&&O.data.atc.callsign)||((O.data.general||{}).icao_airline||'')+((O.data.general||{}).flight_number||'')))||'').toUpperCase();
+const hop=async(type,to,packet)=>{const c=ST.hop.code,f=acCall();if(!c)throw new Error(t('Enter your Hoppie logon code in Settings first.'));if(!f)throw new Error(t('No callsign. Set one in Settings or load your OFP.'));
+  const u='https://www.hoppie.nl/acars/system/connect.html?logon='+encodeURIComponent(c)+'&from='+encodeURIComponent(f)+'&to='+encodeURIComponent(to)+'&type='+type+(packet!==undefined?'&packet='+encodeURIComponent(packet):'');
+  const r=await fetch(u),x=(await r.text()).trim();if(!/^ok/i.test(x))throw new Error(x||('HTTP '+r.status));return x};
+function hopItems(x){const out=[];let i=x.indexOf('{');while(i>=0&&i<x.length){let d=0,j=i;for(;j<x.length;j++){if(x[j]=='{')d++;else if(x[j]=='}'){d--;if(!d)break}}
+  const body=x.slice(i+1,j),m=body.match(/^(\S+)\s+(\S+)\s*(?:\{([\s\S]*)\})?\s*$/);if(m)out.push({from:m[1],type:m[2].toLowerCase(),packet:(m[3]||'').trim()});i=x.indexOf('{',j+1)}return out}
+function cpd(pk){const m=pk.match(/^\/data2\/(\d*)\/(\d*)\/([A-Z]{1,2})\/([\s\S]*)$/i);return m?{id:m[1],ref:m[2],ra:m[3].toUpperCase(),text:m[4].replace(/@/g,'').trim()}:null}
+const hhmm=()=>new Date().toLocaleTimeString('en-GB',{timeZone:'UTC',hour:'2-digit',minute:'2-digit'})+'Z';
+async function acPoll(quiet){if(AC.busy)return;AC.busy=1;const st=$('#acs');try{if(st)st.textContent='Polling…';const x=await hop('poll','SERVER');
+    hopItems(x).forEach(it=>{const c=it.type=='cpdlc'?cpd(it.packet):null;AC.msgs.unshift({d:'in',t:hhmm(),from:it.from,type:it.type,text:c?c.text:it.packet,id:c&&c.id,ra:c&&c.ra,done:0})});
+    saveAc();if(st)st.textContent='Last poll '+hhmm()}catch(e){if(st)st.textContent='';if(!quiet)alert(t('ACARS error: {0}',e.message))}AC.busy=0;if(sec=='acars')acList()}
+async function acSend(type,to,text,extra){try{let pk=text;if(type=='cpdlc'){const id=++AC.min;pk='/data2/'+id+'/'+((extra&&extra.ref)||'')+'/'+((extra&&extra.ra)||'Y')+'/'+text}
+    await hop(type,to,pk);AC.msgs.unshift({d:'out',t:hhmm(),from:to,type,text,done:1});saveAc();acList();return true}catch(e){alert(t('ACARS error: {0}',e.message));return false}}
+const CPR={'WILCO':'N','UNABLE':'N','ROGER':'N','STANDBY':'N','AFFIRM':'N','NEGATIVE':'N'};
+function acList(){const el=$('#acl');if(!el)return;
+  el.innerHTML=AC.msgs.length?AC.msgs.map((m,i)=>{const rep=m.d=='in'&&m.type=='cpdlc'&&!m.done&&m.ra&&m.ra!='N'&&m.ra!='NE';
+    return`<div class="am ${m.d}"><div class="ah"><b>${m.d=='in'?'⬇':'⬆'} ${esc(m.from)}</b><span>${m.type.toUpperCase()} · ${m.t}</span></div><pre>${esc(m.text)}</pre>${rep?`<div class="ar">${['WILCO','UNABLE','ROGER','STANDBY','AFFIRM','NEGATIVE'].map(r=>`<button class="mini" data-rp="${i}" data-r="${r}">${r}</button>`).join('')}</div>`:''}</div>`}).join(''):'<div class="empty">No messages yet. Click “Poll” to check for messages.</div>';
+  el.querySelectorAll('[data-rp]').forEach(b=>b.onclick=async()=>{const m=AC.msgs[+b.dataset.rp];if(await acSend('cpdlc',m.from,b.dataset.r,{ref:m.id,ra:'N'})){m.done=1;saveAc();acList()}})}
+function acView(){const c=acCall();
+  return`<h1>ACARS</h1><div class="mu">Hoppie ACARS: telex and CPDLC for your flight. Set your logon code in Settings.</div>
+  <div class="bar2"><span class="unit" style="margin:0;background:var(--p2);color:var(--am)">${esc(c||'NO CALLSIGN')}</span><button class="btn pri" id="apoll">Poll</button><label class="mu"><input type="checkbox" id="aauto" ${ST.hop.auto?'checked':''}> <span>Auto-poll (60 s)</span></label><span class="mu" id="acs"></span><span style="flex:1"></span><button class="btn dan" id="aclr">Clear</button></div>
+  ${ST.hop.code?'':'<div class="hint" style="color:var(--rd)">No logon code yet. Open Settings and enter your Hoppie logon code.</div>'}
+  <div class="acg"><div class="hc"><div class="srcbar" style="margin:0 0 12px;padding:0;border:0;background:none"><button class="btn srcb on" data-am="tlx">Telex</button><button class="btn srcb" data-am="cp">CPDLC</button></div>
+   <div id="atlx"><label class="lb">To (callsign / station)<input id="ato" maxlength="10" placeholder="e.g. EHAMOPS"></label><label class="lb">Message<textarea id="atx" rows="5" placeholder="Type your telex…"></textarea></label><button class="btn pri" id="asend">Send telex</button></div>
+   <div id="acp" hidden><label class="lb">ATC unit (e.g. EHAA)<input id="aatc" maxlength="8" value="${esc(AC.atc)}"></label>
+    <div class="bar2" style="margin:8px 0"><button class="btn" data-cp="logon">Request logon</button><button class="btn" data-cp="logoff">Logoff</button></div>
+    <label class="lb">Request<select id="acr" class="sel" style="width:100%"><option value="REQUEST CLIMB TO @{L}@">Request climb to level</option><option value="REQUEST DESCENT TO @{L}@">Request descent to level</option><option value="REQUEST DIRECT TO @{W}@">Request direct to waypoint</option><option value="REQUEST HEADING @{H}@">Request heading</option><option value="REQUEST OCEANIC CLEARANCE">Request oceanic clearance</option><option value="">Free text</option></select></label>
+    <label class="lb">Value / text<input id="acv" placeholder="e.g. FL370, KOK, 270 or free text"></label><button class="btn pri" id="acsend">Send CPDLC request</button></div></div>
+   <div class="hc"><div id="acl" class="acl"></div></div></div>`}
+function bindAc(){acList();
+  document.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-am]').forEach(x=>x.classList.toggle('on',x==b));$('#atlx').hidden=b.dataset.am!='tlx';$('#acp').hidden=b.dataset.am!='cp'});
+  $('#apoll').onclick=()=>acPoll();
+  $('#aauto').onchange=e=>{ST.hop.auto=e.target.checked;saveS();setAuto()};setAuto();
+  $('#aclr').onclick=()=>{if(confirm(t('Clear all ACARS messages?'))){AC.msgs=[];saveAc();acList()}};
+  $('#asend').onclick=async()=>{const to=$('#ato').value.trim().toUpperCase(),tx2=$('#atx').value.trim().toUpperCase();if(!to||!tx2)return;if(await acSend('telex',to,tx2))$('#atx').value=''};
+  const atc=()=>{const v=$('#aatc').value.trim().toUpperCase();AC.atc=v;saveAc();return v};
+  document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const u=atc();if(!u)return alert(t('Enter the ATC unit first.'));acSend('cpdlc',u,b.dataset.cp=='logon'?'REQUEST LOGON':'LOGOFF',{ra:b.dataset.cp=='logon'?'Y':'N'})});
+  $('#acsend').onclick=()=>{const u=atc();if(!u)return alert(t('Enter the ATC unit first.'));const tpl=$('#acr').value,v=$('#acv').value.trim().toUpperCase();if(!v&&tpl.includes('{'))return;
+    const text=tpl?tpl.replace(/\{[LWH]\}/,v):v;if(!text)return;acSend('cpdlc',u,text,{ra:'Y'}).then(ok=>ok&&($('#acv').value=''))}}
+function setAuto(){clearInterval(AT);if(ST.hop.auto&&ST.hop.code&&sec=='acars'){AT=setInterval(()=>{if(sec!='acars')return clearInterval(AT);acPoll(1)},60000)}}
+
+
+/* ---------- Notifications (vPilot via ntfy) ---------- */
+const NFT={contactme:['CONTACT ME','var(--rd)'],pm:['PRIVATE MESSAGE','var(--bl)'],selcal:['SELCAL','var(--gr)']};
+const NFS={chime:'Chime',ping:'Ping',alarm:'Alarm',bell:'Bell',custom:'Custom file'};
+let NF={msgs:[],last:'',unread:0,init:0,err:'',at:''};try{Object.assign(NF,JSON.parse(localStorage.getItem('jrsim.nf')||'{}'))}catch(e){}NF.unread=NF.unread||0;
+const saveNf=()=>{NF.msgs=NF.msgs.slice(0,100);try{localStorage.setItem('jrsim.nf',JSON.stringify({msgs:NF.msgs,last:NF.last,unread:NF.unread}))}catch(e){}};
+let AU=null;const unlock=()=>{try{AU=AU||new (window.AudioContext||window.webkitAudioContext)();if(AU.state=='suspended')AU.resume();const b=AU.createBuffer(1,1,22050),o=AU.createBufferSource();o.buffer=b;o.connect(AU.destination);o.start(0);if(AU.state=='running')['click','touchend','keydown','pointerup'].forEach(e=>document.removeEventListener(e,unlock,true))}catch(e){}};
+['click','touchend','keydown','pointerup'].forEach(e=>document.addEventListener(e,unlock,true));
+const PAT={chime:[[880,.18],[1320,.3]],ping:[[1000,.12]],alarm:[[700,.18],[950,.18],[700,.18],[950,.18],[700,.18],[950,.18]],bell:[[1568,.12],[1175,.12],[1568,.12],[1175,.4]]};
+async function nfPlay(type){const k=ST.nf.snd[type]||'ping',v=ST.nf.vol;
+  if(k=='custom'){try{const b=await tx('readonly',o=>o.get('snd-'+type));if(b){const u=URL.createObjectURL(b),a=new Audio(u);a.volume=v;a.onended=()=>URL.revokeObjectURL(u);await a.play();return}}catch(e){}}
+  unlock();if(!AU)return;let t0=AU.currentTime+.02;(PAT[k]||PAT.ping).forEach(([f,d])=>{const o=AU.createOscillator(),g=AU.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.01);g.gain.linearRampToValueAtTime(0,t0+d);o.connect(g).connect(AU.destination);o.start(t0);o.stop(t0+d+.02);t0+=d+.04})}
+function nfBadge(){const b=document.querySelector('nav button[data-sec=notif]');if(!b)return;const o=b.querySelector('.bdg');if(o)o.remove();
+  if(NF.unread>0){const e=document.createElement('span');e.className='bdg';e.textContent=NF.unread>9?'9+':NF.unread;b.append(e)}
+  const w=document.querySelector('.tile[data-go=notif] b');if(w){const x=w.querySelector('.bdg');if(x)x.remove();if(NF.unread>0){const e=document.createElement('span');e.className='bdg';e.textContent=NF.unread;w.append(e)}}
+  document.title=(NF.unread>0?'('+NF.unread+') ':'')+'JR Sim Solutions – Flight Deck EFB'}
+function nfAdd(m,quiet){NF.msgs.unshift(m);if(!ST.nf.types[m.type])return;if(sec!='notif'){NF.unread++;nfBadge()}if(!quiet&&ST.nf.on)nfPlay(m.type);saveNf();if(sec=='notif')nfList()}
+async function nfPoll(){const c=ST.nf;if(!c.on||!c.topic)return;
+  try{const r=await fetch(c.server.replace(/\/+$/,'')+'/'+encodeURIComponent(c.topic)+'/json?poll=1&since='+(NF.last||'2m'));if(!r.ok)throw new Error('HTTP '+r.status);
+    const lines=(await r.text()).split('\n').filter(Boolean);
+    lines.forEach(l=>{let j;try{j=JSON.parse(l)}catch(e){return}if(j.event!=='message')return;NF.last=j.id;
+      const tag=(j.tags||[]).find(x=>NFT[x])||'pm';nfAdd({type:tag,title:j.title||NFT[tag][0],text:j.message||'',t:new Date((j.time||Date.now()/1000)*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}),id:j.id},!NF.init)});
+    NF.init=1;NF.err='';NF.at=new Date().toLocaleTimeString('en-GB');saveNf()}
+  catch(e){NF.err=e.message}
+  const st=$('#nfs');if(st)st.textContent=NF.err?t('Connection problem: {0}',NF.err):t('Listening · last check {0}',NF.at)}
+function nfList(){const el=$('#nfl');if(!el)return;
+  el.innerHTML=NF.msgs.length?NF.msgs.map(m=>{const T=NFT[m.type]||NFT.pm;return`<div class="am" style="border-left-color:${T[1]}"><div class="ah"><b style="color:${T[1]}">${T[0]}</b><span>${esc(m.t)}</span></div><pre>${esc(m.text)}</pre></div>`}).join(''):'<div class="empty">No notifications yet.</div>'}
+const rndTopic=()=>'jrefb-'+Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
+function nfView(){const c=ST.nf;return`<h1>Notifications</h1><div class="mu">Get a sound and a message for vPilot “contact me”, private messages and SELCAL, even when you are away from your PC. Needs the vPilot plugin (see below).</div>
+  <div class="bar2"><span class="mu" id="nfs">${c.topic?(NF.err?esc(t('Connection problem: {0}',NF.err)):esc(t('Listening · last check {0}',NF.at||'–'))):esc(t('Not set up yet. Enter a topic below.'))}</span><span style="flex:1"></span><button class="btn" id="nfu">Enable sound</button><button class="btn" id="nft">Test</button><button class="btn dan" id="nfc">Clear</button></div>
+  <div class="acg"><div class="hc"><h2 style="margin-bottom:10px">Setup</h2>
+   <label class="lb">Topic (keep it secret)<input id="nftp" value="${esc(c.topic)}" style="text-transform:none"></label>
+   <label class="lb">Server<input id="nfsv" value="${esc(c.server)}" style="text-transform:none"></label>
+   <div class="bar2" style="margin:0 0 8px"><button class="btn pri" id="nfsave">Save</button><button class="btn" id="nfgen">Generate topic</button><button class="btn" id="nfcfg">Download plugin config</button></div>
+   <div class="hint">The plugin sends each message to this topic. Download the config file and place it next to the plugin DLL. For background alerts on a phone, install the free ntfy app and subscribe to the same topic.</div>
+   <h2 style="margin:14px 0 8px">Alerts</h2>
+   <label class="mu"><input type="checkbox" id="nfon" ${c.on?'checked':''}> <span>Notifications on</span></label>
+   <label class="lb" style="margin-top:8px">Volume<input type="range" id="nfv" min="5" max="100" value="${Math.round(c.vol*100)}"></label>
+   ${Object.entries(NFT).map(([k,[n]])=>`<div class="nfr"><label><input type="checkbox" data-nt="${k}" ${c.types[k]?'checked':''}> <b>${n}</b></label><select class="sel" data-ns="${k}">${Object.entries(NFS).map(([a,b])=>`<option value="${a}" ${c.snd[k]==a?'selected':''}>${b}</option>`).join('')}</select><button class="mini" data-nu="${k}">File…</button><button class="mini" data-np="${k}">▶</button></div>`).join('')}</div>
+   <div class="hc"><div id="nfl" class="acl"></div></div></div>`}
+function bindNf(){nfList();const c=ST.nf;
+  $('#nfu').onclick=()=>{unlock();nfPlay('pm')};
+  $('#nft').onclick=()=>{unlock();nfAdd({type:'contactme',title:'CONTACT ME',text:'TEST: EHAA_CTR: CONTACT ME',t:new Date().toLocaleTimeString('en-GB')},0)};
+  $('#nfc').onclick=()=>{if(confirm(t('Clear all notifications?'))){NF.msgs=[];saveNf();nfList()}};
+  $('#nfsave').onclick=()=>{c.topic=$('#nftp').value.trim();c.server=($('#nfsv').value.trim()||'https://ntfy.sh').replace(/\/+$/,'');saveS();NF.last='';NF.init=0;nfPoll();$('#nfsave').textContent=t('Saved ✓')};
+  $('#nfgen').onclick=()=>{$('#nftp').value=rndTopic()};
+  $('#nfcfg').onclick=()=>{const tp=$('#nftp').value.trim();if(!tp)return alert(t('Enter or generate a topic first.'));dl('EfbNotify.cfg','topic='+tp+'\r\nserver='+($('#nfsv').value.trim()||'https://ntfy.sh')+'\r\n','text/plain')};
+  $('#nfon').onchange=e=>{c.on=e.target.checked;saveS()};$('#nfv').oninput=e=>{c.vol=e.target.value/100;saveS()};
+  document.querySelectorAll('[data-nt]').forEach(b=>b.onchange=()=>{c.types[b.dataset.nt]=b.checked?1:0;saveS()});
+  document.querySelectorAll('[data-ns]').forEach(b=>b.onchange=()=>{c.snd[b.dataset.ns]=b.value;saveS()});
+  document.querySelectorAll('[data-np]').forEach(b=>b.onclick=()=>{unlock();nfPlay(b.dataset.np)});
+  document.querySelectorAll('[data-nu]').forEach(b=>b.onclick=()=>{const k=b.dataset.nu,f=$('#file');f.accept='audio/*';f.multiple=false;f.value='';f.onchange=async()=>{const x=f.files[0];if(!x)return;await tx('readwrite',o=>o.put(x,'snd-'+k));c.snd[k]='custom';saveS();$('#main').innerHTML=nfView();bindNf()};f.click()})}
+setInterval(nfPoll,5000);setTimeout(nfPoll,800);setTimeout(nfBadge,0);
+
 /* ---------- render ---------- */
-function treeHTML(s,p,d){return kids(s,p).map(n=>{const f=n.type=='folder',o=S.open[n.id];
-  return`<div class="ti ${f?'f':''} ${V.id==n.id&&V.t!='folder'?'on':''} ${sel==n.id?'sel':''}" style="padding-left:${10+d*16}px" data-id="${n.id}" tabindex="0"><span class="ic">${f?(o?'▾':'▸'):sec=='cl'?'☑':'▤'}</span><span>${esc(n.name)}</span></div>`+(f&&o?treeHTML(s,n.id,d+1):'')}).join('')}
+const treeHTML=(s,p,d)=>kids(s,p).map(n=>{const f=n.type=='folder',o=S.open[n.id];
+  return`<div class="ti ${f?'f':''} ${V.id==n.id&&V.t!='folder'?'on':''} ${sel==n.id?'sel':''}" style="padding-left:${10+d*16}px" data-id="${n.id}" tabindex="0"><span class="ic">${f?(o?'▾':'▸'):sec=='cl'?'☑':'▤'}</span>${lgi(n)}<span>${esc(n.name)}</span></div>`+(f&&o?treeHTML(s,n.id,d+1):'')}).join('');
 async function render(){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.sec==sec));
-  document.body.classList.toggle('ofp',sec=='ofp'||sec=='wx');
+  $('#set').classList.toggle('on',sec=='set');
+  document.body.classList.toggle('ofp',NT.includes(sec));
+  clearInterval(HT);clearInterval(AT);
+  if(sec=='home'){$('#main').innerHTML=homeView();bindHome();return}
+  if(sec=='set'){$('#main').innerHTML=setView();bindSet();return}
+  if(sec=='ch'){$('#main').innerHTML=chView();bindCh();return}
+  if(sec=='notif'){NF.unread=0;nfBadge();$('#main').innerHTML=nfView();bindNf();return}
+  if(sec=='acars'){$('#main').innerHTML=acView();bindAc();return}
+  if(sec=='radar'){$('#main').innerHTML=rdView();bindRd();return}
+  if(sec=='gsx'){$('#main').innerHTML=gsxView();bindGsx();return}
+  if(sec=='pad'){$('#main').innerHTML=padView();bindPad();return}
   if(sec=='wx'){wxRender();return}
   if(sec=='ofp'){$('#main').innerHTML=ofpView();bindOfp();return}
   const n=get(sel);
-  $('#tb').innerHTML=`<div class="cur">${n?esc(path(sel)):'No folder selected'}</div><button class="btn" id="bf">+ Folder</button><button class="btn" id="bu">Upload</button>${sec=='cl'?'<button class="btn" id="be">Editor</button>':''}<button class="btn dan" id="bd" ${n&&!n.lock?'':'disabled style="opacity:.4"'}>Delete</button>`;
+  $('#tb').innerHTML=`<div class="cur">${n?esc(path(sel)):'No folder selected'}</div><button class="btn" id="bf">+ Folder</button><button class="btn" id="bu">Upload</button>${sec=='cl'?'<button class="btn" id="be">Editor</button>':''}<button class="btn" id="blg" ${n?'':'disabled style="opacity:.4"'}>Logo</button>${n&&n.logo?'<button class="btn" id="bxl">× Logo</button>':''}<button class="btn dan" id="bd" ${n&&!n.lock?'':'disabled style="opacity:.4"'}>Delete</button>`;
   $('#tree').innerHTML=treeHTML(sec,null,0)||'<div class="mu" style="padding:12px">No folders yet. Click “+ Folder”.</div>';
-  $('#bf').onclick=newFolder;$('#bu').onclick=upload;$('#bd').onclick=del;if(sec=='cl')$('#be').onclick=()=>{V={t:'edit',id:null};render()};
+  $('#bf').onclick=newFolder;$('#bu').onclick=upload;$('#bd').onclick=del;$('#blg').onclick=()=>pickLogo(n);if($('#bxl'))$('#bxl').onclick=()=>{n.logo=null;save();render()};if(sec=='cl')$('#be').onclick=()=>{V={t:'edit',id:null};render()};
   const m=$('#main');
-  if(V.t=='folder')m.innerHTML=folderView();
-  else if(V.t=='cl'){m.innerHTML=clView();$('#reset').onclick=()=>{if(confirm('Clear all checkmarks of this checklist?')){S.checks[V.id]={};save();render()}};$('#edit').onclick=()=>{V.t='edit';render()};$('#xmd').onclick=()=>exportMd(get(V.id).name,get(V.id).md)}
+  if(V.t=='folder'){m.innerHTML=folderView();if($('#fl'))$('#fl').onclick=()=>pickLogo(get(sel))}
+  else if(V.t=='cl')paintCl();
   else if(V.t=='pdf'){m.innerHTML=await pdfView();bindPdf()}
   else{m.innerHTML=editView();bindEdit()}}
 
 /* ---------- events ---------- */
+/* ---------- drag & drop (mouse, pen and touch long-press) ---------- */
+let DG=null,noClick=false;
+const isDesc=(id,anc)=>{for(let x=get(id),i=0;x&&i<30;x=get(x.parent),i++)if(x.id===anc)return true;return false};
+const okTarget=(n,id)=>{const f=get(id);return f&&f.type=='folder'&&f.sec===n.sec&&f.id!==n.id&&f.id!==n.parent&&!isDesc(f.id,n.id)};
+function dgClear(){if(!DG)return;clearTimeout(DG.timer);if(DG.ghost)DG.ghost.remove();document.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'));document.body.classList.remove('dragging');DG=null}
+function dgStart(){if(!DG||DG.on)return;DG.on=1;const g=document.createElement('div');g.className='ghost';g.textContent=DG.n.name;document.body.append(g);DG.ghost=g;document.body.classList.add('dragging');if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}}
+function dgTarget(x,y){document.querySelectorAll('.drop').forEach(e=>e.classList.remove('drop'));
+  const el=document.elementFromPoint(x,y);if(!el)return null;const t=el.closest('.ti[data-id],.card[data-id]');
+  if(t){if(okTarget(DG.n,t.dataset.id)){t.classList.add('drop');return t.dataset.id}return null}
+  if(DG.n.parent&&el.closest('aside')){$('#tree').classList.add('drop');return 'root'}return null}
+document.addEventListener('pointerdown',e=>{if(e.button>0||!['cl','doc'].includes(sec))return;const el=e.target.closest('.ti[data-id],.card[data-id]');if(!el)return;const n=get(el.dataset.id);if(!n||n.lock)return;
+  dgClear();DG={n,x:e.clientX,y:e.clientY,on:0,touch:e.pointerType!='mouse',tgt:null};if(DG.touch)DG.timer=setTimeout(dgStart,400)});
+document.addEventListener('pointermove',e=>{if(!DG)return;const d=Math.hypot(e.clientX-DG.x,e.clientY-DG.y);
+  if(!DG.on){if(!DG.touch&&d>6)dgStart();else if(DG.touch&&d>10){dgClear();return}else return}
+  DG.ghost.style.left=e.clientX+12+'px';DG.ghost.style.top=e.clientY+12+'px';DG.tgt=dgTarget(e.clientX,e.clientY)});
+document.addEventListener('pointerup',()=>{if(!DG)return;const on=DG.on,tg=DG.tgt,n=DG.n;dgClear();
+  if(!on)return;noClick=true;setTimeout(()=>noClick=false,50);
+  if(tg){n.parent=tg=='root'?null:tg;if(tg!='root')S.open[tg]=1;save();render()}});
+document.addEventListener('pointercancel',dgClear);
+document.addEventListener('touchmove',e=>{if(DG&&DG.on)e.preventDefault()},{passive:false});
+document.addEventListener('click',e=>{if(noClick){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('contextmenu',e=>{if(DG&&DG.on)e.preventDefault()});
 document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-go]');if(go&&sec=='home')return tab(go.dataset.go);
+  const hw=e.target.closest('[data-wx]');if(hw&&sec=='home'){WX.ap=hw.dataset.wx;return tab('wx')}
+  const hr=e.target.closest('[data-rec]');if(hr&&sec=='home'){const n=get(hr.dataset.rec);if(n){sec=n.sec;return open(n.id)}}
   const nb=e.target.closest('nav button');if(nb)return tab(nb.dataset.sec);
-  const t=e.target.closest('.ti,.card');if(t)return open(t.dataset.id);
-  const r=e.target.closest('.row');if(r&&V.t=='cl'){const c=S.checks[V.id],k=r.dataset.k;c[k]=!c[k];save();$('#main').innerHTML=clView();$('#reset').onclick=()=>{if(confirm('Clear all checkmarks of this checklist?')){S.checks[V.id]={};save();render()}};$('#edit').onclick=()=>{V.t='edit';render()};$('#xmd').onclick=()=>exportMd(get(V.id).name,get(V.id).md)}});
-document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('.row,.ti')&&e.target.tagName!='TEXTAREA'){e.preventDefault();e.target.click()}});
-$('#rfo').onclick=refreshOfp;
+  const sk=e.target.closest('[data-skip]'),sq=e.target.closest('[data-sp]');
+  if((sk||sq)&&V.t=='cl'){const n=get(V.id),T=parse(n.md,n.spo),i=+(sk||sq).dataset[sk?'skip':'sp'],sc=T.secs[i];
+    if(sq){n.spo=n.spo||{};n.spo[sc.name]=!sc.sp;if(!V.tab&&n.spo[sc.name]===true)V.tab=0;save();return paintCl()}
+    const c=S.checks[n.id]||(S.checks[n.id]={}),it=sc.rows.filter(r=>r.k!==undefined);
+    if(it.every(r=>c[r.k]==2))it.forEach(r=>delete c[r.k]);
+    else{if(!confirm(t('Skip this section? All open items will be marked as overridden.')))return;it.forEach(r=>{if(!c[r.k])c[r.k]=2})}
+    save();return paintCl()}
+  const t2=e.target.closest('.ti,.card[data-id]');if(t2)return open(t2.dataset.id);
+  const tb=e.target.closest('.tb2');if(tb&&V.t=='cl'){V.tab=+tb.dataset.t;return paintCl()}
+  const r=e.target.closest('.row');if(r&&V.t=='cl'){const c=S.checks[V.id],k=r.dataset.k,now=Date.now();
+    if(k===lastK&&now-lastT<400){c[k]=prevS==2?0:2;lastT=0}else{prevS=c[k]||0;c[k]=c[k]?0:1;lastT=now;lastK=k}save();paintCl()}});
+let lastT=0,lastK=null,prevS=0;
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('.row,.ti')){e.preventDefault();e.target.click()}});
+paintBg();$('#brand').onclick=()=>tab('home');$('#rfo').onclick=refreshOfp;$('#set').onclick=()=>tab('set');
 render();
+if(ST.lang!='en')xl(document.body);
 </script>
 </body>
 </html>
+
