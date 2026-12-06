@@ -1119,7 +1119,7 @@ function nfBadge(){const b=document.querySelector('nav button[data-sec=notif]');
   document.title=(NF.unread>0?'('+NF.unread+') ':'')+'JR Sim Solutions – Flight Deck EFB'}
 function nfAdd(m,quiet){NF.msgs.unshift(m);if(!ST.nf.types[m.type])return;if(sec!='notif'){NF.unread++;nfBadge()}if(!quiet&&ST.nf.on)nfPlay(m.type);saveNf();if(sec=='notif')nfList()}
 async function nfPoll(){const c=ST.nf;if(!c.on||!c.topic)return;
-  try{const r=await fetch(c.server.replace(/\/+$/,'')+'/'+encodeURIComponent(c.topic)+'/json?poll=1&since='+(NF.last||'2m'));if(!r.ok)throw new Error('HTTP '+r.status);
+  try{const r=await fetch(c.server.replace(/\/+$/,'')+'/'+encodeURIComponent(c.topic)+'/json?poll=1&since='+(NF.last||'1h'));if(!r.ok)throw new Error('HTTP '+r.status);
     const lines=(await r.text()).split('\n').filter(Boolean);
     lines.forEach(l=>{let j;try{j=JSON.parse(l)}catch(e){return}if(j.event!=='message')return;NF.last=j.id;
       const tag=(j.tags||[]).find(x=>NFT[x])||'pm';nfAdd({type:tag,title:j.title||NFT[tag][0],text:j.message||'',t:new Date((j.time||Date.now()/1000)*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}),id:j.id},!NF.init)});
@@ -1232,3 +1232,4 @@ if(ST.lang!='en')xl(document.body);
 </script>
 </body>
 </html>
+
