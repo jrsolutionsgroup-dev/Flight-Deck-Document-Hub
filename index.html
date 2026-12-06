@@ -558,6 +558,10 @@ SimBrief (OFP) · {0} unavailable¦SimBrief (OFP) · {0} niet beschikbaar¦SimBr
 Reset everything? All checklists, folders, uploaded PDFs and settings will be deleted.¦Alles resetten? Alle checklists, mappen, geüploade PDF's en instellingen worden verwijderd.¦Alles zurücksetzen? Alle Checklisten, Ordner, hochgeladenen PDFs und Einstellungen werden gelöscht.¦Tout réinitialiser ? Toutes les checklists, dossiers, PDF téléversés et paramètres seront supprimés.¦¿Restablecer todo? Se eliminarán todas las listas, carpetas, PDF subidos y ajustes.¦Redefinir tudo? Todas as checklists, pastas, PDFs carregados e configurações serão excluídos.
 Backup restored.¦Back-up hersteld.¦Backup wiederhergestellt.¦Sauvegarde restaurée.¦Copia restaurada.¦Backup restaurado.
 Invalid backup file.¦Ongeldig back-upbestand.¦Ungültige Backup-Datei.¦Fichier de sauvegarde invalide.¦Archivo de copia no válido.¦Arquivo de backup inválido.
+Debug¦Debug¦Debug¦Débogage¦Depuración¦Depuração
+Poll now¦Nu ophalen¦Jetzt abrufen¦Interroger¦Consultar ahora¦Consultar agora
+Copy¦Kopiëren¦Kopieren¦Copier¦Copiar¦Copiar
+Copied ✓¦Gekopieerd ✓¦Kopiert ✓¦Copié ✓¦Copiado ✓¦Copiado ✓
 Request your Pre-Departure Clearance from the departure airport. Check the text before sending.¦Vraag je Pre-Departure Clearance aan bij de vertrekluchthaven. Controleer de tekst voor het verzenden.¦Fordere deine Pre-Departure Clearance beim Abflughafen an. Prüfe den Text vor dem Senden.¦Demandez votre Pre-Departure Clearance à l’aéroport de départ. Vérifiez le texte avant l’envoi.¦Solicita tu Pre-Departure Clearance al aeropuerto de salida. Revisa el texto antes de enviarlo.¦Solicite sua Pre-Departure Clearance ao aeroporto de partida. Confira o texto antes de enviar.
 ATC station¦ATC-station¦ATC-Station¦Station ATC¦Estación ATC¦Estação ATC
 Aircraft type¦Vliegtuigtype¦Flugzeugtyp¦Type d’avion¦Tipo de aeronave¦Tipo de aeronave
@@ -1118,13 +1122,20 @@ function nfBadge(){const b=document.querySelector('nav button[data-sec=notif]');
   const w=document.querySelector('.tile[data-go=notif] b');if(w){const x=w.querySelector('.bdg');if(x)x.remove();if(NF.unread>0){const e=document.createElement('span');e.className='bdg';e.textContent=NF.unread;w.append(e)}}
   document.title=(NF.unread>0?'('+NF.unread+') ':'')+'JR Sim Solutions – Flight Deck EFB'}
 function nfAdd(m,quiet){NF.msgs.unshift(m);if(!ST.nf.types[m.type])return;if(sec!='notif'){NF.unread++;nfBadge()}if(!quiet&&ST.nf.on)nfPlay(m.type);saveNf();if(sec=='notif')nfList()}
-async function nfPoll(){const c=ST.nf;if(!c.on||!c.topic)return;
-  try{const r=await fetch(c.server.replace(/\/+$/,'')+'/'+encodeURIComponent(c.topic)+'/json?poll=1&since='+(NF.last||'1h'));if(!r.ok)throw new Error('HTTP '+r.status);
-    const lines=(await r.text()).split('\n').filter(Boolean);
-    lines.forEach(l=>{let j;try{j=JSON.parse(l)}catch(e){return}if(j.event!=='message')return;NF.last=j.id;
+const NFL=[];let nfPolls=0;
+function nfLog(m){NFL.unshift(new Date().toLocaleTimeString('en-GB')+'  '+m);NFL.length=Math.min(NFL.length,40);const e=$('#nfdbg');if(e)e.textContent=nfDbgText()}
+function nfDbgText(){const c=ST.nf;return['page: '+location.protocol+'//'+(location.host||'(file)'),'topic: '+(c.topic||'(empty)'),'server: '+c.server,'notifications on: '+c.on,'last id: '+(NF.last||'(none)'),'polls so far: '+nfPolls,'audio: '+(AU?AU.state:'not unlocked yet'),'messages in list: '+NF.msgs.length,'---',...NFL].join('\n')}
+async function nfPoll(manual){const c=ST.nf;
+  if(!c.topic){if(manual)nfLog('skipped: no topic saved');return}
+  if(!c.on){if(manual)nfLog('skipped: notifications are switched off');return}
+  const u=c.server.replace(/\/+$/,'')+'/'+encodeURIComponent(c.topic)+'/json?poll=1&since='+(NF.last||'1h');nfPolls++;
+  try{const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);
+    const lines=(await r.text()).split('\n').filter(Boolean);let n=0;
+    lines.forEach(l=>{let j;try{j=JSON.parse(l)}catch(e){return}if(j.event!=='message')return;n++;NF.last=j.id;
       const tag=(j.tags||[]).find(x=>NFT[x])||'pm';nfAdd({type:tag,title:j.title||NFT[tag][0],text:j.message||'',t:new Date((j.time||Date.now()/1000)*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}),id:j.id},!NF.init)});
-    NF.init=1;NF.err='';NF.at=new Date().toLocaleTimeString('en-GB');saveNf()}
-  catch(e){NF.err=e.message}
+    NF.init=1;NF.err='';NF.at=new Date().toLocaleTimeString('en-GB');saveNf();
+    if(n||manual||nfPolls<4)nfLog('OK '+r.status+': '+n+' new message(s) ('+u.replace(c.server,'')+')')}
+  catch(e){NF.err=e.message;nfLog('ERROR '+(e.name||'')+': '+e.message+(e.name=='TypeError'?'  (request blocked: extension, VPN, adblocker or network?)':'')+'  url: '+u)}
   const st=$('#nfs');if(st)st.textContent=NF.err?t('Connection problem: {0}',NF.err):t('Listening · last check {0}',NF.at)}
 function nfList(){const el=$('#nfl');if(!el)return;
   el.innerHTML=NF.msgs.length?NF.msgs.map(m=>{const T=NFT[m.type]||NFT.pm;return`<div class="am" style="border-left-color:${T[1]}"><div class="ah"><b style="color:${T[1]}">${T[0]}</b><span>${esc(m.t)}</span></div><pre>${esc(m.text)}</pre></div>`}).join(''):'<div class="empty">No notifications yet.</div>'}
@@ -1140,15 +1151,17 @@ function nfView(){const c=ST.nf;return`<h1>Notifications</h1><div class="mu">Get
    <label class="mu"><input type="checkbox" id="nfon" ${c.on?'checked':''}> <span>Notifications on</span></label>
    <label class="lb" style="margin-top:8px">Volume<input type="range" id="nfv" min="5" max="100" value="${Math.round(c.vol*100)}"></label>
    ${Object.entries(NFT).map(([k,[n]])=>`<div class="nfr"><label><input type="checkbox" data-nt="${k}" ${c.types[k]?'checked':''}> <b>${n}</b></label><select class="sel" data-ns="${k}">${Object.entries(NFS).map(([a,b])=>`<option value="${a}" ${c.snd[k]==a?'selected':''}>${b}</option>`).join('')}</select><button class="mini" data-nu="${k}">File…</button><button class="mini" data-np="${k}">▶</button></div>`).join('')}</div>
-   <div class="hc"><div id="nfl" class="acl"></div></div></div>`}
+   <div class="hc"><div id="nfl" class="acl"></div></div></div>
+  <div class="hc" style="margin-top:14px"><div class="bar2" style="margin:0 0 8px"><h2 style="margin:0">Debug</h2><span style="flex:1"></span><button class="btn" id="nfpn">Poll now</button><button class="btn" id="nfcp">Copy</button></div><pre id="nfdbg" class="mu" style="white-space:pre-wrap;word-break:break-all;margin:0;max-height:260px;overflow:auto;user-select:text">${esc(nfDbgText())}</pre></div>`}
 function bindNf(){nfList();const c=ST.nf;
+  $('#nfpn').onclick=()=>{nfLog('manual poll…');nfPoll(true)};$('#nfcp').onclick=()=>{try{navigator.clipboard.writeText($('#nfdbg').textContent);$('#nfcp').textContent=t('Copied ✓')}catch(e){const r=document.createRange();r.selectNodeContents($('#nfdbg'));getSelection().removeAllRanges();getSelection().addRange(r)}};
   $('#nfu').onclick=()=>{unlock();nfPlay('pm')};
   $('#nft').onclick=async()=>{unlock();const tp=$('#nftp').value.trim(),sv=($('#nfsv').value.trim()||'https://ntfy.sh').replace(/\/+$/,'');
     if(!tp){nfAdd({type:'contactme',title:'CONTACT ME',text:'TEST: EHAA_CTR: CONTACT ME',t:new Date().toLocaleTimeString('en-GB')},0);return}
-    try{const r=await fetch(sv+'/'+encodeURIComponent(tp),{method:'POST',body:'TEST: EHAA_CTR: CONTACT ME',headers:{Title:'CONTACT ME',Tags:'contactme'}});if(!r.ok)throw new Error('HTTP '+r.status);nfPoll()}
+    try{const r=await fetch(sv+'/'+encodeURIComponent(tp),{method:'POST',body:'TEST: EHAA_CTR: CONTACT ME',headers:{Title:'CONTACT ME',Tags:'contactme'}});if(!r.ok)throw new Error('HTTP '+r.status);nfLog('test message posted');nfPoll(true)}
     catch(e){alert(t('Connection problem: {0}',e.message));nfAdd({type:'contactme',title:'CONTACT ME',text:'TEST (local only): EHAA_CTR: CONTACT ME',t:new Date().toLocaleTimeString('en-GB')},0)}};
   $('#nfc').onclick=()=>{if(confirm(t('Clear all notifications?'))){NF.msgs=[];saveNf();nfList()}};
-  $('#nfsave').onclick=()=>{c.topic=$('#nftp').value.trim();c.server=($('#nfsv').value.trim()||'https://ntfy.sh').replace(/\/+$/,'');saveS();NF.last='';NF.init=0;nfPoll();$('#nfsave').textContent=t('Saved ✓')};
+  $('#nfsave').onclick=()=>{c.topic=$('#nftp').value.trim();c.server=($('#nfsv').value.trim()||'https://ntfy.sh').replace(/\/+$/,'');saveS();NF.last='';NF.init=0;nfLog('saved: '+c.topic+' @ '+c.server);nfPoll(true);$('#nfsave').textContent=t('Saved ✓')};
   $('#nfgen').onclick=()=>{$('#nftp').value=rndTopic()};
   $('#nfcfg').onclick=()=>{const tp=$('#nftp').value.trim();if(!tp)return alert(t('Enter or generate a topic first.'));dl('EfbNotify.cfg','topic='+tp+'\r\nserver='+($('#nfsv').value.trim()||'https://ntfy.sh')+'\r\n','text/plain')};
   $('#nfon').onchange=e=>{c.on=e.target.checked;saveS()};$('#nfv').oninput=e=>{c.vol=e.target.value/100;saveS()};
@@ -1156,7 +1169,7 @@ function bindNf(){nfList();const c=ST.nf;
   document.querySelectorAll('[data-ns]').forEach(b=>b.onchange=()=>{c.snd[b.dataset.ns]=b.value;saveS()});
   document.querySelectorAll('[data-np]').forEach(b=>b.onclick=()=>{unlock();nfPlay(b.dataset.np)});
   document.querySelectorAll('[data-nu]').forEach(b=>b.onclick=()=>{const k=b.dataset.nu,f=$('#file');f.accept='audio/*';f.multiple=false;f.value='';f.onchange=async()=>{const x=f.files[0];if(!x)return;await tx('readwrite',o=>o.put(x,'snd-'+k));c.snd[k]='custom';saveS();$('#main').innerHTML=nfView();bindNf()};f.click()})}
-setInterval(nfPoll,5000);setTimeout(nfPoll,800);setTimeout(nfBadge,0);
+setInterval(()=>nfPoll(),5000);setTimeout(()=>nfPoll(),800);setTimeout(nfBadge,0);
 
 /* ---------- render ---------- */
 const treeHTML=(s,p,d)=>kids(s,p).map(n=>{const f=n.type=='folder',o=S.open[n.id];
