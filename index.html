@@ -1100,13 +1100,13 @@ function bindCh(){const re=()=>{$('#main').innerHTML=chView();bindCh()};
 }
 
 /* ---------- GSX ---------- */
-function gsxView(){const u=ST.gsx,loc=/\/\/(localhost|127\.|\[::1\])/i.test(u),mixed=u&&/^http:/i.test(u)&&location.protocol=='https:';
+function gsxView(){const u=ST.gsx,loc=/\/\/(localhost|127\.|\[::1\])/i.test(u),mixed=u&&!loc&&/^http:/i.test(u)&&location.protocol=='https:';
   if(!u)return`<h1>GSX</h1><div class="empty">No GSX address set yet. Enter it in Settings.</div>`;
   return`<h1>GSX</h1><div class="bar2"><a class="btn grn" href="${esc(u)}" target="_blank" rel="noopener">Open GSX</a><button class="btn" id="gr">Reload</button><button class="btn" id="gst">Settings</button></div>
   ${loc?'<div class="hint" style="border-color:var(--or)">This address points to the device you are on. On a tablet, use the IP address of your PC instead, for example http://192.168.1.20:8080/</div>':''}
   ${mixed?'<div class="hint"></div>':'<div class="hint">If the page stays blank, use the “Open GSX” button.</div>'}
   ${mixed?`<div class="empty">GSX opens in a new tab: your browser does not allow showing an http page inside this https page.<br><br><a class="btn grn" href="${esc(u)}" target="_blank" rel="noopener">Open GSX</a></div>`:`<iframe id="gf" class="gf" src="${esc(u)}" title="GSX"></iframe>`}`}
-function bindGsx(){if(ST.gsx)alog('gsx','Showing GSX'+(location.protocol=='https:'&&/^http:/i.test(ST.gsx)?' (https page + http address: browser may block)':''));if($('#gr'))$('#gr').onclick=()=>{$('#gf').src=ST.gsx};if($('#gst'))$('#gst').onclick=()=>tab('set')}
+function bindGsx(){if(ST.gsx)alog('gsx','Showing GSX'+(location.protocol=='https:'&&/^http:/i.test(ST.gsx)&&!/\/\/(localhost|127\.|\[::1\])/i.test(ST.gsx)?' (https page + http address: browser may block)':''));if($('#gr'))$('#gr').onclick=()=>{$('#gf').src=ST.gsx};if($('#gst'))$('#gst').onclick=()=>tab('set')}
 
 /* ---------- Scratchpad ---------- */
 const PAD={tool:'pen',color:'#ffffff',w:4,undo:[]};
@@ -1360,4 +1360,3 @@ if(ST.lang!='en')xl(document.body);
 </script>
 </body>
 </html>
-
