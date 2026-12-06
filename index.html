@@ -558,6 +558,14 @@ SimBrief (OFP) · {0} unavailable¦SimBrief (OFP) · {0} niet beschikbaar¦SimBr
 Reset everything? All checklists, folders, uploaded PDFs and settings will be deleted.¦Alles resetten? Alle checklists, mappen, geüploade PDF's en instellingen worden verwijderd.¦Alles zurücksetzen? Alle Checklisten, Ordner, hochgeladenen PDFs und Einstellungen werden gelöscht.¦Tout réinitialiser ? Toutes les checklists, dossiers, PDF téléversés et paramètres seront supprimés.¦¿Restablecer todo? Se eliminarán todas las listas, carpetas, PDF subidos y ajustes.¦Redefinir tudo? Todas as checklists, pastas, PDFs carregados e configurações serão excluídos.
 Backup restored.¦Back-up hersteld.¦Backup wiederhergestellt.¦Sauvegarde restaurée.¦Copia restaurada.¦Backup restaurado.
 Invalid backup file.¦Ongeldig back-upbestand.¦Ungültige Backup-Datei.¦Fichier de sauvegarde invalide.¦Archivo de copia no válido.¦Arquivo de backup inválido.
+Request your Pre-Departure Clearance from the departure airport. Check the text before sending.¦Vraag je Pre-Departure Clearance aan bij de vertrekluchthaven. Controleer de tekst voor het verzenden.¦Fordere deine Pre-Departure Clearance beim Abflughafen an. Prüfe den Text vor dem Senden.¦Demandez votre Pre-Departure Clearance à l’aéroport de départ. Vérifiez le texte avant l’envoi.¦Solicita tu Pre-Departure Clearance al aeropuerto de salida. Revisa el texto antes de enviarlo.¦Solicite sua Pre-Departure Clearance ao aeroporto de partida. Confira o texto antes de enviar.
+ATC station¦ATC-station¦ATC-Station¦Station ATC¦Estación ATC¦Estação ATC
+Aircraft type¦Vliegtuigtype¦Flugzeugtyp¦Type d’avion¦Tipo de aeronave¦Tipo de aeronave
+Destination¦Bestemming¦Ziel¦Destination¦Destino¦Destino
+Stand (optional)¦Stand (optioneel)¦Stand (optional)¦Poste (facultatif)¦Puesto (opcional)¦Posição (opcional)
+ATIS letter¦ATIS-letter¦ATIS-Buchstabe¦Lettre ATIS¦Letra ATIS¦Letra ATIS
+Send PDC request¦PDC-aanvraag verzenden¦PDC-Anfrage senden¦Envoyer la demande PDC¦Enviar solicitud PDC¦Enviar solicitação PDC
+Enter the ATC station first.¦Voer eerst de ATC-station in.¦Gib zuerst die ATC-Station ein.¦Saisissez d’abord la station ATC.¦Introduce primero la estación ATC.¦Digite primeiro a estação ATC.
 Flight plan¦Vliegplan¦Flugplan¦Plan de vol¦Plan de vuelo¦Plano de voo
 Fuel check¦Brandstofcontrole¦Treibstoffkontrolle¦Contrôle carburant¦Control de combustible¦Verificação de combustível
 Waypoint¦Waypoint¦Wegpunkt¦Point de report¦Waypoint¦Waypoint
@@ -1065,15 +1073,24 @@ function acView(){const c=acCall();
   return`<h1>ACARS</h1><div class="mu">Hoppie ACARS: telex and CPDLC for your flight. Set your logon code in Settings.</div>
   <div class="bar2"><span class="unit" style="margin:0;background:var(--p2);color:var(--am)">${esc(c||'NO CALLSIGN')}</span><button class="btn pri" id="apoll">Poll</button><label class="mu"><input type="checkbox" id="aauto" ${ST.hop.auto?'checked':''}> <span>Auto-poll (60 s)</span></label><span class="mu" id="acs"></span><span style="flex:1"></span><button class="btn dan" id="aclr">Clear</button></div>
   ${ST.hop.code?'':'<div class="hint" style="color:var(--rd)">No logon code yet. Open Settings and enter your Hoppie logon code.</div>'}
-  <div class="acg"><div class="hc"><div class="srcbar" style="margin:0 0 12px;padding:0;border:0;background:none"><button class="btn srcb on" data-am="tlx">Telex</button><button class="btn srcb" data-am="cp">CPDLC</button></div>
+  <div class="acg"><div class="hc"><div class="srcbar" style="margin:0 0 12px;padding:0;border:0;background:none"><button class="btn srcb on" data-am="tlx">Telex</button><button class="btn srcb" data-am="cp">CPDLC</button><button class="btn srcb" data-am="pdc">PDC</button></div>
    <div id="atlx"><label class="lb">To (callsign / station)<input id="ato" maxlength="10" placeholder="e.g. EHAMOPS"></label><label class="lb">Message<textarea id="atx" rows="5" placeholder="Type your telex…"></textarea></label><button class="btn pri" id="asend">Send telex</button></div>
    <div id="acp" hidden><label class="lb">ATC unit (e.g. EHAA)<input id="aatc" maxlength="8" value="${esc(AC.atc)}"></label>
     <div class="bar2" style="margin:8px 0"><button class="btn" data-cp="logon">Request logon</button><button class="btn" data-cp="logoff">Logoff</button></div>
     <label class="lb">Request<select id="acr" class="sel" style="width:100%"><option value="REQUEST CLIMB TO @{L}@">Request climb to level</option><option value="REQUEST DESCENT TO @{L}@">Request descent to level</option><option value="REQUEST DIRECT TO @{W}@">Request direct to waypoint</option><option value="REQUEST HEADING @{H}@">Request heading</option><option value="REQUEST OCEANIC CLEARANCE">Request oceanic clearance</option><option value="">Free text</option></select></label>
-    <label class="lb">Value / text<input id="acv" placeholder="e.g. FL370, KOK, 270 or free text"></label><button class="btn pri" id="acsend">Send CPDLC request</button></div></div>
+    <label class="lb">Value / text<input id="acv" placeholder="e.g. FL370, KOK, 270 or free text"></label><button class="btn pri" id="acsend">Send CPDLC request</button></div><div id="apd" hidden>${(()=>{const d=O.data||{},ic=(d.origin||{}).icao_code||'';return`<div class="mu" style="margin-bottom:8px">Request your Pre-Departure Clearance from the departure airport. Check the text before sending.</div>
+    <label class="lb">ATC station<input id="pst" maxlength="10" value="${esc(ic)}" placeholder="e.g. EHAM"></label>
+    <label class="lb">Aircraft type<input id="pty" maxlength="4" value="${esc((d.aircraft||{}).icaocode||'')}"></label>
+    <label class="lb">Destination<input id="pde" maxlength="4" value="${esc((d.destination||{}).icao_code||'')}"></label>
+    <label class="lb">Stand (optional)<input id="psd" maxlength="6"></label>
+    <label class="lb">ATIS letter<input id="pat" maxlength="1" size="2"></label>
+    <label class="lb">Message<textarea id="ptx" rows="3"></textarea></label><button class="btn pri" id="psend">Send PDC request</button>`})()}</div></div>
    <div class="hc"><div id="acl" class="acl"></div></div></div>`}
 function bindAc(){acList();
-  document.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-am]').forEach(x=>x.classList.toggle('on',x==b));$('#atlx').hidden=b.dataset.am!='tlx';$('#acp').hidden=b.dataset.am!='cp'});
+  document.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-am]').forEach(x=>x.classList.toggle('on',x==b));$('#atlx').hidden=b.dataset.am!='tlx';$('#acp').hidden=b.dataset.am!='cp';$('#apd').hidden=b.dataset.am!='pdc'});
+  const pdcTx=()=>{const g=i=>$(i).value.trim().toUpperCase(),o=(O.data&&O.data.origin&&O.data.origin.icao_code)||g('#pst');return'REQUEST PREDEP CLEARANCE '+acCall()+' '+g('#pty')+' TO '+g('#pde')+' AT '+(g('#pst')||o)+(g('#psd')?' STAND '+g('#psd'):'')+(g('#pat')?' ATIS '+g('#pat'):'')};
+  ['#pst','#pty','#pde','#psd','#pat'].forEach(i=>{$(i).oninput=()=>{$('#ptx').value=pdcTx()}});$('#ptx').value=pdcTx();
+  $('#psend').onclick=async()=>{const to=$('#pst').value.trim().toUpperCase(),tx2=$('#ptx').value.trim().toUpperCase();if(!to||!tx2)return alert(t('Enter the ATC station first.'));await acSend('telex',to,tx2)};
   $('#apoll').onclick=()=>acPoll();
   $('#aauto').onchange=e=>{ST.hop.auto=e.target.checked;saveS();setAuto()};setAuto();
   $('#aclr').onclick=()=>{if(confirm(t('Clear all ACARS messages?'))){AC.msgs=[];saveAc();acList()}};
@@ -1126,7 +1143,10 @@ function nfView(){const c=ST.nf;return`<h1>Notifications</h1><div class="mu">Get
    <div class="hc"><div id="nfl" class="acl"></div></div></div>`}
 function bindNf(){nfList();const c=ST.nf;
   $('#nfu').onclick=()=>{unlock();nfPlay('pm')};
-  $('#nft').onclick=()=>{unlock();nfAdd({type:'contactme',title:'CONTACT ME',text:'TEST: EHAA_CTR: CONTACT ME',t:new Date().toLocaleTimeString('en-GB')},0)};
+  $('#nft').onclick=async()=>{unlock();const tp=$('#nftp').value.trim(),sv=($('#nfsv').value.trim()||'https://ntfy.sh').replace(/\/+$/,'');
+    if(!tp){nfAdd({type:'contactme',title:'CONTACT ME',text:'TEST: EHAA_CTR: CONTACT ME',t:new Date().toLocaleTimeString('en-GB')},0);return}
+    try{const r=await fetch(sv+'/'+encodeURIComponent(tp),{method:'POST',body:'TEST: EHAA_CTR: CONTACT ME',headers:{Title:'CONTACT ME',Tags:'contactme'}});if(!r.ok)throw new Error('HTTP '+r.status);nfPoll()}
+    catch(e){alert(t('Connection problem: {0}',e.message));nfAdd({type:'contactme',title:'CONTACT ME',text:'TEST (local only): EHAA_CTR: CONTACT ME',t:new Date().toLocaleTimeString('en-GB')},0)}};
   $('#nfc').onclick=()=>{if(confirm(t('Clear all notifications?'))){NF.msgs=[];saveNf();nfList()}};
   $('#nfsave').onclick=()=>{c.topic=$('#nftp').value.trim();c.server=($('#nfsv').value.trim()||'https://ntfy.sh').replace(/\/+$/,'');saveS();NF.last='';NF.init=0;nfPoll();$('#nfsave').textContent=t('Saved ✓')};
   $('#nfgen').onclick=()=>{$('#nftp').value=rndTopic()};
@@ -1212,4 +1232,3 @@ if(ST.lang!='en')xl(document.body);
 </script>
 </body>
 </html>
-
