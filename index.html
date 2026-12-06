@@ -1,6 +1,6 @@
 <!--
   ==============================================================================
-  Flight Deck Document Hub (Version 0.9.39)
+  Flight Deck Document Hub (Version 0.9.36)
   Copyright (c) 2026 JR Solutions Group / JR Sim Solutions. All rights reserved.
 
   Legal Owner:         JR Solutions Group (Owner: Jeroen R.)
@@ -177,7 +177,7 @@ footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);ba
   <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="lockb" hidden title="Lock">🔒</button><button class="btn" id="strm" title="Streamer mode: hide private data">Streamer</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
 </header>
 <div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
-<footer>By: JR Sim Solutions // Version 0.9.39</footer>
+<footer>By: JR Sim Solutions // Version 0.9.36</footer>
 <input type="file" id="file" hidden>
 <script>
 /* ---------- seed checklists (Markdown format, same as the editor) ---------- */
@@ -429,886 +429,6 @@ const NG=`# Boeing 737 Next Gen
 - FLAPS CYCLE (0 > 40 > 0) | DONE
 - FLAPS UP DURING TAXI | CHECKED
 - ENGINE RUNUP > 70% N1 FOR 30 SEC | DONE
-
-# Avro RJ
-## COCKPIT PREPARATION
-- A/C ACCEPTANCE | COMPLETED
-- ACARS | INITIALISED
-- CIRCUIT BREAKERS | CHECKED IN
-- RADAR | OFF
-- ELECTRIC/GPU/APU | SET
-- PANELS & PEDESTAL | CHECKED
-- OXYGEN VALVE AND PRESSURE | CHECKED
-## CREW AT STATION
-- PINS & COVERS | ON BOARD
-- AIRCRAFT LOG | CHECKED
-- PARKING BRAKE | SET
-- FUEL QUANTITY & FLOW METERS | CHECKED
-- ALTIMETERS | CHECKED
-- PRESSURIZATION | CHECKED
-- IRS | SET
-- FMS | SET
-- FLIGHT GUIDANCE | CHECKED
-- T/O DATA | CHECKED
-- TRIMS | SET
-- T/O BRIEFING | CHECKED
-## BEFORE ENGINE START
-- PAX SIGNS | ON
-- PACKS & APU AIR | OFF
-- BEACON | ON
-- FUEL PANEL | SET
-- DOORS/WINDOWS | CLOSED
-- SLIDES | ARMED
-- TCAS | TA/RA
-## AFTER ENGINE START
-- GENERATORS | ONLINE
-- BRAKE FANS | AUTO
-- HYDRAULICS | ON/AUTO
-- ICE PROTECTION | AS RQRD
-- AIR CONDITION | AS RQRD
-- AUTO-THROTTLE | ARMED
-- FLAPS | SET
-- FLIGHT CONTROLS | CHECKED
-- CLEAR SIGNAL | RECEIVED
-## TAXI CHECK
-- THRUST & T/O DATA | RECHECKED
-- FLAPS & SPEEDS | CHECKED
-- T/O BRIEFING | COMPLETED
-- CONFIG | CHECKED
-- MWS | SET
-- CABIN | SECURED
-## RWY or DEPT CHANGE {special}
-- RWY & SID | RWY SID CHECKED
-- PERF CALCULATIONS | DONE
-- FLAPS SETTINGS | SET
-- T/O DATA | CONFIRMED
-- MCP ALT | SET
-- DEPT PROCEDURES | CHECKED AND BRIEFED
-## SYSTEM CHECK / AFTER TAKEOFF
-- ENG AIR | ON
-- APU AIR | OFF
-- LIGHTS | AS RQRD
-- FLAPS | UP
-- GEAR | UP
-- TRP | CLIMB
-- ALTIMETERS | HPA/INCH SET & X-CHECKED
-## PREPARATION FOR APPROACH
-- FMS | SET
-- ACTUAL FUEL | CHECKED & NOTED
-- LANDING DATA | SET & CHECKED
-- LANDING FLAPS & STEEP APPROACH | AS RQRD
-- PRESSURIZATION | LAND ALT FT SET
-- BRIEFING | COMPLETED
-## AFTER LANDING
-- GUST LOCK/AIRBRAKE | SET/IN
-- RADAR | OFF
-- APU | AS RQRD
-- FLAPS | UP
-## PARKING
-- PARKING BRAKE | SET
-- SLIDES | DISARMED
-- XPDR/TCAS | STBY
-- HYDRAULICS | OFF
-- GENERATORS | OFF/RESET
-- AIR CONDITIONING | AS RQRD
-- ENGINE SHUTDOWN | PERFORMED
-- PAX SIGNS | AS RQRD
-- EXTERNAL LIGHTS | AS RQRD
-- BRAKE FANS | AS RQRD
-- FUEL PUMPS | OFF
-- IGNITION | OFF
-- ICE PROTECTION | AS RQRD
-## LEAVING THE AIRCRAFT
-- EMER EXIT LIGHTS | OFF
-- ELEVATOR TRIM | POS 1
-- AVIONICS | OFF
-- FUEL PUMPS | OFF
-- AIR CONDITIONING | OFF
-- LIGHTS & NOTICES | OFF
-- APU | OFF
-- ELECTRICS | OFF
-## ELEVATOR TRIM SETTING FOR TAKEOFF {special}
-> RJ70
-- CG% SMC 28 | ELEV TRIM 4.0
-- CG% SMC 31 | ELEV TRIM 4.0
-- CG% SMC 32 | ELEV TRIM 3.9
-- CG% SMC 34 | ELEV TRIM 3.7
-- CG% SMC 36 | ELEV TRIM 3.5
-- CG% SMC 38 | ELEV TRIM 3.3
-- CG% SMC 40 | ELEV TRIM 3.1
-- CG% SMC 42 | ELEV TRIM 2.9
-- CG% SMC 44 | ELEV TRIM 2.7
-> RJ85
-- CG% SMC 27 | ELEV TRIM 4.4
-- CG% SMC 28 | ELEV TRIM 4.3
-- CG% SMC 30 | ELEV TRIM 4.1
-- CG% SMC 32 | ELEV TRIM 3.9
-- CG% SMC 34 | ELEV TRIM 3.7
-- CG% SMC 36 | ELEV TRIM 3.5
-- CG% SMC 38 | ELEV TRIM 3.2
-- CG% SMC 40 | ELEV TRIM 3.0
-- CG% SMC 42 | ELEV TRIM 2.8
-- CG% SMC 44 | ELEV TRIM 2.6
-- CG% SMC 46 | ELEV TRIM 2.4
-- CG% SMC 47 | ELEV TRIM 2.3
-> RJ100
-- CG% SMC 22.5 | ELEV TRIM 4.7
-- CG% SMC 25 | ELEV TRIM 4.5
-- CG% SMC 27 | ELEV TRIM 4.3
-- CG% SMC 29 | ELEV TRIM 4.1
-- CG% SMC 31 | ELEV TRIM 4.0
-- CG% SMC 33 | ELEV TRIM 3.8
-- CG% SMC 35 | ELEV TRIM 3.6
-- CG% SMC 37 | ELEV TRIM 3.5
-- CG% SMC 39 | ELEV TRIM 3.3
-- CG% SMC 41 | ELEV TRIM 3.1
-- CG% SMC 43 | ELEV TRIM 3.0
-- CG% SMC 45 | ELEV TRIM 2.8
-- CG% SMC 47 | ELEV TRIM 2.6
-- CG% SMC 48.5 | ELEV TRIM 2.5
-
-# Bombardier CRJ
-## COCKPIT PREPARATION
-- COCKPIT PREPARATION | COMPLETED
-- ACARS | INITIALISED
-- OXYGEN MASKS | CHECKED
-- OVERHEAD PANEL | CHECKED
-- FIRE DET/EXT PANEL | CHECKED & TESTED
-- APU | AS RQRD
-- HYDRAULIC PANEL | CHECKED, AUTO, 3A ON
-- ELT SWITCH | ARM/RESET
-- AIR CONDITIONING PANEL | CHECKED
-- ANTI ICE PANEL | AS RQRD
-- WINDSHIELD HEAT | AS RQRD
-- EMER EXIT LIGHTS | ARMED
-- AVIONICS & RADIOS | CHECKED
-- TRIMS | CHECKED
-- YAW DAMPERS | ENGAGED
-- SOURCE SEL PANEL | NORM
-## BEFORE START
-- PARKING BRAKE | SET
-- DOORS | CLOSED & LOCKED
-- APU | AS RQRD
-- PAX SIGNS | ON
-- LDG ELEV | FT SET
-- ALTIMETERS | HPA/INHG SET
-- T/O DATA | SET & CONFIRMED
-- FMS | SET
-- IRS | SET
-- NAVAIDS | SET
-- T/O BRIEFING | PERFORMED
-- BEACON | ON
-## AFTER START
-- GENERATORS | AUTO
-- BLEED VALVES | AUTO
-- PACKS | ON
-- APU | AS RQRD
-- ANTI ICE | AS RQRD
-- N/W STEERING | ARMED
-## TAXI
-- SLATS/FLAPS | SET
-- FLIGHT CONTROLS | CHECKED
-- TRIMS | GREEN & UNITS
-- THRUST REVERSERS | ARMED
-- FLIGHT INSTRUMENTS | CHECKED
-- BRAKE TEMP | CHECKED
-## RWY or DEPT CHANGE {special}
-- RWY & SID | RWY SID CHECKED
-- PERF CALCULATIONS | DONE
-- FLAPS SETTINGS | SET
-- T/O DATA | CONFIRMED
-- MCP ALT | SET
-- DEPT PROCEDURES | CHECKED AND BRIEFED
-## BEFORE TAKEOFF
-- LIGHTS & STROBES | ON
-- FUEL X-FLOW | MANUAL
-- CONT IGNITION | AS RQRD
-- CABIN | ADVISED
-- TRANSPONDER | TCAS ON, SET
-- RADAR/TERR DISPLAY | AS RQRD
-- CAS | CHECKED
-## CLIMB
-- FUEL X-FLOW | AUTO
-- CONT IGNITION | AS RQRD
-- BLEEDS & APU | SET
-- THRUST REVERSERS | OFF
-- CAS | CHECKED
-## DESCENT
-- LDG ELEV | FT SET
-- FUEL | CHECKED
-- TCAS | SET
-- RADAR | AS RQRD
-- LANDING DATA | SET
-- APPROACH BRIEFING | PERFORMED
-## BEFORE LANDING
-- CABIN | ADVISED
-- PAX SIGNS | ON
-- THRUST REVERSERS | ARMED
-- FLAPS | SET
-- LANDING GEAR | DOWN
-- RUNWAY | CONFIRMED
-## AFTER LANDING
-- APU | AS RQRD
-- TRANSPONDER/RADAR | STBY/OFF
-- FLAPS | UP/ZERO
-- LIGHTS & STROBES | OFF
-- PROBES | OFF
-## SHUTDOWN
-- PARKING BRAKE | SET
-- PAX SIGNS | AS RQRD
-- THRUST LEVERS | SHUT OFF
-- ANTI ICE | OFF
-- FUEL PUMPS | OFF
-- BEACON | OFF
-- N/W STEERING | OFF
-## LEAVING THE AIRCRAFT
-- CHOCKS & BRAKES | IN/OFF
-- IRS | OFF
-- EMER EXIT LIGHTS | OFF
-- ANTI ICE | OFF
-- HYDRAULIC PANEL | OFF
-- EXTERNAL LIGHTS | OFF
-- APU | OFF
-- BATTERY MASTER | OFF
-- COCKPIT LIGHTS | OFF
-## COLD WEATHER OPS {special}
-- FLAPS | UP
-- PACKS | OFF
-- ANTI ICE | OFF
-> IF NO DE-ICING FLUID AVAILABLE
-- WING ANTI ICE | ON IN PRE-FLT
-
-# Fokker F28
-## PREFLIGHT
-- A/C ACCEPTANCE | COMPLETED
-- ACARS | INITIALISED
-- GPU | AS RQRD
-- EXTERNAL LIGHTS | SET AS RQRD
-- EMER EXIT LIGHTS | ARMED
-- WINDSHIELD HEATING | LOW
-- PAX SIGNS | AS RQRD
-- MASTER RADIOS | ON
-- RADIOS/COMMS | SET
-- THRUST INDEX | SET
-- GENERATORS 1 & 2 | AS RQRD
-- TRU 1 & 2 | ON/IN LINE
-- STARTER MASTER | OFF
-- IGNITION | NORMAL
-- AIR COND TEMP SEL | AUTO
-- BLEED AIR LPs | AUTO
-- BLEED AIR MAINS | ON
-- AIRFOIL ANTI ICE MAINS | OFF/RESET
-- AIRFOIL ANTI ICE SEL | RH NORMAL
-- ENGINE ANTI ICE SEL | OFF
-- FUEL SHUT-OFF VALVES | OPEN
-- FUEL PUMPS | NORMAL
-- TTC SWITCHES | T/OFF
-- FUEL QUANTITY | BALANCED
-- NWS | ON
-- HYDRAULICS | ON
-- TRANSPONDER | SET & STBY
-- ALTIMETERS | SET & X-CHECKED
-- PRESSURIZATION CONTROLLER | SET
-- GENERATOR 3 | OFF
-- APU AIR | OFF
-- APU MAIN | ON
-- AIR COND MAIN (R/L) | R-ON/L-OFF
-- APU | START
-- GENERATOR 3 | ON
-- APU AIR | ON
-- PARKING BRAKE | SET
-- GPU | OFF & DISCONNECTED
-- CHOCKS | REMOVED
-- DOORS/WINDOWS | CLOSED
-- GROUND EQUIPMENT | CLEAR
-- PUSHBACK | CONNECTED
-- ANTI COLLISION LIGHT | ON
-## BEFORE START
-- THRUST LEVERS | DETENT
-- HP FUEL VALVES | SHUT
-- FUEL BOOSTER PUMPS | ON
-- STARTER MASTER | ON
-## AFTER START
-- STARTER MASTER | OFF
-- GENERATOR 3 | OFF
-- APU AIR | OFF
-- AIR CONDITION MAINS | BOTH ON
-- ENGINE ANTI ICE SEL | AUTO/LOW
-- PITOT & VANE HEAT | ON
-## BEFORE TAXI
-- FLAPS | SET
-- TRIM | SET
-- APU | STOP
-- APU MAIN | OFF
-- LIFT DUMPERS | ARMED
-- YAW DAMPING | IN
-- CONTROL LOCK | OFF
-- FLIGHT CONTROLS | CHECKED
-- FLIGHT INSTRUMENTS | CHECKED
-- TAXI LIGHT | ON
-## RWY or PROC CHANGE {special}
-- DEPARTURE INSTRUCTIONS | REVIEWED
-- PERF CALCULATIONS | DONE
-- FLAPS SETTINGS | CONF SET
-- T/O DATA | CONFIRMED
-## BEFORE TAKEOFF
-- EXTERNAL LIGHTS | SET
-- CONTROL LOCK OFF | CONFIRMED
-- FLAPS | SET & CHECKED
-## AFTER TAKEOFF
-- LANDING GEAR | UP
-- FLAPS | UP
-- LIFT DUMPERS | IN
-- TTC SWITCHES | CLIMB
-- TAXI LIGHT | OFF
-- ENGINE ANTI ICE | AUTO/ON
-## CLIMB
-- ALTIMETERS | STD & X-CHECKED
-- LANDING LIGHTS | OFF AT 10.000 FT
-- FLARE OUT LIGHTS | OFF AT 10.000 FT
-- PAX SIGNS | AS RQRD
-## DESCENT
-- PRESSURIZATION | SET AT FIELD ELEV.
-- TTC SWITCHES | T/OFF
-- LANDING DATA | BUGS SET
-- LANDING LIGHTS | EXTENDED AT 10.000 FT, ON
-- FLARE OUT LIGHTS | ON AT 10.000 FT
-- PAX SIGNS | ON
-- ALTIMETERS | SET & X-CHECKED
-- M.A.P. | CHECKED & SET
-## BEFORE LANDING
-- LANDING GEAR | DOWN
-- LIFT DUMPERS | ARMED
-- FLAPS | SET
-- GO AROUND ALTITUDE | SET
-## AFTER LANDING
-- TAXI LIGHTS | ON
-- LANDING LIGHTS | OFF
-- FLARE OUT LIGHTS | OFF
-- APU | ON
-- SPEEDBRAKE | IN
-- LIFT DUMPERS | IN
-- FLAPS | UP
-- AIRFOIL ANTI ICE MAINS | OFF
-- ENGINE ANTI ICE SEL | OFF
-- ENGINE ANTI ICING | OFF
-- PITOT & VANE HEAT | OFF
-- WINDSHIELD HEAT | OFF
-- GENERATOR 3 | ON
-- YAW DAMPING | OFF
-- CONTROL LOCK | ON
-## SHUTDOWN
-- PARKING BRAKE | SET
-- HP FUEL VALVE LEVERS | SHUT
-- PAX SIGNS | OFF
-- AIR CONDITION MAINS | OFF
-- GENERATORS 1 & 2 | OFF
-- FUEL BOOSTER PUMPS | OFF
-- ANTI COLLISION LIGHT | OFF
-- TRANSPONDER | OFF/STBY
-
-# Lockheed L1011
-## PILOT SYSTEMS
-- A/C ACCEPTANCE | COMPLETED
-- ACARS | INITIALISED
-- FLIGHT DIRECTOR | CHECKED
-- INSTRUMENTS | CHECKED
-- AFCS WARNING & MODE ANNUN | CHECKED
-- RADIOS | CHECKED
-- RADAR | CHECKED
-- GPWS | CHECKED
-## BEFORE START
-- OXYGEN MASKS | TESTED 100%
-- MSU | ALIGN
-- COMPASSES | MAG & SYNC
-- ANTISKID | CHECKED & OFF
-- EMER EXIT LIGHTS & STBY POWER | ARMED
-- PAX SIGNS | AS RQRD
-- AFCS PANEL | SET
-- ANNUNCIATORS | CHECKED
-- ENGINE INSTRUMENTS | CHECKED
-- BRAKE SYSTEM | NORMAL
-- RADIOS & RADAR | SET
-- INS | CHECKED & SET
-- THROTTLE QUADRANT | CHECKED IDLE
-- LANDING GEAR | CONFIRMED DOWN 3 GRN
-- TRIM | ZERO
-- FUEL QUANTITY | CHECKED BALANCED
-- FIRE WARNINGS & OVERHEAT | CHECKED
-- ELECTRICAL PANEL | SET
-- BATTERY SWITCH | ON
-- FUEL PANEL | SET
-- PRESSURIZATION | SET & NORMAL
-## START
-- MSU | NAV
-- ANTI COLLISION LIGHT | ON
-- PARKING BRAKE | SET
-- ELECTRICAL PANEL | SET
-- FUEL PANEL & WEIGHTS | SET & CHECKED
-- APU | MIN MODE
-- PACK FLOW | ONE PACK ON
-## AFTER START
-- ENGINE ANTI ICE | AS RQRD
-- PITOT, ALPHA & WINDSHIELD HEAT | ON
-- START IGNITION | BOTH
-- ANNUNCIATORS | CHECKED
-- HYDRAULIC PANEL | SET
-- ELECTRICAL PANEL | SET
-- FUEL PANEL | SET
-- APU | AS RQRD
-## BEFORE TAKEOFF
-- BRAKE SYSTEM | CHECKED
-- CONTINUOUS IGNITION | AS RQRD
-- FLAPS/SLATS | SET, GRN LIGHT
-- STAB TRIM | SET UNITS
-- FLIGHT CONTROLS | CHECKED
-- FLIGHT & NAV INSTRUMENTS | SET
-- TAKEOFF DATA | CHECKED & SET
-- BRIEFING | CONFIRMED
-- ATM'S | CHECKED AUTO
-- APU | AS RQRD
-- CABIN | INFORMED
-- EXTERNAL LIGHTS | SET
-- ANTISKID | ON
-- ALPHA HEAT OFF LIGHTS | OUT
-- TRANSPONDER | SET & ON
-- PACK FLOW | AS RQRD
-## AFTER TAKEOFF
-- LANDING GEAR | UP & NEUTRAL
-- FLAPS & SLATS | UP & RETRACTED
-- CONTINUOUS IGNITION | AS RQRD
-- CABIN SIGNS | AS RQRD
-- TEMP PROBE HEAT | CHECKED ON
-- HYDRAULIC PANEL | SET
-- FUEL PANEL | SET
-- ECS PANEL | CHECKED
-- APU | OFF
-## DESCENT
-- FLIGHT INSTRUMENTS | CHECKED
-- LANDING DATA | CHECKED & ON
-- ANNUNCIATORS | RECALL
-- BRIEFING | CONFIRMED
-- ECS PANEL | SET
-## APPROACH
-- PAX SIGNS | ON
-- EXTERIOR LIGHTS | AS RQRD
-- ALTIMETERS | SET & CHECKED
-- FLAPS/SLATS | SET
-- RAD/NAV | RADIO
-## LANDING
-- ALTIMETER | SET CONFIRMED
-- LANDING GEAR | DOWN 3 GRN
-- CONTINUOUS IGNITION | AS RQRD
-- CABIN | INFORMED
-- HYDRAULIC PANEL | SET
-- BRAKE SYSTEM & ANTISKID | CHECKED
-- FLAPS | SET
-- DLC/ALPHA | CHECKED
-## AFTER LANDING
-- ANTI ICE | OFF
-- WINDSHIELD HEAT | IDLE
-- AIR DATA SENSOR | OFF
-- CONTINUOUS IGNITION | OFF
-- ANTISKID | OFF
-- EXTERIOR LIGHTS | AS RQRD
-- SPEED BRAKE LEVER | FORWARD
-- FLAPS/SLATS | UP & RETRACTED
-- TRIM | ZERO
-- RADAR & TRANSPONDER | STANDBY
-- ELECTRICAL PANEL | SET
-- ECS STATUS | CHECKED
-- APU | ON
-- BRAKE SYSTEM | CHECKED
-## SHUTDOWN
-- FUEL PANEL | SET & CHECKED
-- ENGINE RUNDOWN | NORMAL
-- PARKING BRAKE | ON
-- STANDBY POWER | OFF/STANDBY
-- EXTERIOR LIGHTS | AS RQRD
-- PAX SIGNS | OFF
-- MAX INDICATOR | RESET
-- ATM'S | OFF
-- HYDRAULIC PANEL | SET
-- BATTERY SWITCH | OFF
-- FUEL PANEL | SET
-- ECS PANEL | CHECKED
-## SECURING THE AIRCRAFT
-- WINDOW HEAT | OFF
-- RADAR | OFF
-- CREW OXYGEN | OFF
-- INTERIOR LIGHTS | DIM/OFF
-
-# McDonnell Douglas MD11
-## COCKPIT PREPARATION
-- COCKPIT PREPARATION | COMPLETED
-- ACARS | INITIALISED
-- EVAC COMMAND | ARM
-- GLARESHIELD | SET/ HPA/INHG
-- NAV EQUIPMENT | CHECKED
-- OXYGEN SYSTEM/MASK | CHECKED/100%
-- IRS | NAV
-- T/O WARNING SYS/GPWS | CHECKED
-- STATUS | CHECKED
-- RUDDER/AIL TRIM | SET
-- FMS | SET
-- FLAP T/O SEL | SET
-## BEFORE START
-- PARKING BRAKE | ON
-- PAX SIGNS | ON
-- DOORS/WINDOWS | CLOSED
-- HYD AUX PUMP 1 | ON
-- TRANSPONDER/BEACON | XPDR/ON
-- ENGINE IGNITION | A or B
-## BEFORE TAXI
-- APU | OFF
-- FLAPS | FLAPS
-- SPOILERS | ARMED
-- AUTO BRAKE | T.O.
-- STAB TRIM | SET, GRN BAND
-- GROUND EQUIPMENT | REMOVED
-- FLIGHT CONTROLS | CHECKED
-## RWY or DEPT CHANGE {special}
-- RWY & SID | RWY SID CHECKED
-- PERF CALCULATIONS | DONE
-- FLAPS SETTINGS | FLAPS
-- T/O DATA | CONFIRMED
-- FCP ALT | SET
-- DEPT PROCEDURES | CHECKED AND BRIEFED
-## BEFORE TAKEOFF
-- TAKEOFF DATA | CHECKED
-- EAD | CHECKED
-- CABIN | READY
-- EXT LIGHTS | SET
-- RADAR/TRANSPONDER | SET
-## AFTER TAKEOFF
-- GEAR | UP/LIGHTS OFF
-- SPOILERS | DISARMED
-- AUTO BRAKE | OFF
-- FLAPS/SLATS | UP/RETRACTED
-- EAD | CHECKED
-- ALTIMETERS | SET/X-CHECKED
-- SEAT BELT SIGNS | AUTO or ON
-- EXTERIOR LIGHTS | SET
-## DESCENT
-- STATUS | CHECKED
-- LANDING DATA | CHECKED/SET
-- WINDSHIELD ANTI ICE | AS RQRD
-- DESCENT LIMIT | SET
-## APPROACH
-- PREPARE FOR LDG | ANNOUNCED
-- PAX SIGNS | ON
-- MINIMUMS | SET
-- EXTERIOR LIGHTS | SET
-- ALTIMETERS | SET/X-CHECKED
-## LANDING
-- SECURE CABIN | ANNOUNCED
-- GEAR | DOWN/3 GREEN
-- SPOILERS | ARMED
-- AUTO BRAKE | SET
-- ALTIMETERS | SET/X-CHECKED
-- FLAPS | FLAPS
-- EAD | CHECKED
-- FCP | SET
-## TAXI IN
-- SPOILERS | RETRACTED
-- FLAPS/SLATS | UP/RETRACTED
-- RADAR/TRANSPONDER | OFF
-- AUTO BRAKE | OFF
-- STAB TRIM | 3° ANU
-- EXTERIOR LIGHTS | SET
-- APU | AS RQRD
-- TAIL FUEL QUANTITY | CHECKED
-## AFTER PARKING
-- FUEL SWITCHES | OFF
-- TRANSPONDER | STBY
-- PAX SIGNS | OFF
-- EXTERIOR LIGHTS | SET
-- OPEN DOORS | ANNOUNCED
-## LEAVING THE AIRCRAFT
-- IRS | AS RQRD
-- EMER PWR | OFF
-- WINDSHIELD ANTI ICE | OFF
-- STATUS | CHECKED
-- PARKING BRAKE | AS RQRD
-- EMER EXIT LIGHTS | OFF
-- APU | OFF
-- BATTERIES | OFF
-## COLD WEATHER PROCEDURES {special}
-> BEFORE DE-ICE
-- ANTI ICE | AS RQRD
-- AIR SYSTEM | MANUAL
-- PACKS & BLEED AIR | OFF
-> AFTER DE-ICE
-- AIR SYSTEM | AUTO
-- PACKS & BLEED AIR | ON/AS RQRD
-- FLAPS | CYCLE 0 > 50 > T/O SETTING
-- FLIGHT CONTROLS | CHECKED
-> BEFORE TAKEOFF
-- ENGINE RUNUP | 60% N1 FOR 30 SEC
-
-# Fokker F70 & F100
-## PREFLIGHT
-- A/C ACCEPTANCE | COMPLETED
-- ACARS | INITIALISED
-- PARKING BRAKE | SET
-- ENGINES | CUTOFF
-- OFP/LOADSHEET | ON BOARD
-- RE-FUELING | PERFORMED
-- LOCAL QNH | SET & X-CHECKED
-## COCKPIT PREPARATION
-- BATTERIES | ON
-- EXTERNAL POWER | AS RQRD
-- IRSS | NAV
-- FMS | INIT
-- CABIN PRESS & LDG ALT | SET
-- AILERON & RUDDER TRIM | ZERO
-- THRUST LEVERS | IDLE
-- FUEL LEVERS | SHUT
-- SPEED BRAKES | IN
-- FLIGHT CONTROL LOCK | ON
-- ATC FLIGHT NUMBER | SET
-- FUEL QUANTITY | BALANCED
-- NAV INSTRUMENTS | SET
-- T/O DATA | SET
-- TRANSPONDER | SET
-- EFIS/FMP | CHECKED
-## BEFORE START
-- FUEL PUMPS | ON
-- BLEED PRESSURE | CHECKED
-- WINDOW/PROBE HEAT | ON
-- PAX SIGNS | ON
-- DOORS/WINDOWS | CLOSED
-- BEACON | ON
-- CABIN CALL | GIVEN
-## AFTER START
-- APU | AS RQRD
-- START P/B | AS RQRD
-- IGNITION | NORMAL
-- ANTI ICE | AS RQRD
-- STAB TRIM | SET UNITS, CHECKED
-- ALERT LIGHTS | OUT
-## TAXI
-- FLIGHT CONTROL LOCK | OFF
-- FLIGHT CONTROLS | CHECKED & FREE
-- FLAPS | SET AS RQRD
-- AUTO BRAKE | RTO
-- LIFT DUMPERS | ARMED
-- ATS/NAV/PROF | ARMED
-- WX RADAR | AS RQRD
-## RWY or DEPT CHANGE {special}
-- RWY & SID | RWY SID CHECKED
-- PERF CALCULATIONS | DONE
-- FLAPS SETTINGS | CONF SET
-- T/O DATA | CONFIRMED
-## BEFORE TAKEOFF
-- BRAKE TEMPERATURE | CHECKED
-- T/O CONFIG | CHECKED
-- CABIN SECURED | RECEIVED
-- CABIN CALL | GIVEN
-## CLIMB
-- AT STATION | ALTIMETERS STD & X-CHECKED
-- ECON | AS RQRD
-- FLAPS | IN & CHECKED
-- LDG GEAR | UP & LIGHTS OUT
-## DESCENT
-- PRESSURIZATION | LDG ALT FT SET
-- PAX SIGNS | ON
-- APPROACH BRIEFING | PERFORMED
-## APPROACH
-- ALTIMETERS | SET & X-CHECKED
-- LANDING DATA | SET
-- MINIMUMS | SET
-## BEFORE LANDING
-- GEAR | DOWN & 3 GREEN
-- AUTO BRAKE | AS RQRD
-- FLAPS | AS RQRD
-- LIFT DUMPERS | ARMED
-## AFTER LANDING
-- SPEEDBRAKES | IN
-- FLAPS | UP
-- LIFT DUMPERS | IN
-- FLIGHT CONTROL LOCK | ON
-## TRANSIT PARKING
-- PARKING BRAKE | SET
-- FUEL LEVERS | SHUT
-- RED BEACON LIGHT | OFF
-- PAX SIGNS | AS RQRD
-- CABIN CALL | GIVEN
-- ANTI ICE | OFF
-- FUEL PUMPS | OFF
-- WINDOW/PROBE HEAT | OFF
-## FINAL PARKING
-- AT P/B | OFF
-- IRS | OFF
-- EMER EXIT LIGHTS | OFF
-- WINDOW/PROBE HEAT | OFF
-- EXTERNAL LIGHTS | OFF
-- DU'S/COCKPIT LIGHTS | OFF
-- APU/GPU | OFF
-- BATTERIES | OFF
-
-# Boeing 757 Series Normal Checklist
-## PREFLIGHT
-- A/C ACCEPTANCE | COMPLETED
-- ACARS | INITIALIZED
-- OXYGEN | TESTED 100%
-- PRESS MODE SELECTOR | AUTO
-- FLIGHT INSTRUMENT | TEST
-- PARKING BRAKE | SET
-- FUEL CONTROL SWITCHES | CUTOFF
-- GEAR PIN | REMOVED
-## BEFORE START
-- FUEL | CHECK
-- PAX SIGNS | SET
-- WINDOWS | CLOSED & LOCKED
-- MCP | SET
-- TAKEOFF THRUST | CHECK
-- TAKEOFF SPEEDS | CHECK
-- CDU PREFLIGHT | COMPLETED
-- RUDDER AND AILERON TRIM | SET
-- TAXI AND TAKEOFF BRIEFING | COMPLETED
-- FD DOOR | LOCKED
-- RED ANTI COLLISION LIGHT | ON
-## BEFORE TAXI
-- ANTI ICE | AS RQRD
-- ISOLATION VALVE | OFF
-- RECALL | CHECKED
-- AUTOBRAKE | RTO
-- GROUND EQUIPMENT | CLEAR
-## BEFORE TAKEOFF
-- PACKS | AUTO/OFF
-- FLAPS | SET
-- STAB TRIM | SET UNITS
-- FLIGHT CONTROLS | CHECKED
-- CABIN | SECURED, CALLED
-- EXTERNAL LIGHTS | AS RQRD
-## RWY or DEP CHANGE {special}
-- RWY & SID | RWY SID CHECKED
-- PERF CALCULATIONS | DONE
-- FLAPS | REQ, GRN LIGHT
-- T/O DATA | CONFIRMED
-- MCP | V2 HDG ALT, SET
-- DEP PROCEDURES | CHECKED AND BRIEFED
-## AFTER TAKEOFF
-- PACKS | AUTO
-- LANDING GEAR | UP
-- FLAPS | UP
-- EXTERNAL LIGHTS | AS RQRD
-- ALTIMETERS | SET, X-CHECKED
-## DESCENT
-- PRESSURIZATION | LDG ALT FT, SET
-- RECALL | CHECKED
-- AUTO BRAKE | AS CALCULATED, SET
-- LANDING DATA | VREF MIN
-- APPROACH BRIEFING | COMPLETED
-## APPROACH
-- ALTIMETERS | SET, X-CHECKED
-- NAV AIDS | SET
-## LANDING
-- CABIN | SECURED, CALLED
-- SPEEDBRAKE | ARMED
-- LANDING GEAR | DOWN, 3 GREEN
-- FLAPS | SET, GREEN LIGHT
-## SHUTDOWN
-- HYDRAULIC PANEL | SET
-- FUEL PUMPS | SET
-- FLAPS | UP
-- PARKING BRAKE | SET
-- FUEL CONTROL SWITCHES | CUTOFF
-- WEATHER RADAR | OFF
-## SECURING THE AIRCRAFT
-- IRS SELECTORS | OFF
-- EMERGENCY EXIT LTS | OFF
-- WINDOW HEAT | OFF
-- PACKS | OFF
-- EXTERNAL POWER | SET
-- APU SELECTOR | OFF
-- STANDBY POWER | OFF
-- BATTERY | OFF
-- GROUND SERVICE BUS | CHECK
-## FUEL BALANCING (fuel leak) {special}
-- CROSSFEED SWITCHES | ON
-- FUEL PUMPS | OFF
-
-# Embraer E-Jets Normal Checklist
-## POWER UP
-- BATTERIES | ON
-- GPU AVAIL | AS RQRD
-- APU | AS RQRD
-- NAV LIGHT | ON
-- LOGO LIGHT | AS RQRD
-- EMER LIGHT | ARMED
-- FUEL QUANTITY | CHECKED
-- ALTIMETERS | SET
-- TAKEOFF DATA | CONFIRMED
-## START UP
-- PAX SIGNS | ON
-- BEACON | ON
-- ELEC PUMP A | ON
-- ENGINE 1/2 | START
-## AFTER START UP
-- APU | AS RQRD
-- FLAPS | SET
-- TRIM | SET
-- FLIGHT CONTROLS | CHECKED
-- AUTOBRAKE | RTO
-- ANTI ICE | AS RQRD
-## SINGLE ENGINE TAXI {special}
-> TAXI OUT
-- ELEC HYD PUMP 1 | ON
-> AT APPROX 2 MIN FROM T/O
-- SEC ENG START | ACCOMPLISH
-- ELEC HYD PUMP 1 | AUTO
-> TAXI IN
-- APU | AS RQRD
-- ELEC HYD PUMP 1 or 2 | ON
-- START/STOP SEL | STOP
-> AFTER ENGINES SHUTDOWN
-- ELEC HYD PUMP 1 or 2 | AUTO
-## BEFORE TAKEOFF
-- APU | AS RQRD
-- STROBE LIGHT | ON
-- LANDING LIGHT | ON
-- TRANSPONDER | TA/RA
-- T/O CONFIG | CHECKED
-## RWY or DEPT CHANGE {special}
-- RWY & SID | CHECKED
-- PERF CALCULATIONS | DONE
-- FLAPS SETTINGS | CONF & SET
-- T/O DATA | CONFIRMED
-- FCU ALT | SET
-- DEPT PROCEDURES | CHECKED AND BRIEFED
-## AFTER TAKEOFF
-- LANDING GEAR | UP
-- APU | OFF
-- SLATS/FLAPS | UP
-- ALTIMETERS | STD
-## DESCENT
-- EXTERNAL LIGHTS | SET
-- PAX SIGNS | AS RQRD
-- LANDING DATA | REVIEWED
-- AUTOBRAKE | SET
-- APPROACH BRIEFING | COMPLETE
-- ALTIMETER | SET
-## BEFORE LANDING
-- FLIGHT ATTENDANTS | NOTIFIED
-- LANDING GEAR | DOWN 3 GREEN
-- FLAPS | SET
-- LANDING LIGHT | ON
-## AFTER LANDING
-- EXTERNAL LIGHTS | AS RQRD
-- FLAPS | UP
-- TRIM | 4 UP, CENTERED
-- APU | START
-## SHUTDOWN
-- TRANSPONDER | OFF
-- CHOCKS AND BRAKES | SET
-- ENGINES 1/2 | OFF
-- HYDRAULIC PUMP A | OFF
-## LEAVING THE AIRPLANE
-- PAX SIGNS PANEL | OFF
-- GPU/APU | OFF
-- BATTERY 1 & 2 | OFF
 `;
 /* The MAX list differs from the NG in only two lines */
 const MAX=NG.replace('Next Gen','MAX').split('| OFF or AUTO').join('| AUTO').replace('UP & OFF','UP');
@@ -1587,8 +707,18 @@ Setup¦Instellen¦Einrichtung¦Configuration¦Configuración¦Configuração
 Topic (keep it secret)¦Topic (houd geheim)¦Topic (geheim halten)¦Topic (à garder secret)¦Topic (mantenlo en secreto)¦Tópico (mantenha em segredo)
 Server¦Server¦Server¦Serveur¦Servidor¦Servidor
 Generate topic¦Topic genereren¦Topic erzeugen¦Générer un topic¦Generar topic¦Gerar tópico
-Download plugin config¦Plugin-config downloaden¦Plugin-Konfiguration herunterladen¦Télécharger la config du plugin¦Descargar config del plugin¦Baixar config do plugin
-The plugin sends each message to this topic. Download the config file and place it next to the plugin DLL. For background alerts on a phone, install the free ntfy app and subscribe to the same topic.¦De plugin stuurt elk bericht naar dit topic. Download het configbestand en zet het naast de plugin-DLL. Voor meldingen op de achtergrond op een telefoon installeer je de gratis ntfy-app en abonneer je op hetzelfde topic.¦Das Plugin sendet jede Nachricht an dieses Topic. Lade die Konfigurationsdatei herunter und lege sie neben die Plugin-DLL. Für Hintergrundmeldungen auf dem Handy installiere die kostenlose ntfy-App und abonniere dasselbe Topic.¦Le plugin envoie chaque message à ce topic. Téléchargez le fichier de config et placez-le à côté de la DLL du plugin. Pour des alertes en arrière-plan sur téléphone, installez l’app gratuite ntfy et abonnez-vous au même topic.¦El plugin envía cada mensaje a este topic. Descarga el archivo de config y colócalo junto a la DLL del plugin. Para alertas en segundo plano en el móvil, instala la app gratuita ntfy y suscríbete al mismo topic.¦O plugin envia cada mensagem para este tópico. Baixe o arquivo de config e coloque-o ao lado da DLL do plugin. Para alertas em segundo plano no celular, instale o app gratuito ntfy e assine o mesmo tópico.
+Download Plugin + config¦Plugin + config downloaden¦Plugin + Konfiguration herunterladen¦Télécharger le plugin + la config¦Descargar plugin + config¦Baixar plugin + config
+The plugin sends each message to this topic. Unzip the download and put EfbNotify.dll and EfbNotify.cfg together in your vPilot Plugins folder, then restart vPilot.¦De plugin stuurt elk bericht naar dit topic. Pak de download uit en zet EfbNotify.dll en EfbNotify.cfg samen in je vPilot-map Plugins. Start vPilot daarna opnieuw.¦Das Plugin sendet jede Nachricht an dieses Topic. Entpacke den Download, lege EfbNotify.dll und EfbNotify.cfg zusammen in deinen vPilot-Ordner Plugins und starte vPilot neu.¦Le plugin envoie chaque message à ce topic. Décompressez le téléchargement, placez EfbNotify.dll et EfbNotify.cfg ensemble dans le dossier Plugins de vPilot, puis redémarrez vPilot.¦El plugin envía cada mensaje a este topic. Descomprime la descarga, coloca EfbNotify.dll y EfbNotify.cfg juntos en la carpeta Plugins de vPilot y reinicia vPilot.¦O plugin envia cada mensagem para este tópico. Descompacte o download, coloque EfbNotify.dll e EfbNotify.cfg juntos na pasta Plugins do vPilot e reinicie o vPilot.
+Background notifications (phone/tablet)¦Meldingen op de achtergrond (telefoon/tablet)¦Hintergrund-Benachrichtigungen (Handy/Tablet)¦Notifications en arrière-plan (téléphone/tablette)¦Notificaciones en segundo plano (móvil/tableta)¦Notificações em segundo plano (celular/tablet)
+Get alerts while the screen is off or the EFB is closed. They use the notification sound of your device. On iPhone/iPad, first add the EFB to your home screen (iOS 16.4 or later) and turn this on from there.¦Ontvang meldingen terwijl het scherm uit staat of de EFB gesloten is. Ze gebruiken het meldingsgeluid van je apparaat. Zet op iPhone/iPad de EFB eerst op je beginscherm (iOS 16.4 of nieuwer) en schakel dit daar in.¦Erhalte Meldungen, während der Bildschirm aus oder das EFB geschlossen ist. Sie nutzen den Benachrichtigungston deines Geräts. Füge das EFB auf iPhone/iPad zuerst zum Home-Bildschirm hinzu (iOS 16.4 oder neuer) und aktiviere es dort.¦Recevez des alertes écran éteint ou EFB fermé. Elles utilisent le son de notification de votre appareil. Sur iPhone/iPad, ajoutez d’abord l’EFB à l’écran d’accueil (iOS 16.4 ou plus) et activez-le depuis là.¦Recibe alertas con la pantalla apagada o el EFB cerrado. Usan el sonido de notificación de tu dispositivo. En iPhone/iPad, añade primero el EFB a la pantalla de inicio (iOS 16.4 o superior) y actívalo desde allí.¦Receba alertas com a tela desligada ou o EFB fechado. Elas usam o som de notificação do seu dispositivo. No iPhone/iPad, adicione primeiro o EFB à tela inicial (iOS 16.4 ou superior) e ative por lá.
+Enable background notifications¦Meldingen op de achtergrond inschakelen¦Hintergrund-Benachrichtigungen aktivieren¦Activer les notifications en arrière-plan¦Activar notificaciones en segundo plano¦Ativar notificações em segundo plano
+Turn off¦Uitschakelen¦Ausschalten¦Désactiver¦Desactivar¦Desativar
+Active on this device ✓¦Actief op dit apparaat ✓¦Auf diesem Gerät aktiv ✓¦Actif sur cet appareil ✓¦Activo en este dispositivo ✓¦Ativo neste dispositivo ✓
+Off on this device¦Uit op dit apparaat¦Auf diesem Gerät aus¦Désactivé sur cet appareil¦Desactivado en este dispositivo¦Desativado neste dispositivo
+Background notifications need the EFB opened over https (on iPhone/iPad: from the home screen).¦Meldingen op de achtergrond werken alleen als de EFB via https is geopend (op iPhone/iPad: vanaf het beginscherm).¦Hintergrund-Benachrichtigungen funktionieren nur, wenn das EFB über https geöffnet ist (auf iPhone/iPad: vom Home-Bildschirm).¦Les notifications en arrière-plan nécessitent l’EFB ouvert en https (sur iPhone/iPad : depuis l’écran d’accueil).¦Las notificaciones en segundo plano requieren abrir el EFB por https (en iPhone/iPad: desde la pantalla de inicio).¦As notificações em segundo plano exigem o EFB aberto via https (no iPhone/iPad: pela tela inicial).
+Notifications are blocked for this site. Allow them in your browser or device settings.¦Meldingen zijn geblokkeerd voor deze site. Sta ze toe in de instellingen van je browser of apparaat.¦Benachrichtigungen sind für diese Seite blockiert. Erlaube sie in den Browser- oder Geräteeinstellungen.¦Les notifications sont bloquées pour ce site. Autorisez-les dans les réglages du navigateur ou de l’appareil.¦Las notificaciones están bloqueadas para este sitio. Permítelas en los ajustes del navegador o del dispositivo.¦As notificações estão bloqueadas para este site. Permita-as nas configurações do navegador ou do dispositivo.
+This ntfy server does not support background notifications.¦Deze ntfy-server ondersteunt geen meldingen op de achtergrond.¦Dieser ntfy-Server unterstützt keine Hintergrund-Benachrichtigungen.¦Ce serveur ntfy ne prend pas en charge les notifications en arrière-plan.¦Este servidor ntfy no admite notificaciones en segundo plano.¦Este servidor ntfy não suporta notificações em segundo plano.
+Background notifications failed: {0}¦Meldingen op de achtergrond mislukt: {0}¦Hintergrund-Benachrichtigungen fehlgeschlagen: {0}¦Échec des notifications en arrière-plan : {0}¦Error en las notificaciones en segundo plano: {0}¦Falha nas notificações em segundo plano: {0}
 Alerts¦Meldingen¦Alarme¦Alertes¦Alertas¦Alertas
 Notifications on¦Meldingen aan¦Benachrichtigungen an¦Notifications activées¦Notificaciones activadas¦Notificações ativadas
 Volume¦Volume¦Lautstärke¦Volume¦Volumen¦Volume
@@ -2233,8 +1363,11 @@ function nfView(){const c=ST.nf;return`<h1>Notifications</h1><div class="mu">Get
 function nfSetup(){const c=ST.nf;return`<div class="wc" style="grid-column:1/-1"><h3><span>Notifications (vPilot)</span></h3><div class="sb">
    <label>Topic (keep it secret)<input id="nftp" class="sens" value="${esc(c.topic)}" style="text-transform:none"></label>
    <label>Server<input id="nfsv" class="sens" value="${esc(c.server)}" style="text-transform:none"></label>
-   <div class="bar2" style="margin:0 0 8px"><button class="btn pri" id="nfsave">Save</button><button class="btn" id="nfgen">Generate topic</button><button class="btn" id="nfcfg">Download plugin config</button></div>
-   <div class="hint">The plugin sends each message to this topic. Download the config file and place it next to the plugin DLL. For background alerts on a phone, install the free ntfy app and subscribe to the same topic.</div>
+   <div class="bar2" style="margin:0 0 8px"><button class="btn pri" id="nfsave">Save</button><button class="btn" id="nfgen">Generate topic</button><button class="btn" id="nfcfg">Download Plugin + config</button></div>
+   <div class="hint">The plugin sends each message to this topic. Unzip the download and put EfbNotify.dll and EfbNotify.cfg together in your vPilot Plugins folder, then restart vPilot.</div>
+   <h4 style="margin:14px 0 8px">Background notifications (phone/tablet)</h4>
+   <div class="hint">Get alerts while the screen is off or the EFB is closed. They use the notification sound of your device. On iPhone/iPad, first add the EFB to your home screen (iOS 16.4 or later) and turn this on from there.</div>
+   <div class="bar2" style="margin:0 0 8px"><button class="btn pri" id="nfpush">Enable background notifications</button><button class="btn" id="nfpoff" ${c.push?'':'hidden'}>Turn off</button><span class="mu" id="nfpm">${pushOK()?(c.push&&Notification.permission=='granted'?'Active on this device ✓':'Off on this device'):'Background notifications need the EFB opened over https (on iPhone/iPad: from the home screen).'}</span></div>
    <h4 style="margin:14px 0 8px">Alerts</h4>
    <label class="mu" style="display:flex;flex-direction:row;gap:10px;align-items:center"><input type="checkbox" id="nfon" style="width:auto" ${c.on?'checked':''}> <span>Notifications on</span></label>
    <label>Volume<input type="range" id="nfv" min="5" max="100" value="${Math.round(c.vol*100)}"></label>
@@ -2248,15 +1381,58 @@ function bindNf(){nfList();const c=ST.nf;
     catch(e){alert(t('Connection problem: {0}',e.message));nfAdd({type:'contactme',title:'CONTACT ME',text:'TEST (local only): EHAA_CTR: CONTACT ME',t:new Date().toLocaleTimeString('en-GB')},0)}};
   $('#nfc').onclick=()=>{if(confirm(t('Clear all notifications?'))){NF.msgs=[];saveNf();nfList()}}}
 function bindNfSetup(){const c=ST.nf;
-  $('#nfsave').onclick=()=>{c.topic=$('#nftp').value.trim();c.server=($('#nfsv').value.trim()||'https://ntfy.sh').replace(/\/+$/,'');saveS();NF.last='';NF.init=0;nfLog('saved: '+c.topic+' @ '+c.server);nfPoll(true);$('#nfsave').textContent=t('Saved ✓')};
+  $('#nfsave').onclick=()=>{c.topic=$('#nftp').value.trim();c.server=($('#nfsv').value.trim()||'https://ntfy.sh').replace(/\/+$/,'');saveS();NF.last='';NF.init=0;nfLog('saved: '+c.topic+' @ '+c.server);nfPoll(true);if(c.push)pushOn().catch(e=>nfLog('push: '+e.message));$('#nfsave').textContent=t('Saved ✓')};
   $('#nfgen').onclick=()=>{$('#nftp').value=rndTopic();$('#nfsave').click()};
   $('#nftp').onchange=()=>$('#nfsave').click();
-  $('#nfcfg').onclick=()=>{const tp=$('#nftp').value.trim();if(!tp)return alert(t('Enter or generate a topic first.'));dl('EfbNotify.cfg','topic='+tp+'\r\nserver='+($('#nfsv').value.trim()||'https://ntfy.sh')+'\r\n','text/plain')};
-  $('#nfon').onchange=e=>{c.on=e.target.checked;saveS()};$('#nfv').oninput=e=>{c.vol=e.target.value/100;saveS()};
-  document.querySelectorAll('[data-nt]').forEach(b=>b.onchange=()=>{c.types[b.dataset.nt]=b.checked?1:0;saveS()});
+  $('#nfcfg').onclick=()=>{const tp=$('#nftp').value.trim();if(!tp)return alert(t('Enter or generate a topic first.'));const cfg='topic='+tp+'\r\nserver='+($('#nfsv').value.trim()||'https://ntfy.sh')+'\r\n',F='vPilot Plugins JR Sim Solutions EFB/';dl('vPilot_Plugins_JR_Sim_Solutions_EFB.zip',mkZip([[F,null],[F+'EfbNotify.dll',b64bytes(PLUGIN_DLL)],[F+'EfbNotify.cfg',new TextEncoder().encode(cfg)]]),'application/zip');nfLog('plugin + config downloaded')};
+  $('#nfon').onchange=e=>{c.on=e.target.checked;saveS();pushPrefs()};$('#nfv').oninput=e=>{c.vol=e.target.value/100;saveS()};
+  document.querySelectorAll('[data-nt]').forEach(b=>b.onchange=()=>{c.types[b.dataset.nt]=b.checked?1:0;saveS();pushPrefs()});
+  const pm=$('#nfpm'),pb=$('#nfpush'),po=$('#nfpoff');if(!pushOK())pb.disabled=true;
+  pb.onclick=async()=>{pb.disabled=true;pm.textContent=t('Loading…');try{await pushOn();pm.textContent=t('Active on this device ✓');po.hidden=false}catch(e){pm.textContent=t('Background notifications failed: {0}',e.message);nfLog('push: '+e.message)}pb.disabled=false};
+  po.onclick=async()=>{await pushOff();pm.textContent=t('Off on this device');po.hidden=true};
   document.querySelectorAll('[data-ns]').forEach(b=>b.onchange=()=>{c.snd[b.dataset.ns]=b.value;saveS()});
   document.querySelectorAll('[data-np]').forEach(b=>b.onclick=()=>{unlock();nfPlay(b.dataset.np)});
   document.querySelectorAll('[data-nu]').forEach(b=>b.onclick=()=>{const k=b.dataset.nu,f=$('#file');f.accept='audio/*';f.multiple=false;f.value='';f.onchange=async()=>{const x=f.files[0];if(!x)return;await tx('readwrite',o=>o.put(x,'snd-'+k));c.snd[k]='custom';saveS();$('#main').innerHTML=setView();bindSet()};f.click()})}
+
+/* ---------- vPilot plugin download (zip built in the browser) ---------- */
+const PLUGIN_DLL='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AGFkZF9SYWRpb01lc3NhZ2VSZWNlaXZlZABhZGRfU2VsY2FsQWxlcnRSZWNlaXZlZABTeXN0ZW0uQ29sbGVjdGlvbnMuU3BlY2lhbGl6ZWQAVHJpbUVuZABTZW5kAHNldF9NZXRob2QAQ29udGFjdE1lAGdldF9NZXNzYWdlAFBvc3REZWJ1Z01lc3NhZ2UASURpc3Bvc2FibGUARmlsZQB0aXRsZQBnZXRfTmFtZQBHZXREaXJlY3RvcnlOYW1lAENvbWJpbmUAU2VjdXJpdHlQcm90b2NvbFR5cGUAZ2V0X0NvZGVCYXNlAFdlYlJlc3BvbnNlAEdldFJlc3BvbnNlAERpc3Bvc2UAQ3JlYXRlAE9uUHJpdmF0ZQBXcml0ZQBDb21waWxlckdlbmVyYXRlZEF0dHJpYnV0ZQBEZWJ1Z2dhYmxlQXR0cmlidXRlAEFzc2VtYmx5VGl0bGVBdHRyaWJ1dGUAVGFyZ2V0RnJhbWV3b3JrQXR0cmlidXRlAEFzc2VtYmx5RmlsZVZlcnNpb25BdHRyaWJ1dGUAQXNzZW1ibHlJbmZvcm1hdGlvbmFsVmVyc2lvbkF0dHJpYnV0ZQBBc3NlbWJseUNvbmZpZ3VyYXRpb25BdHRyaWJ1dGUAQ29tcGlsYXRpb25SZWxheGF0aW9uc0F0dHJpYnV0ZQBBc3NlbWJseVByb2R1Y3RBdHRyaWJ1dGUAQXNzZW1ibHlDb21wYW55QXR0cmlidXRlAFJ1bnRpbWVDb21wYXRpYmlsaXR5QXR0cmlidXRlAEluaXRpYWxpemUASW5kZXhPZgB0YWcATG9hZENvbmZpZwBTeXN0ZW0uVGhyZWFkaW5nAEVuY29kaW5nAFN5c3RlbS5SdW50aW1lLlZlcnNpb25pbmcARXNjYXBlRGF0YVN0cmluZwBTdWJzdHJpbmcARGVidWcASXNNYXRjaABnZXRfTG9jYWxQYXRoAEdldEZvbGRlclBhdGgAZ2V0X0xlbmd0aABzZXRfQ29udGVudExlbmd0aABVcmkAV2FpdENhbGxiYWNrAE9uU2VsY2FsAEVmYk5vdGlmeS5kbGwAZ2V0X1NlY3VyaXR5UHJvdG9jb2wAc2V0X1NlY3VyaXR5UHJvdG9jb2wAVGhyZWFkUG9vbABHZXRSZXF1ZXN0U3RyZWFtAHNldF9JdGVtAFF1ZXVlVXNlcldvcmtJdGVtAFN5c3RlbQBUcmltAGdldF9Gcm9tAEFwcERvbWFpbgBnZXRfQ3VycmVudERvbWFpbgBJUGx1Z2luAEpvaW4AZ2V0X0xvY2F0aW9uAFN5c3RlbS5SZWZsZWN0aW9uAE5hbWVWYWx1ZUNvbGxlY3Rpb24AV2ViSGVhZGVyQ29sbGVjdGlvbgBFeGNlcHRpb24AT25SYWRpbwBDaGFyAFNwZWNpYWxGb2xkZXIAc2VuZGVyAFNlcnZpY2VQb2ludE1hbmFnZXIASUJyb2tlcgB2cGlsb3RCcm9rZXIAYnJva2VyAHNlcnZlcgBHZXRFbnVtZXJhdG9yAC5jdG9yAC5jY3RvcgBTeXN0ZW0uRGlhZ25vc3RpY3MAU3lzdGVtLlJ1bnRpbWUuQ29tcGlsZXJTZXJ2aWNlcwBEZWJ1Z2dpbmdNb2RlcwBSZWFkQWxsTGluZXMAR2V0Qnl0ZXMAUHJpdmF0ZU1lc3NhZ2VSZWNlaXZlZEV2ZW50QXJncwBSYWRpb01lc3NhZ2VSZWNlaXZlZEV2ZW50QXJncwBTZWxjYWxBbGVydFJlY2VpdmVkRXZlbnRBcmdzADw+NF9fdGhpcwBSb3NzQ2FybHNvbi5WYXRzaW0uVnBpbG90LlBsdWdpbnMAU3lzdGVtLlRleHQuUmVndWxhckV4cHJlc3Npb25zAFJlZ2V4T3B0aW9ucwBnZXRfSGVhZGVycwBSb3NzQ2FybHNvbi5WYXRzaW0uVnBpbG90LlBsdWdpbnMuRXZlbnRzAEV4aXN0cwBDb25jYXQAT2JqZWN0AFN5c3RlbS5OZXQAVG9Mb3dlckludmFyaWFudABFbnZpcm9ubWVudABnZXRfQ3VycmVudABIdHRwV2ViUmVxdWVzdABzZXRfVGltZW91dABNb3ZlTmV4dABTeXN0ZW0uVGV4dAB0ZXh0AFJlZ2V4AEpSU2ltLkVmYk5vdGlmeQBHZXRFeGVjdXRpbmdBc3NlbWJseQBnZXRfQmFzZURpcmVjdG9yeQBvcF9FcXVhbGl0eQBJc051bGxPckVtcHR5AAAjSgBSACAAUwBpAG0AIABFAEYAQgAgAE4AbwB0AGkAZgB5AAAzRQBmAGIATgBvAHQAaQBmAHkAOgAgAGYAbwByAHcAYQByAGQAaQBuAGcAIAB0AG8AIAAAVUUAZgBiAE4AbwB0AGkAZgB5ADoAIABuAG8AIAB0AG8AcABpAGMAIABzAGUAdAAsACAAcwBlAGUAIABFAGYAYgBOAG8AdABpAGYAeQAuAGMAZgBnAAAFcABtAAAVRQBGAEIAIABOAE8AVABJAEYAWQAARXYAUABpAGwAbwB0ACAAcABsAHUAZwBpAG4AIABsAG8AYQBkAGUAZAAgAGEAbgBkACAAYwBvAG4AbgBlAGMAdABlAGQAAA9QAGwAdQBnAGkAbgBzAAANdgBQAGkAbABvAHQAABtFAGYAYgBOAG8AdABpAGYAeQAuAGMAZgBnAAALdABvAHAAaQBjAAANcwBlAHIAdgBlAHIAADlFAGYAYgBOAG8AdABpAGYAeQA6ACAAYwBvAG4AZgBpAGcAIAByAGUAYQBkACAAZgByAG8AbQAgAABfRQBmAGIATgBvAHQAaQBmAHkAOgAgAEUAZgBiAE4AbwB0AGkAZgB5AC4AYwBmAGcAIABuAG8AdAAgAGYAbwB1AG4AZAAuACAATABvAG8AawBlAGQAIABpAG4AOgAgAAAFOwAgAAAxRQBmAGIATgBvAHQAaQBmAHkAIABjAG8AbgBmAGkAZwAgAGUAcgByAG8AcgA6ACAAABNjAG8AbgB0AGEAYwB0AG0AZQAAFUMATwBOAFQAQQBDAFQAIABNAEUAAAU6ACAAAB9QAFIASQBWAEEAVABFACAATQBFAFMAUwBBAEcARQAADXMAZQBsAGMAYQBsAAANUwBFAEwAQwBBAEwAABlTAEUATABDAEEATAAgAGYAcgBvAG0AIAAAAQAfaAB0AHQAcABzADoALwAvAG4AdABmAHkALgBzAGgAABljAG8AbgB0AGEAYwB0AFwAcwAqAG0AZQAAAy8AAAlQAE8AUwBUAAALVABpAHQAbABlAAAJVABhAGcAcwAAL0UAZgBiAE4AbwB0AGkAZgB5ACAAcwBlAG4AZAAgAGYAYQBpAGwAZQBkADoAIAAAAAAApdVCjQANtUaJDcLfG2C30wAEIAEBCAMgAAEFIAEBEREEIAEBDgYVEmkBEk0FIAIBHBgJIAEBFRJpARJNBhUSaQESUQkgAQEVEmkBElEGFRJpARJVCSABARUSaQESVQQAAQIOBQACDg4OGAcMFRJBAQ4ODhURRQEODh0OCA4IDg4SSQUVEkEBDgQAABJxAyAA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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAADAAAAJg5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==';
+const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=~0;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return(~c)>>>0};
+function mkZip(files){const E=new TextEncoder(),loc=[],cen=[],d=new Date(),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);let off=0;
+  files.forEach(([name,data])=>{const nm=E.encode(name),dir=data==null,b=dir?new Uint8Array(0):data,crc=dir?0:crc32(b),l=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46));
+    [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,tm,2],[12,dt,2],[14,crc,4],[18,b.length,4],[22,b.length,4],[26,nm.length,2],[28,0,2]].forEach(([o,v,s])=>s==4?l.setUint32(o,v,true):l.setUint16(o,v,true));
+    [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,tm,2],[14,dt,2],[16,crc,4],[20,b.length,4],[24,b.length,4],[28,nm.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,dir?0x10:0,4],[42,off,4]].forEach(([o,v,s])=>s==4?c.setUint32(o,v,true):c.setUint16(o,v,true));
+    loc.push(new Uint8Array(l.buffer),nm,b);cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+b.length});
+  const cs=cen.reduce((a,x)=>a+x.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...loc,...cen,new Uint8Array(e.buffer)],{type:'application/zip'})}
+
+/* ---------- Background notifications (Web Push via ntfy, works with the screen off) ---------- */
+const SWF='efb-sw.js',NTFY_VAPID='BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc';
+const pushOK=()=>!!(window.isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window);
+const b64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return b64bytes(s)};
+const nsv=()=>(ST.nf.server||'https://ntfy.sh').replace(/\/+$/,'');
+async function vapidKey(sv){try{const x=await(await fetch(sv+'/config.js')).text(),m=x.match(/web_push_public_key\s*:\s*["']([^"']+)/);if(m)return m[1]}catch(e){}
+  if(/^https:\/\/ntfy\.sh$/i.test(sv))return NTFY_VAPID;throw new Error(t('This ntfy server does not support background notifications.'))}
+async function pushPrefs(){if(!('caches' in window))return;try{await(await caches.open('efb-push')).put('/__efb_prefs',new Response(JSON.stringify({on:ST.nf.on,types:ST.nf.types}),{headers:{'Content-Type':'application/json'}}))}catch(e){}}
+async function pushOn(){if(!pushOK())throw new Error(t('Background notifications need the EFB opened over https (on iPhone/iPad: from the home screen).'));
+  const c=ST.nf;if(!c.topic)throw new Error(t('Enter or generate a topic first.'));
+  if(await Notification.requestPermission()!=='granted')throw new Error(t('Notifications are blocked for this site. Allow them in your browser or device settings.'));
+  const reg=await navigator.serviceWorker.register(SWF);await navigator.serviceWorker.ready;
+  const sv=nsv(),key=await vapidKey(sv);let sub=await reg.pushManager.getSubscription();
+  if(sub&&c.pushKey&&c.pushKey!==key){await sub.unsubscribe();sub=null}
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
+  const j=sub.toJSON();
+  if(c.pushSv&&c.pushSv!==sv)try{await fetch(c.pushSv+'/v1/webpush',{method:'DELETE',body:JSON.stringify({endpoint:j.endpoint})})}catch(e){}
+  const r=await fetch(sv+'/v1/webpush',{method:'POST',body:JSON.stringify({endpoint:j.endpoint,auth:j.keys.auth,p256dh:j.keys.p256dh,topics:[c.topic]})});
+  if(!r.ok)throw new Error('HTTP '+r.status+' '+(await r.text()).slice(0,140));
+  Object.assign(c,{push:true,pushKey:key,pushSv:sv,pushAt:Date.now()});saveS();await pushPrefs();nfLog('background push active ('+c.topic+')')}
+async function pushOff(){const c=ST.nf;try{const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();
+  if(sub){try{await fetch((c.pushSv||nsv())+'/v1/webpush',{method:'DELETE',body:JSON.stringify({endpoint:sub.endpoint})})}catch(e){}await sub.unsubscribe()}}catch(e){}
+  c.push=false;saveS();nfLog('background push off')}
+/* keep the subscription alive: ntfy drops web push subscriptions that are not refreshed */
+if(ST.nf.push&&pushOK()){if(Notification.permission!=='granted'){ST.nf.push=false;saveS()}else if(Date.now()-(ST.nf.pushAt||0)>12*3600e3)setTimeout(()=>pushOn().catch(e=>nfLog('push refresh: '+e.message)),2000);else navigator.serviceWorker.register(SWF).catch(()=>{})}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.efb=='notif')tab('notif')});
 if(!ST.nf.topic){ST.nf.topic=rndTopic();saveS()}
 setInterval(()=>nfPoll(),5000);setTimeout(()=>nfPoll(),800);setTimeout(nfBadge,0);alog('app','Started ('+location.protocol+'//'+(location.host||'file')+')');
 
@@ -2364,6 +1540,7 @@ function setTheme(k){ST.theme=k;saveS();document.documentElement.dataset.theme=k
 function setStream(on){ST.stream=!!on;saveS();document.body.classList.toggle('stream',ST.stream);const b=$('#strm');if(b){b.classList.toggle('rec',ST.stream);b.textContent=ST.stream?t('STREAMER ON'):t('Streamer')}const c=$('#stm');if(c)c.checked=ST.stream;alog('app','Streamer mode '+(ST.stream?'on':'off'))}
 $('#strm').onclick=()=>setStream(!ST.stream);$('#lockb').onclick=lockNow;lockBtn();document.body.classList.toggle('stream',!!ST.stream);if(ST.stream){$('#strm').classList.add('rec');$('#strm').textContent=t('STREAMER ON')}
 tx('readwrite',o=>o.delete('bg')).catch(()=>{});$('#brand').onclick=()=>tab('home');$('#rfo').onclick=refreshOfp;$('#set').onclick=()=>tab('set');
+if(/[?&]notif=1/.test(location.search)){sec='notif';V={t:'notif',id:null};try{history.replaceState(null,'',location.pathname)}catch(e){}}
 render();
 if(ST.lang!='en')xl(document.body);
 if(ST.lock)lockNow();
