@@ -146,6 +146,8 @@ body.dragging{cursor:grabbing}.ti.drop,.card.drop{outline:2px dashed var(--gr);o
 .nph{display:flex;align-items:center;gap:10px;margin-bottom:8px}.nph .npv{flex:1;text-align:right;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
 .npg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.npg button,.npn button{height:58px;font-size:24px;font-weight:700;border-radius:10px;border:1px solid var(--bd);background:#16253b;color:inherit;cursor:pointer}.npg button:active,.npn button:active{background:var(--or);color:#000}
 .npn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.npn button{height:46px;font-size:16px}
+body.stream .sens{filter:blur(9px);user-select:none;pointer-events:none}
+#strm{white-space:nowrap;flex:none}#strm.rec{background:var(--rd);border-color:var(--rd);color:#fff;font-weight:700}
 footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);background:var(--p1);border-top:1px solid var(--ln)}
 @media(max-width:800px){#app{flex-direction:column}aside{width:100%;max-height:38vh}.split{grid-template-columns:1fr}main{padding:16px}.brand small,.sim{display:none}textarea{height:300px}}
 @media print{header,aside,footer,.head .btn{display:none}body{background:#fff}}
@@ -155,7 +157,7 @@ footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);ba
 <header>
   <div class="brand" id="brand" style="cursor:pointer">JR Sim Solutions <small>Flight Deck EFB</small></div>
   <nav><button data-sec="home">Home</button><button data-sec="cl">Checklists</button><button data-sec="doc">Documentation</button><button data-sec="ofp">OFP</button><button data-sec="wx">Weather</button><button data-sec="ch">Charts</button><button data-sec="notif">Notifications</button><button data-sec="acars">ACARS</button><button data-sec="gsx">GSX</button><button data-sec="pad">Scratchpad</button></nav>
-  <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
+  <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="strm" title="Streamer mode: hide private data">Streamer</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
 </header>
 <div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
 <footer>By: JR Sim Solutions // Version 0.8.0</footer>
@@ -558,6 +560,14 @@ SimBrief (OFP) · {0} unavailable¦SimBrief (OFP) · {0} niet beschikbaar¦SimBr
 Reset everything? All checklists, folders, uploaded PDFs and settings will be deleted.¦Alles resetten? Alle checklists, mappen, geüploade PDF's en instellingen worden verwijderd.¦Alles zurücksetzen? Alle Checklisten, Ordner, hochgeladenen PDFs und Einstellungen werden gelöscht.¦Tout réinitialiser ? Toutes les checklists, dossiers, PDF téléversés et paramètres seront supprimés.¦¿Restablecer todo? Se eliminarán todas las listas, carpetas, PDF subidos y ajustes.¦Redefinir tudo? Todas as checklists, pastas, PDFs carregados e configurações serão excluídos.
 Backup restored.¦Back-up hersteld.¦Backup wiederhergestellt.¦Sauvegarde restaurée.¦Copia restaurada.¦Backup restaurado.
 Invalid backup file.¦Ongeldig back-upbestand.¦Ungültige Backup-Datei.¦Fichier de sauvegarde invalide.¦Archivo de copia no válido.¦Arquivo de backup inválido.
+Shows your latest generated SimBrief plan. Set your SimBrief ID in Settings.¦Toont je laatst gemaakte SimBrief-plan. Stel je SimBrief-ID in bij Instellingen.¦Zeigt deinen zuletzt erstellten SimBrief-Plan. Lege deine SimBrief-ID in den Einstellungen fest.¦Affiche votre dernier plan SimBrief. Définissez votre ID SimBrief dans les Paramètres.¦Muestra tu último plan de SimBrief. Define tu ID de SimBrief en Ajustes.¦Mostra seu último plano do SimBrief. Defina seu ID do SimBrief em Configurações.
+No GSX address set yet. Enter it in Settings.¦Nog geen GSX-adres ingesteld. Voer het in bij Instellingen.¦Noch keine GSX-Adresse festgelegt. Gib sie in den Einstellungen ein.¦Aucune adresse GSX définie. Saisissez-la dans les Paramètres.¦Aún no hay dirección de GSX. Introdúcela en Ajustes.¦Nenhum endereço GSX definido. Digite-o em Configurações.
+GSX remote address¦GSX-remote-adres¦GSX-Remote-Adresse¦Adresse GSX distante¦Dirección remota de GSX¦Endereço remoto do GSX
+Save address¦Adres opslaan¦Adresse speichern¦Enregistrer l’adresse¦Guardar dirección¦Salvar endereço
+Streamer mode¦Streamermodus¦Streamer-Modus¦Mode streamer¦Modo streamer¦Modo streamer
+STREAMER ON¦STREAMER AAN¦STREAMER AN¦STREAMER ACTIF¦STREAMER ACTIVO¦STREAMER ATIVO
+Streamer¦Streamer¦Streamer¦Streamer¦Streamer¦Streamer
+Hide private data (IDs, codes, addresses, messages)¦Verberg privégegevens (ID’s, codes, adressen, berichten)¦Private Daten ausblenden (IDs, Codes, Adressen, Nachrichten)¦Masquer les données privées (ID, codes, adresses, messages)¦Ocultar datos privados (ID, códigos, direcciones, mensajes)¦Ocultar dados privados (IDs, códigos, endereços, mensagens)
 Log¦Logboek¦Protokoll¦Journal¦Registro¦Registro
 All¦Alles¦Alle¦Tout¦Todo¦Tudo
 Errors¦Fouten¦Fehler¦Erreurs¦Errores¦Erros
@@ -827,8 +837,8 @@ addEventListener('error',e=>alog('error',(e.message||'error')+(e.lineno?' (line 
 const OK='jrsim.ofp.v1';let O;try{O=JSON.parse(localStorage.getItem(OK))}catch(e){}O=O||{id:'',data:null,at:null};
 const saveO=()=>{try{localStorage.setItem(OK,JSON.stringify(O))}catch(e){}};
 function ofpView(msg,err){const d=O.data,un=d&&d.params&&d.params.units?(/^K/i.test(d.params.units)?'KG':'LBS'):'–';
-  let h=`<h1>OFP</h1><div class="mu">Show your latest generated SimBrief plan. Enter your Pilot ID (numbers) or username.</div>
-  <div class="bar2"><input id="oid" placeholder="SimBrief Pilot ID or username" value="${esc(O.id)}" size="30"><button class="btn pri" id="ofetch">Fetch</button><a class="btn" href="https://dispatch.simbrief.com/" target="_blank" rel="noopener">Create new OFP</a><div class="unit" title="Weight unit of this OFP">${un}</div></div>
+  let h=`<h1>OFP</h1><div class="mu">Shows your latest generated SimBrief plan. Set your SimBrief ID in Settings.</div>
+  <div class="bar2"><button class="btn pri" id="ofetch">Fetch</button><a class="btn" href="https://dispatch.simbrief.com/" target="_blank" rel="noopener">Create new OFP</a><div class="unit" title="Weight unit of this OFP">${un}</div></div>
   <div class="hint" id="omsg" ${err?'style="color:var(--rd)"':''}>${msg?esc(msg):O.at?esc(t('Last fetched: {0}',O.at)):''}</div>`;
   const tg=d?`<div class="srcbar"><button class="btn srcb ${OV=='plan'?'on':''}" data-ov="plan">Flight plan</button><button class="btn srcb ${OV=='fuel'?'on':''}" data-ov="fuel">Fuel check</button></div>`:'';
   if(!d)return h+'<div class="empty">No OFP loaded yet. Generate a flight plan in SimBrief first, then click Fetch.</div>';
@@ -858,10 +868,10 @@ function bindOfp(){const d=O.data;
     $('#dpf').onclick=async()=>{try{await ofpPdf(T(),nm)}catch(x){alert(t('PDF export failed: {0}',x.message))}};
     $('#dht').onclick=()=>dl(nm+'.html','<!doctype html><meta charset="utf-8"><title>'+nm+'</title><style>body{font:13px/1.35 ui-monospace,Consolas,monospace;padding:16px}</style>'+h,'text/html;charset=utf-8')}
   if(d&&d.text&&$('#ofr'))$('#ofr').srcdoc='<style>body{margin:0;padding:16px;background:#0d1726;color:#dbe5f3;font:13px/1.35 ui-monospace,Consolas,monospace}pre{margin:0}</style>'+d.text.plan_html;
-  const go=async()=>{const id=$('#oid').value.trim();if(!id)return;$('#omsg').textContent=t('Fetching…');
+  const go=async()=>{const id=(O.id||'').trim();if(!id){$('#omsg').style.color='var(--rd)';$('#omsg').textContent=t('Enter your SimBrief ID in Settings first.');return}$('#omsg').textContent=t('Fetching…');
     try{await loadOfp(id);$('#main').innerHTML=ofpView();bindOfp()}
-    catch(x){$('#main').innerHTML=ofpView(t('Fetch failed: {0}. Check your ID and that you have generated an OFP.',x.message)+' '+(O.data?t('Your last saved OFP remains visible.'):''),1);$('#oid').value=id;bindOfp()}};
-  $('#ofetch').onclick=go;$('#oid').onkeydown=e=>{if(e.key=='Enter')go()};if(d&&OV=='fuel')bindFuel(d)}
+    catch(x){$('#main').innerHTML=ofpView(t('Fetch failed: {0}. Check your ID and that you have generated an OFP.',x.message)+' '+(O.data?t('Your last saved OFP remains visible.'):''),1);bindOfp()}};
+  $('#ofetch').onclick=go;if(d&&OV=='fuel')bindFuel(d)}
 
 
 /* ---------- Fuel check ---------- */
@@ -961,13 +971,15 @@ function wxLoad(){const ic=WX.ap,tk=++WX.tk,I=info(ic),live=()=>tk===WX.tk&&sec=
 
 /* ---------- Settings ---------- */
 function setView(){return`<h1>Settings</h1><div class="mu">Preferences are stored in this browser.</div>
-  <div class="sg"><div class="wc"><h3><span>SimBrief</span></h3><div class="sb"><label>SimBrief Pilot ID or username<input id="sid" value="${esc(O.id)}"></label><button class="btn pri" id="ssave">Save ID</button></div></div>
-  <div class="wc"><h3><span>Hoppie ACARS</span></h3><div class="sb"><label>Hoppie logon code<input id="hcode" type="password" autocomplete="off" value="${esc(ST.hop.code)}"></label><label>Callsign (empty = from your OFP)<input id="hcall" maxlength="10" value="${esc(ST.hop.call)}"></label><button class="btn pri" id="hsave">Save</button><div class="hint">Your logon code is stored only in this browser.</div></div></div>
+  <div class="sg"><div class="wc"><h3><span>SimBrief</span></h3><div class="sb"><label>SimBrief Pilot ID or username<input id="sid" class="sens" value="${esc(O.id)}"></label><button class="btn pri" id="ssave">Save ID</button></div></div>
+  <div class="wc"><h3><span>Hoppie ACARS</span></h3><div class="sb"><label>Hoppie logon code<input id="hcode" class="sens" type="password" autocomplete="off" value="${esc(ST.hop.code)}"></label><label>Callsign (empty = from your OFP)<input id="hcall" maxlength="10" value="${esc(ST.hop.call)}"></label><button class="btn pri" id="hsave">Save</button><div class="hint">Your logon code is stored only in this browser.</div></div></div>
   <div class="wc"><h3><span>Background</span></h3><div class="sb"><div class="hint">Upload an image to use as app background.</div><label>Dimming<input type="range" id="bgd" min="0" max="95" value="${Math.round(ST.bgd*100)}"></label><div class="bar2" style="margin:0"><button class="btn" id="bgu">Upload background</button><button class="btn dan" id="bgx">Remove</button></div></div></div>
+  <div class="wc"><h3><span>GSX</span></h3><div class="sb"><label>GSX remote address<input id="gsxu" class="sens" placeholder="http://192.168.1.20:8744/" value="${esc(ST.gsx)}"></label><button class="btn pri" id="gsxs">Save address</button></div></div>
+  <div class="wc"><h3><span>Streamer mode</span></h3><div class="sb"><label class="mu" style="display:flex;flex-direction:row;gap:10px;align-items:flex-start"><input type="checkbox" id="stm" style="width:auto;margin-top:3px" ${ST.stream?'checked':''}> <span>Hide private data (IDs, codes, addresses, messages)</span></label></div></div>
   <div class="wc"><h3><span>Language</span></h3><div class="sb"><label>Interface language<select id="slang">${LANGS.map(l=>`<option value="${l[0]}" ${ST.lang==l[0]?'selected':''}>${l[1]}</option>`).join('')}</select></label><div class="hint">Language changes apply after the page reloads.</div></div></div>
   <div class="wc"><h3><span>Live weather network</span></h3><div class="sb"><label>Source for live METAR and ATIS<select id="snet"><option value="vatsim">VATSIM</option><option value="ivao">IVAO</option></select></label></div></div>
   <div class="wc"><h3><span>Data</span></h3><div class="sb"><div class="hint">Backups include checklists, folders, progress and settings. Uploaded PDFs are not included.</div><div class="bar2" style="margin:0"><button class="btn" id="sexp">Export backup</button><button class="btn" id="simp">Import backup</button><button class="btn dan" id="srst">Reset all data</button></div></div></div>
-  <div class="wc" style="grid-column:1/-1"><h3><span>Log</span></h3><div class="sb"><div class="bar2" style="margin:0"><select id="lgf" class="sel"><option value="">All</option><option value="error">Errors</option><option value="notif">Notifications</option><option value="ofp">OFP</option><option value="acars">ACARS</option><option value="gsx">GSX</option></select><span style="flex:1"></span><button class="btn" id="lgr">Refresh</button><button class="btn" id="lgc">Copy</button><button class="btn" id="lgd">Download .txt</button><button class="btn dan" id="lgx">Clear</button></div><pre id="lgv" style="white-space:pre-wrap;word-break:break-all;margin:0;max-height:320px;overflow:auto;user-select:text;font-size:12px"></pre></div></div></div>`}
+  <div class="wc" style="grid-column:1/-1"><h3><span>Log</span></h3><div class="sb"><div class="bar2" style="margin:0"><select id="lgf" class="sel"><option value="">All</option><option value="error">Errors</option><option value="notif">Notifications</option><option value="ofp">OFP</option><option value="acars">ACARS</option><option value="gsx">GSX</option></select><span style="flex:1"></span><button class="btn" id="lgr">Refresh</button><button class="btn" id="lgc">Copy</button><button class="btn" id="lgd">Download .txt</button><button class="btn dan" id="lgx">Clear</button></div><pre id="lgv" class="sens" style="white-space:pre-wrap;word-break:break-all;margin:0;max-height:320px;overflow:auto;user-select:text;font-size:12px"></pre></div></div></div>`}
 const lgText=f=>'--- Diagnostics ---\n'+nfDiag()+'\n--- Log ---\n'+(LG.filter(x=>!f||x.c==f).map(x=>x.t+'  ['+x.c+']  '+x.m).join('\n')||'(empty)');
 function bindSet(){$('#snet').value=ST.net;
   const lgp=()=>{$('#lgv').textContent=lgText($('#lgf').value)};lgp();$('#lgf').onchange=lgp;$('#lgr').onclick=lgp;
@@ -978,6 +990,8 @@ function bindSet(){$('#snet').value=ST.net;
   $('#bgd').oninput=e=>{ST.bgd=e.target.value/100;saveS();paintBg()};$('#bgx').onclick=async()=>{await tx('readwrite',o=>o.delete('bg'));paintBg()};
   $('#bgu').onclick=()=>{const f=$('#file');f.accept='image/*';f.multiple=false;f.value='';f.onchange=async()=>{const x=f.files[0];if(!x)return;if(!/^image\//.test(x.type))return alert(t('Could not read this image.'));await tx('readwrite',o=>o.put(x,'bg'));paintBg()};f.click()};
   $('#ssave').onclick=()=>{O.id=$('#sid').value.trim();saveO();$('#ssave').textContent='✓'};
+  $('#gsxs').onclick=()=>{ST.gsx=normU($('#gsxu').value);$('#gsxu').value=ST.gsx;saveS();$('#gsxs').textContent='✓'};
+  $('#stm').onchange=e=>setStream(e.target.checked);
   $('#slang').onchange=e=>{ST.lang=e.target.value;saveS();location.reload()};
   $('#snet').onchange=e=>{ST.net=e.target.value;saveS();WC={};vd=null};
   $('#sexp').onclick=()=>dl('jrsim-backup.json',JSON.stringify({app:'jrsim-hub',S,ST,id:O.id}),'application/json');
@@ -1006,12 +1020,13 @@ function bindCh(){const re=()=>{$('#main').innerHTML=chView();bindCh()};
 }
 
 /* ---------- GSX ---------- */
-function gsxView(){const u=ST.gsx,loc=/\/\/(localhost|127\.|\[::1\])/i.test(u),mixed=u&&/^http:/i.test(u)&&location.protocol=='https:';return`<h1>GSX</h1><div class="mu">Enter the address of your GSX remote page (http://&lt;address&gt;/).</div>
-  <div class="bar2"><input id="gu" placeholder="http://&lt;address&gt;/" value="${esc(u)}" size="34"><button class="btn pri" id="gs">Save</button>${u?`<a class="btn grn" href="${esc(u)}" target="_blank" rel="noopener">Open GSX</a><button class="btn" id="gr">Reload</button>`:''}</div>
+function gsxView(){const u=ST.gsx,loc=/\/\/(localhost|127\.|\[::1\])/i.test(u),mixed=u&&/^http:/i.test(u)&&location.protocol=='https:';
+  if(!u)return`<h1>GSX</h1><div class="empty">No GSX address set yet. Enter it in Settings.</div>`;
+  return`<h1>GSX</h1><div class="bar2"><a class="btn grn" href="${esc(u)}" target="_blank" rel="noopener">Open GSX</a><button class="btn" id="gr">Reload</button><button class="btn" id="gst">Settings</button></div>
   ${loc?'<div class="hint" style="border-color:var(--or)">This address points to the device you are on. On a tablet, use the IP address of your PC instead, for example http://192.168.1.20:8080/</div>':''}
   ${mixed?'<div class="hint">This hub is opened over https, so the browser may block the GSX page inside it. Use the “Open GSX” button, or open this hub over http (see the README).</div>':'<div class="hint">If the page stays blank, use the “Open GSX” button.</div>'}
-  ${u?`<iframe id="gf" class="gf" src="${esc(u)}" title="GSX"></iframe>`:'<div class="empty">No GSX address set yet.</div>'}`}
-function bindGsx(){if(ST.gsx)alog('gsx','Showing '+ST.gsx+(location.protocol=='https:'&&/^http:/i.test(ST.gsx)?' (https page + http address: browser may block)':''));$('#gs').onclick=()=>{ST.gsx=normU($('#gu').value);saveS();$('#main').innerHTML=gsxView();bindGsx()};$('#gu').onkeydown=e=>{if(e.key=='Enter')$('#gs').click()};if($('#gr'))$('#gr').onclick=()=>{$('#gf').src=ST.gsx}}
+  <iframe id="gf" class="gf" src="${esc(u)}" title="GSX"></iframe>`}
+function bindGsx(){if(ST.gsx)alog('gsx','Showing GSX'+(location.protocol=='https:'&&/^http:/i.test(ST.gsx)?' (https page + http address: browser may block)':''));if($('#gr'))$('#gr').onclick=()=>{$('#gf').src=ST.gsx};if($('#gst'))$('#gst').onclick=()=>tab('set')}
 
 /* ---------- Scratchpad ---------- */
 const PAD={tool:'pen',color:'#ffffff',w:4,undo:[]};
@@ -1104,7 +1119,7 @@ function acView(){const c=acCall();
     <label class="lb">Stand (optional)<input id="psd" maxlength="6"></label>
     <label class="lb">ATIS letter<input id="pat" maxlength="1" size="2"></label>
     <label class="lb">Message<textarea id="ptx" rows="3"></textarea></label><button class="btn pri" id="psend">Send PDC request</button>`})()}</div></div>
-   <div class="hc"><div id="acl" class="acl"></div></div></div>`}
+   <div class="hc"><div id="acl" class="acl sens"></div></div></div>`}
 function bindAc(){acList();
   document.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-am]').forEach(x=>x.classList.toggle('on',x==b));$('#atlx').hidden=b.dataset.am!='tlx';$('#acp').hidden=b.dataset.am!='cp';$('#apd').hidden=b.dataset.am!='pdc'});
   const pdcTx=()=>{const g=i=>$(i).value.trim().toUpperCase(),o=(O.data&&O.data.origin&&O.data.origin.icao_code)||g('#pst');return'REQUEST PREDEP CLEARANCE '+acCall()+' '+g('#pty')+' TO '+g('#pde')+' AT '+(g('#pst')||o)+(g('#psd')?' STAND '+g('#psd'):'')+(g('#pat')?' ATIS '+g('#pat'):'')};
@@ -1158,15 +1173,15 @@ const rndTopic=()=>'jrefb-'+Array.from(crypto.getRandomValues(new Uint8Array(12)
 function nfView(){const c=ST.nf;return`<h1>Notifications</h1><div class="mu">Get a sound and a message for vPilot “contact me”, private messages and SELCAL, even when you are away from your PC. Needs the vPilot plugin (see below).</div>
   <div class="bar2"><span class="mu" id="nfs">${c.topic?(NF.err?esc(t('Connection problem: {0}',NF.err)):esc(t('Listening · last check {0}',NF.at||'–'))):esc(t('Not set up yet. Enter a topic below.'))}</span><span style="flex:1"></span><button class="btn" id="nfu">Enable sound</button><button class="btn" id="nft">Test</button><button class="btn dan" id="nfc">Clear</button></div>
   <div class="acg"><div class="hc"><h2 style="margin-bottom:10px">Setup</h2>
-   <label class="lb">Topic (keep it secret)<input id="nftp" value="${esc(c.topic)}" style="text-transform:none"></label>
-   <label class="lb">Server<input id="nfsv" value="${esc(c.server)}" style="text-transform:none"></label>
+   <label class="lb">Topic (keep it secret)<input id="nftp" class="sens" value="${esc(c.topic)}" style="text-transform:none"></label>
+   <label class="lb">Server<input id="nfsv" class="sens" value="${esc(c.server)}" style="text-transform:none"></label>
    <div class="bar2" style="margin:0 0 8px"><button class="btn pri" id="nfsave">Save</button><button class="btn" id="nfgen">Generate topic</button><button class="btn" id="nfcfg">Download plugin config</button></div>
    <div class="hint">The plugin sends each message to this topic. Download the config file and place it next to the plugin DLL. For background alerts on a phone, install the free ntfy app and subscribe to the same topic.</div>
    <h2 style="margin:14px 0 8px">Alerts</h2>
    <label class="mu"><input type="checkbox" id="nfon" ${c.on?'checked':''}> <span>Notifications on</span></label>
    <label class="lb" style="margin-top:8px">Volume<input type="range" id="nfv" min="5" max="100" value="${Math.round(c.vol*100)}"></label>
    ${Object.entries(NFT).map(([k,[n]])=>`<div class="nfr"><label><input type="checkbox" data-nt="${k}" ${c.types[k]?'checked':''}> <b>${n}</b></label><select class="sel" data-ns="${k}">${Object.entries(NFS).map(([a,b])=>`<option value="${a}" ${c.snd[k]==a?'selected':''}>${b}</option>`).join('')}</select><button class="mini" data-nu="${k}">File…</button><button class="mini" data-np="${k}">▶</button></div>`).join('')}</div>
-   <div class="hc"><div id="nfl" class="acl"></div></div></div>`}
+   <div class="hc"><div id="nfl" class="acl sens"></div></div></div>`}
 function bindNf(){nfList();const c=ST.nf;
   $('#nfu').onclick=()=>{unlock();nfPlay('pm')};
   $('#nft').onclick=async()=>{unlock();const tp=$('#nftp').value.trim(),sv=($('#nfsv').value.trim()||'https://ntfy.sh').replace(/\/+$/,'');
@@ -1254,9 +1269,12 @@ document.addEventListener('click',e=>{
     if(k===lastK&&now-lastT<400){c[k]=prevS==2?0:2;lastT=0}else{prevS=c[k]||0;c[k]=c[k]?0:1;lastT=now;lastK=k}save();paintCl()}});
 let lastT=0,lastK=null,prevS=0;
 document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('.row,.ti')){e.preventDefault();e.target.click()}});
+function setStream(on){ST.stream=!!on;saveS();document.body.classList.toggle('stream',ST.stream);const b=$('#strm');if(b){b.classList.toggle('rec',ST.stream);b.textContent=ST.stream?t('STREAMER ON'):t('Streamer')}const c=$('#stm');if(c)c.checked=ST.stream;alog('app','Streamer mode '+(ST.stream?'on':'off'))}
+$('#strm').onclick=()=>setStream(!ST.stream);document.body.classList.toggle('stream',!!ST.stream);if(ST.stream){$('#strm').classList.add('rec');$('#strm').textContent=t('STREAMER ON')}
 paintBg();$('#brand').onclick=()=>tab('home');$('#rfo').onclick=refreshOfp;$('#set').onclick=()=>tab('set');
 render();
 if(ST.lang!='en')xl(document.body);
 </script>
 </body>
 </html>
+
