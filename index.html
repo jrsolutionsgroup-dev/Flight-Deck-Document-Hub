@@ -139,6 +139,13 @@ body.dragging{cursor:grabbing}.ti.drop,.card.drop{outline:2px dashed var(--gr);o
 .ah{display:flex;justify-content:space-between;gap:8px;font-size:12px}.ah span{color:var(--mu)}.am pre{margin:6px 0 0;white-space:pre-wrap;font:13px/1.45 ui-monospace,Consolas,monospace}.ar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .bdg{background:var(--rd);color:#fff;font-size:10px;font-weight:700;border-radius:9px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 .nfr{display:flex;align-items:center;gap:8px;margin-top:8px}.nfr label{flex:1}
+.fct{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}.fct th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);padding:6px 8px;border-bottom:1px solid var(--bd)}.fct td{padding:6px 8px;border-bottom:1px solid var(--bd)}.fct .n{text-align:right}.fct .fi{font-weight:700}
+.fct tr.fsel td{background:rgba(255,160,40,.12)}.fin{min-width:110px;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;background:rgba(255,255,255,.04);cursor:pointer;font-weight:700}.fsel .fin{border-color:var(--or);box-shadow:0 0 0 2px rgba(255,160,40,.3)}
+.d.ok{color:var(--gr)}.d.warn{color:var(--or)}.d.bad{color:var(--rd)}
+.np{position:fixed;right:12px;bottom:12px;width:min(340px,94vw);background:#0d1726;border:1px solid var(--or);border-radius:14px;padding:12px;box-shadow:0 10px 40px rgba(0,0,0,.6);z-index:50}.np[hidden]{display:none}@media(min-width:900px){#fcw.open{margin-right:364px}}
+.nph{display:flex;align-items:center;gap:10px;margin-bottom:8px}.nph .npv{flex:1;text-align:right;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.npg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.npg button,.npn button{height:58px;font-size:24px;font-weight:700;border-radius:10px;border:1px solid var(--bd);background:#16253b;color:inherit;cursor:pointer}.npg button:active,.npn button:active{background:var(--or);color:#000}
+.npn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.npn button{height:46px;font-size:16px}
 footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);background:var(--p1);border-top:1px solid var(--ln)}
 @media(max-width:800px){#app{flex-direction:column}aside{width:100%;max-height:38vh}.split{grid-template-columns:1fr}main{padding:16px}.brand small,.sim{display:none}textarea{height:300px}}
 @media print{header,aside,footer,.head .btn{display:none}body{background:#fff}}
@@ -415,8 +422,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&'
 const uid=()=>Math.random().toString(36).slice(2,10),slug=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const title=md=>(md.match(/^#\s+(.*)/m)||[,'Untitled checklist'])[1].trim(),sname=md=>title(md).replace(/\s*Normal Checklist$/i,'');
 let ST={lang:'en',net:'vatsim'};try{Object.assign(ST,JSON.parse(localStorage.getItem('jrsim.set')))}catch(e){}
-ST.ch=Object.assign({chartfox:'https://chartfox.org/{ICAO}',navweb:'https://charts.navigraph.com/airport/{ICAO}',navapp:'',lido:''},ST.ch);ST.gsx=ST.gsx||'';ST.hop=Object.assign({code:'',call:'',auto:false},ST.hop);ST.nf=Object.assign({topic:'',server:'https://ntfy.sh',on:true,vol:0.8},ST.nf);ST.nf.types=Object.assign({contactme:1,pm:1,selcal:1},ST.nf.types);ST.nf.snd=Object.assign({contactme:'alarm',pm:'ping',selcal:'chime'},ST.nf.snd);ST.bgd=ST.bgd===undefined?0.6:ST.bgd;ST.penOnly=!!ST.penOnly;ST.src=ST.src||'chartfox';
-const NAVAPP='intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.navigraph.chartsrn;S.browser_fallback_url=https%3A%2F%2Fcharts.navigraph.com%2F;end';if(!ST.ch.navapp||/navigraph\.charts[;]|chartsrn;S\.browser|chartsrn;end/.test(ST.ch.navapp)||ST.ch.navapp.indexOf('LAUNCHER')<0&&ST.ch.navapp.indexOf('intent:')==0)ST.ch.navapp=NAVAPP;
+ST.ch=Object.assign({chartfox:'https://chartfox.org/{ICAO}',navweb:'https://charts.navigraph.com/airport/{ICAO}',lido:''},ST.ch);ST.gsx=ST.gsx||'';ST.hop=Object.assign({code:'',call:'',auto:false},ST.hop);ST.nf=Object.assign({topic:'',server:'https://ntfy.sh',on:true,vol:0.8},ST.nf);ST.nf.types=Object.assign({contactme:1,pm:1,selcal:1},ST.nf.types);ST.nf.snd=Object.assign({contactme:'alarm',pm:'ping',selcal:'chime'},ST.nf.snd);ST.bgd=ST.bgd===undefined?0.6:ST.bgd;ST.penOnly=!!ST.penOnly;ST.src=ST.src||'chartfox';
 if(true){ST.ch.chartfox='https://chartfox.org/';ST.ch.lido='https://planner.flightsimulator.com/landing.html';ST.ch.navweb='https://charts.navigraph.com/flights/current';ST.chv=2;try{localStorage.setItem('jrsim.set',JSON.stringify(ST))}catch(e){}}
 const normU=v=>{v=(v||'').trim();return v&&!/^https?:\/\//i.test(v)?'http://'+v:v};
 const saveS=()=>{try{localStorage.setItem('jrsim.set',JSON.stringify(ST))}catch(e){}};
@@ -552,6 +558,16 @@ SimBrief (OFP) · {0} unavailable¦SimBrief (OFP) · {0} niet beschikbaar¦SimBr
 Reset everything? All checklists, folders, uploaded PDFs and settings will be deleted.¦Alles resetten? Alle checklists, mappen, geüploade PDF's en instellingen worden verwijderd.¦Alles zurücksetzen? Alle Checklisten, Ordner, hochgeladenen PDFs und Einstellungen werden gelöscht.¦Tout réinitialiser ? Toutes les checklists, dossiers, PDF téléversés et paramètres seront supprimés.¦¿Restablecer todo? Se eliminarán todas las listas, carpetas, PDF subidos y ajustes.¦Redefinir tudo? Todas as checklists, pastas, PDFs carregados e configurações serão excluídos.
 Backup restored.¦Back-up hersteld.¦Backup wiederhergestellt.¦Sauvegarde restaurée.¦Copia restaurada.¦Backup restaurado.
 Invalid backup file.¦Ongeldig back-upbestand.¦Ungültige Backup-Datei.¦Fichier de sauvegarde invalide.¦Archivo de copia no válido.¦Arquivo de backup inválido.
+Flight plan¦Vliegplan¦Flugplan¦Plan de vol¦Plan de vuelo¦Plano de voo
+Fuel check¦Brandstofcontrole¦Treibstoffkontrolle¦Contrôle carburant¦Control de combustible¦Verificação de combustível
+Waypoint¦Waypoint¦Wegpunkt¦Point de report¦Waypoint¦Waypoint
+Via¦Via¦Via¦Via¦Vía¦Via
+Diff¦Verschil¦Differenz¦Écart¦Dif.¦Dif.
+Reset values¦Waarden wissen¦Werte zurücksetzen¦Réinitialiser¦Restablecer valores¦Redefinir valores
+Reset all fuel values?¦Alle brandstofwaarden wissen?¦Alle Treibstoffwerte zurücksetzen?¦Réinitialiser toutes les valeurs ?¦¿Restablecer todos los valores?¦Redefinir todos os valores?
+Close¦Sluiten¦Schließen¦Fermer¦Cerrar¦Fechar
+Tap the Actual box of a waypoint and enter your current fuel with the keypad. Planned = fuel on board according to your OFP.¦Tik op het vak Actual bij een waypoint en voer je huidige brandstof in met het toetsenbord. Planned = brandstof aan boord volgens je OFP.¦Tippe auf das Feld Actual bei einem Wegpunkt und gib deinen aktuellen Treibstoff über den Ziffernblock ein. Planned = Treibstoff an Bord laut OFP.¦Touchez la case Actual d’un point et saisissez votre carburant actuel avec le clavier. Planned = carburant à bord selon votre OFP.¦Toca la casilla Actual de un waypoint e introduce tu combustible actual con el teclado. Planned = combustible a bordo según tu OFP.¦Toque na caixa Actual de um waypoint e digite seu combustível atual no teclado. Planned = combustível a bordo conforme seu OFP.
+No waypoint data in this OFP yet. Click “Refresh OFP” at the top to load it.¦Nog geen waypointdata in deze OFP. Klik bovenin op “OFP verversen” om ze te laden.¦Noch keine Wegpunktdaten in diesem OFP. Klicke oben auf „OFP aktualisieren“, um sie zu laden.¦Pas encore de données de points dans cet OFP. Cliquez en haut sur « Actualiser l’OFP ».¦Aún no hay datos de waypoints en este OFP. Pulsa «Actualizar OFP» arriba para cargarlos.¦Ainda não há dados de waypoints neste OFP. Clique em “Atualizar OFP” no topo para carregá-los.
 This address points to the device you are on. On a tablet, use the IP address of your PC instead, for example http://192.168.1.20:8080/¦Dit adres wijst naar het apparaat waarop je zit. Gebruik op een tablet het IP-adres van je pc, bijvoorbeeld http://192.168.1.20:8080/¦Diese Adresse zeigt auf das Gerät, das du gerade benutzt. Verwende auf einem Tablet die IP-Adresse deines PCs, z. B. http://192.168.1.20:8080/¦Cette adresse pointe vers l’appareil que vous utilisez. Sur une tablette, utilisez l’adresse IP de votre PC, par exemple http://192.168.1.20:8080/¦Esta dirección apunta al dispositivo que estás usando. En una tableta, usa la IP de tu PC, por ejemplo http://192.168.1.20:8080/¦Este endereço aponta para o dispositivo que você está usando. Em um tablet, use o IP do seu PC, por exemplo http://192.168.1.20:8080/
 This hub is opened over https, so your browser blocks the GSX page inside it. Use the “Open GSX” button, which opens it in a new tab.¦Deze hub is geopend via https, dus je browser blokkeert de GSX-pagina hierin. Gebruik de knop “Open GSX”, die opent in een nieuw tabblad.¦Dieser Hub wurde über https geöffnet, daher blockiert dein Browser die GSX-Seite darin. Nutze die Schaltfläche „GSX öffnen“, sie öffnet einen neuen Tab.¦Ce hub est ouvert en https, votre navigateur bloque donc la page GSX. Utilisez le bouton « Ouvrir GSX » qui l’ouvre dans un nouvel onglet.¦Este hub se abre por https, así que tu navegador bloquea la página de GSX. Usa el botón «Abrir GSX», que la abre en una pestaña nueva.¦Este hub foi aberto via https, então seu navegador bloqueia a página do GSX. Use o botão “Abrir GSX”, que abre em uma nova aba.
 If the page stays blank, use the “Open GSX” button.¦Blijft de pagina leeg, gebruik dan de knop “Open GSX”.¦Bleibt die Seite leer, nutze die Schaltfläche „GSX öffnen“.¦Si la page reste vide, utilisez le bouton « Ouvrir GSX ».¦Si la página queda en blanco, usa el botón «Abrir GSX».¦Se a página ficar em branco, use o botão “Abrir GSX”.
@@ -620,7 +636,7 @@ Skip¦Overslaan¦Überspringen¦Ignorer¦Omitir¦Pular
 SPECIAL¦SPECIAAL¦SPEZIAL¦SPÉCIAL¦ESPECIAL¦ESPECIAL
 Click “Refresh OFP” at the top to load the airports from your OFP, or add an airport on the Weather tab.¦Klik bovenin op “OFP verversen” om de luchthavens uit je OFP te laden, of voeg een luchthaven toe op de Weer-tab.¦Klicke oben auf „OFP aktualisieren“, um die Flughäfen aus deinem OFP zu laden, oder füge einen Flughafen im Wetter-Tab hinzu.¦Cliquez en haut sur « Actualiser l’OFP » pour charger les aéroports de votre OFP, ou ajoutez un aéroport dans l’onglet Météo.¦Haz clic arriba en «Actualizar OFP» para cargar los aeropuertos de tu OFP, o añade uno en la pestaña Meteorología.¦Clique em “Atualizar OFP” no topo para carregar os aeroportos do seu OFP, ou adicione um aeroporto na aba Meteorologia.
 Navigraph does not allow its charts to be shown inside other apps. Open it in a new tab instead.¦Navigraph staat niet toe dat de kaarten in andere apps worden getoond. Open het in plaats daarvan in een nieuw tabblad.¦Navigraph erlaubt nicht, dass seine Karten in anderen Apps angezeigt werden. Öffne es stattdessen in einem neuen Tab.¦Navigraph n’autorise pas l’affichage de ses cartes dans d’autres applications. Ouvrez-le plutôt dans un nouvel onglet.¦Navigraph no permite mostrar sus cartas dentro de otras aplicaciones. Ábrelo en una pestaña nueva.¦A Navigraph não permite exibir suas cartas dentro de outros aplicativos. Abra em uma nova aba.
-Pick a chart source. All sources open externally in a new tab. The Navigraph app button (orange border) opens the Navigraph app on your tablet.¦Kies een kaartbron. Webbronnen worden op deze pagina getoond. De Navigraph-appknop (oranje rand) opent de Navigraph-app op je tablet.¦Wähle eine Kartenquelle. Web-Quellen werden auf dieser Seite angezeigt. Die Navigraph-App-Schaltfläche (orange Rand) öffnet die Navigraph-App auf deinem Tablet.¦Choisissez une source de cartes. Les sources web s’affichent sur cette page. Le bouton de l’app Navigraph (bordure orange) ouvre l’app Navigraph sur votre tablette.¦Elige una fuente de cartas. Las fuentes web se muestran en esta página. El botón de la app Navigraph (borde naranja) abre la app Navigraph en tu tableta.¦Escolha uma fonte de cartas. As fontes web são exibidas nesta página. O botão do app Navigraph (borda laranja) abre o app Navigraph no seu tablet.
+Pick a chart source. All sources open externally in a new tab.¦Kies een kaartbron. Alle bronnen openen extern in een nieuw tabblad.¦Wähle eine Kartenquelle. Alle Quellen öffnen sich extern in einem neuen Tab.¦Choisissez une source de cartes. Toutes les sources s’ouvrent à l’extérieur dans un nouvel onglet.¦Elige una fuente de cartas. Todas se abren externamente en una pestaña nueva.¦Escolha uma fonte de cartas. Todas abrem externamente em uma nova aba.
 Blank or an error message? This provider may not allow embedding, or needs you to log in on its own page first. Use “Open in new tab”.¦Leeg of een foutmelding? Deze aanbieder staat inbedden mogelijk niet toe, of je moet eerst inloggen op de eigen pagina. Gebruik “Open in nieuw tabblad”.¦Leer oder eine Fehlermeldung? Dieser Anbieter erlaubt das Einbetten möglicherweise nicht oder du musst dich zuerst auf seiner eigenen Seite anmelden. Nutze „In neuem Tab öffnen“.¦Page vide ou message d’erreur ? Ce fournisseur n’autorise peut-être pas l’intégration, ou vous devez d’abord vous connecter sur sa propre page. Utilisez « Ouvrir dans un nouvel onglet ».¦¿En blanco o con un error? Puede que este proveedor no permita la incrustación o que primero debas iniciar sesión en su propia página. Usa «Abrir en una pestaña nueva».¦Em branco ou com erro? Este provedor pode não permitir incorporação ou exigir login na própria página antes. Use “Abrir em nova aba”.
 No PDFs in Documentation yet. Upload your chart PDFs there.¦Nog geen PDF's in Documentation. Upload daar je kaart-PDF's.¦Noch keine PDFs in der Dokumentation. Lade dort deine Karten-PDFs hoch.¦Aucun PDF dans la documentation. Téléversez-y vos cartes en PDF.¦Aún no hay PDF en Documentación. Sube allí tus cartas en PDF.¦Ainda não há PDFs na Documentação. Envie lá suas cartas em PDF.
 Scratchpad¦Kladblok¦Notizblock¦Bloc-notes¦Bloc de notas¦Bloco de notas
@@ -794,7 +810,10 @@ function ofpView(msg,err){const d=O.data,un=d&&d.params&&d.params.units?(/^K/i.t
   let h=`<h1>OFP</h1><div class="mu">Show your latest generated SimBrief plan. Enter your Pilot ID (numbers) or username.</div>
   <div class="bar2"><input id="oid" placeholder="SimBrief Pilot ID or username" value="${esc(O.id)}" size="30"><button class="btn pri" id="ofetch">Fetch</button><a class="btn" href="https://dispatch.simbrief.com/" target="_blank" rel="noopener">Create new OFP</a><div class="unit" title="Weight unit of this OFP">${un}</div></div>
   <div class="hint" id="omsg" ${err?'style="color:var(--rd)"':''}>${msg?esc(msg):O.at?esc(t('Last fetched: {0}',O.at)):''}</div>`;
+  const tg=d?`<div class="srcbar"><button class="btn srcb ${OV=='plan'?'on':''}" data-ov="plan">Flight plan</button><button class="btn srcb ${OV=='fuel'?'on':''}" data-ov="fuel">Fuel check</button></div>`:'';
   if(!d)return h+'<div class="empty">No OFP loaded yet. Generate a flight plan in SimBrief first, then click Fetch.</div>';
+  if(OV=='fuel')return h+tg+fuelView(d,un);
+  h+=tg;
   const g=d.general||{},o=d.origin||{},de=d.destination||{},a=d.aircraft||{},w=d.weights||{},e=+((d.times||{}).est_time_enroute||0),
   num=(v,x)=>v===undefined||v===null||v===''||isNaN(+v)?'':(+v).toLocaleString('en-GB')+(x||''),sg=v=>v===undefined||v===null||v===''||isNaN(+v)?'':(+v>=0?'+':'')+(+v),
   wind=g.avg_wind_dir!==undefined&&g.avg_wind_spd!==undefined?String(g.avg_wind_dir).padStart(3,'0')+'/'+g.avg_wind_spd+' kt':g.avg_wind_comp!==undefined?sg(g.avg_wind_comp)+' kt':'',
@@ -812,16 +831,53 @@ async function ofpPdf(txt,nm){await loadJs();const doc=new jspdf.jsPDF({unit:'pt
   txt.replace(/\t/g,'    ').replace(/[^\x00-\xFF]/g,'?').split(/\r?\n/).forEach(l=>doc.splitTextToSize(l.replace(/\s+$/,''),Wd).forEach(r=>{if(y>H-m){doc.addPage();y=m+6}doc.text(r,m,y);y+=lh}));
   doc.save(nm+'.pdf')}
 function bindOfp(){const d=O.data;
+  document.querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{OV=b.dataset.ov;$('#main').innerHTML=ofpView();bindOfp()});
   if(d&&d.text&&$('#dtx')){const g=d.general||{},o=d.origin||{},de=d.destination||{},nm=('OFP_'+(g.icao_airline||'')+(g.flight_number||'')+'_'+(o.icao_code||'')+'-'+(de.icao_code||'')).replace(/[^\w-]+/g,'_'),h=d.text.plan_html||'';
     const T=()=>new DOMParser().parseFromString(h.replace(/<br\s*\/?>/gi,'\n'),'text/html').body.textContent;
     $('#dtx').onclick=()=>dl(nm+'.txt',T(),'text/plain;charset=utf-8');
     $('#dpf').onclick=async()=>{try{await ofpPdf(T(),nm)}catch(x){alert(t('PDF export failed: {0}',x.message))}};
     $('#dht').onclick=()=>dl(nm+'.html','<!doctype html><meta charset="utf-8"><title>'+nm+'</title><style>body{font:13px/1.35 ui-monospace,Consolas,monospace;padding:16px}</style>'+h,'text/html;charset=utf-8')}
-  if(d&&d.text)$('#ofr').srcdoc='<style>body{margin:0;padding:16px;background:#0d1726;color:#dbe5f3;font:13px/1.35 ui-monospace,Consolas,monospace}pre{margin:0}</style>'+d.text.plan_html;
+  if(d&&d.text&&$('#ofr'))$('#ofr').srcdoc='<style>body{margin:0;padding:16px;background:#0d1726;color:#dbe5f3;font:13px/1.35 ui-monospace,Consolas,monospace}pre{margin:0}</style>'+d.text.plan_html;
   const go=async()=>{const id=$('#oid').value.trim();if(!id)return;$('#omsg').textContent=t('Fetching…');
     try{await loadOfp(id);$('#main').innerHTML=ofpView();bindOfp()}
     catch(x){$('#main').innerHTML=ofpView(t('Fetch failed: {0}. Check your ID and that you have generated an OFP.',x.message)+' '+(O.data?t('Your last saved OFP remains visible.'):''),1);$('#oid').value=id;bindOfp()}};
-  $('#ofetch').onclick=go;$('#oid').onkeydown=e=>{if(e.key=='Enter')go()}}
+  $('#ofetch').onclick=go;$('#oid').onkeydown=e=>{if(e.key=='Enter')go()};if(d&&OV=='fuel')bindFuel(d)}
+
+
+/* ---------- Fuel check ---------- */
+const FK='jrsim.fuel';let FU={key:'',v:{}};try{FU=JSON.parse(localStorage.getItem(FK))||FU}catch(e){}
+const saveF=()=>{try{localStorage.setItem(FK,JSON.stringify(FU))}catch(e){}};
+let OV='plan',FSEL=null,FNEW=false;
+const fuelKey=d=>[(d.general||{}).icao_airline,(d.general||{}).flight_number,(d.origin||{}).icao_code,(d.destination||{}).icao_code,(d.params||{}).request_id||(d.times||{}).sched_out||''].join('|');
+const fnum=v=>(+v).toLocaleString('en-GB');
+function fuelDiff(f,i){const a=FU.v[i];if(a===undefined||a==='')return['',''];const df=+a-f.ofob;return[(df>0?'+':'')+fnum(df),df>=0?'ok':df<-0.03*f.ofob?'bad':'warn']}
+function fuelView(d,un){const nl=d.navlog||[];
+  if(!nl.length)return'<div class="empty">No waypoint data in this OFP yet. Click “Refresh OFP” at the top to load it.</div>';
+  const k=fuelKey(d);if(FU.key!==k){FU={key:k,v:{}};saveF();FSEL=null}
+  return`<div class="bar2" style="margin-top:12px"><span class="mu">Tap the Actual box of a waypoint and enter your current fuel with the keypad. Planned = fuel on board according to your OFP.</span><span style="flex:1"></span><button class="btn dan" id="fcr">Reset values</button></div>
+  <div id="fcw"><table class="fct"><thead><tr><th>Waypoint</th><th>Via</th><th class="n">Planned (${un})</th><th>Actual (${un})</th><th class="n">Diff</th></tr></thead><tbody>${nl.map((f,i)=>{const[dt,dc]=fuelDiff(f,i),a=FU.v[i];return`<tr data-i="${i}" class="${FSEL===i?'fsel':''}"><td class="fi">${esc(f.id)}</td><td>${esc(f.via)}</td><td class="n">${fnum(f.ofob)}</td><td><div class="fin" data-f="${i}">${a!==undefined&&a!==''?esc(a):'—'}</div></td><td class="n d ${dc}" id="fd${i}">${dt}</td></tr>`}).join('')}</tbody></table></div>
+  <div id="np" class="np" hidden></div><div style="height:300px"></div>`}
+function fuelPaint(d,i){const f=d.navlog[i],a=FU.v[i],c=document.querySelector('.fin[data-f="'+i+'"]');if(c)c.textContent=a!==undefined&&a!==''?a:'—';
+  const[dt,dc]=fuelDiff(f,i),e=$('#fd'+i);if(e){e.textContent=dt;e.className='n d '+dc}}
+function bindFuel(d){const nl=d.navlog||[];if(!nl.length)return;const np=$('#np');
+  const sel=(i,keep)=>{FSEL=i;FNEW=!keep;document.querySelectorAll('.fct tr[data-i]').forEach(r=>r.classList.toggle('fsel',+r.dataset.i===i));
+    if(i===null||i<0||i>=nl.length){FSEL=null;np.hidden=true;$('#fcw').classList.remove('open');return}
+    const f=nl[i];np.hidden=false;$('#fcw').classList.add('open');np.innerHTML=`<div class="nph"><b>${esc(f.id)}</b><span>Planned ${fnum(f.ofob)}</span><span class="npv" id="npv">${esc(FU.v[i]||'')||'—'}</span><button class="mini" data-k="x">Close</button></div>
+      <div class="npg">${['7','8','9','4','5','6','1','2','3','⌫','0','C'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div>
+      <div class="npn"><button data-k="p">◀ Prev</button><button data-k="n" class="pri">Next ▶</button></div>`;
+    np.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>key(b.dataset.k));
+    const r=document.querySelector('.fct tr[data-i="'+i+'"]');if(r&&!keep)r.scrollIntoView({block:'center',behavior:'smooth'})};
+  const key=k=>{if(FSEL===null)return;const i=FSEL;
+    if(k=='x')return sel(null);if(k=='n')return sel(Math.min(i+1,nl.length-1));if(k=='p')return sel(Math.max(i-1,0));
+    let v=FNEW?'':(FU.v[i]||'');FNEW=false;
+    if(k=='⌫')v=v.slice(0,-1);else if(k=='C')v='';else if(/^\d$/.test(k))v=(v+k).slice(0,7);
+    if(v==='')delete FU.v[i];else FU.v[i]=v;saveF();fuelPaint(d,i);const e=$('#npv');if(e)e.textContent=v||'—'};
+  document.querySelectorAll('.fin').forEach(c=>c.onclick=()=>sel(+c.dataset.f));
+  $('#fcr').onclick=()=>{if(confirm(t('Reset all fuel values?'))){FU.v={};saveF();sel(null);nl.forEach((f,i)=>fuelPaint(d,i))}};
+  if(FSEL!==null)sel(FSEL,true);
+  if(!window.__fk){window.__fk=1;document.addEventListener('keydown',e=>{if(sec!='ofp'||OV!='fuel'||FSEL===null||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;
+    const m=/^\d$/.test(e.key)?e.key:e.key=='Backspace'?'⌫':e.key=='Enter'?'n':e.key=='Escape'?'x':null;if(m&&window.__fkf){e.preventDefault();window.__fkf(m)}})}
+  window.__fkf=key}
 
 /* ---------- Weather ---------- */
 let W;try{W=JSON.parse(localStorage.getItem('jrsim.wx.v2'))}catch(e){}if(W&&!W.aps)W=null;
@@ -832,7 +888,7 @@ async function loadOfp(id){
   const r=await fetch('https://www.simbrief.com/api/xml.fetcher.php?'+(/^\d+$/.test(id)?'userid=':'username=')+encodeURIComponent(id)+'&json=1'),j=await r.json();
   if(!j.fetch||j.fetch.status!=='Success')throw new Error((j.fetch&&j.fetch.status)||'Unknown error');
   const{general,origin,destination,aircraft,fuel,params,times,text,files,weights,atc}=j,w=j.weather||{};
-  O={id,at:new Date().toLocaleString(),data:{general,origin,destination,aircraft,fuel,params,times,weights,atc,text:{plan_html:text&&text.plan_html},files}};saveO();
+  O={id,at:new Date().toLocaleString(),data:{general,origin,destination,aircraft,fuel,params,times,weights,atc,text:{plan_html:text&&text.plan_html},files,navlog:[].concat((j.navlog&&j.navlog.fix)||[]).filter(f=>f&&f.ident&&f.fuel_plan_onboard!==undefined&&f.fuel_plan_onboard!=='').map(f=>({id:f.ident,via:f.via_ident||'',ofob:Math.round(+f.fuel_plan_onboard)}))}};saveO();
   const AP=(o,role,pre)=>o&&o.icao_code?{icao:o.icao_code,role,name:o.name||'',metar:o.metar||w[pre+'_metar']||'',taf:o.taf||w[pre+'_taf']||''}:null;
   W={at:O.at,aps:[AP(origin,'DEP','orig'),AP(destination,'ARR','dest'),...[].concat(j.alternate||[]).map((a,i)=>AP(a,'ALT',i?'x':'altn'))].filter(Boolean),notams:normN(j.notams),keys:Object.keys(j).join(', ')};
   try{localStorage.setItem('jrsim.wx.v2',JSON.stringify(W))}catch(e){}
@@ -915,12 +971,12 @@ let CHP=null;const docPdfs=()=>S.nodes.filter(n=>n.sec=='doc'&&n.type=='file');
 function chView(){const as=wxAps(),ic=WX.ap&&as.includes(WX.ap)?WX.ap:as[0]||null;if(ic)WX.ap=ic;const src=CHSRC.some(x=>x[0]==ST.src)?ST.src:'chartfox',u=k=>(ST.ch[k]||'').replace(/\{ICAO\}/gi,ic||''),url=u(src);let body;
   if(false){}
   else body=`<div class="empty" style="text-align:center"><b style="display:block;font-size:16px;margin-bottom:6px">${CHSRC.find(x=>x[0]==src)[1]}</b>Opens in a new tab.<div style="margin-top:14px"><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">Open ${CHSRC.find(x=>x[0]==src)[1].replace(/ Charts \(web\)/,'')} (External)</a></div></div>`;
-  return`<h1>Charts</h1><div class="mu">Pick a chart source. All sources open externally in a new tab. The Navigraph app button (orange border) opens the Navigraph app on your tablet.</div>
-  <div class="srcbar">${CHSRC.map(([k,n])=>`<button class="btn srcb ${src==k?'on':''}" data-src="${k}">${n}</button>`).join('')}<a class="btn srcb ext" id="navapp" href="${esc(ST.ch.navapp||NAVAPP)}">Navigraph (app) ↗</a>${url?`<span style="flex:1"></span><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open in new tab</a>`:''}</div>
+  return`<h1>Charts</h1><div class="mu">Pick a chart source. All sources open externally in a new tab.</div>
+  <div class="srcbar">${CHSRC.map(([k,n])=>`<button class="btn srcb ${src==k?'on':''}" data-src="${k}">${n}</button>`).join('')}${url?`<span style="flex:1"></span><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open in new tab</a>`:''}</div>
   ${body}`}
 function bindCh(){const re=()=>{$('#main').innerHTML=chView();bindCh()};
   document.querySelectorAll('.srcb[data-src]').forEach(b=>b.onclick=()=>{ST.src=b.dataset.src;saveS();re()});
-  $('#navapp').onclick=e=>{e.preventDefault();const andr=/Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Linux/i.test(navigator.platform||navigator.userAgent));if(andr)location.href=ST.ch.navapp||NAVAPP;else window.open((ST.ch.navweb||'https://charts.navigraph.com/flights/current').replace(/\{ICAO\}/gi,WX.ap||''),'_blank')};}
+}
 
 /* ---------- GSX ---------- */
 function gsxView(){const u=ST.gsx,loc=/\/\/(localhost|127\.|\[::1\])/i.test(u),mixed=u&&/^http:/i.test(u)&&location.protocol=='https:';return`<h1>GSX</h1><div class="mu">Enter the address of your GSX remote page (http://&lt;address&gt;/).</div>
@@ -1156,5 +1212,4 @@ if(ST.lang!='en')xl(document.body);
 </script>
 </body>
 </html>
-
 
