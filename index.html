@@ -1,6 +1,6 @@
 <!--
   ==============================================================================
-  Flight Deck Document Hub (Version 0.5.0)
+  Flight Deck Document Hub (Version 0.9.36)
   Copyright (c) 2026 JR Solutions Group / JR Sim Solutions. All rights reserved.
 
   Legal Owner:         JR Solutions Group (Owner: Jeroen R.)
@@ -135,7 +135,6 @@ body.dragging{cursor:grabbing}.ti.drop,.card.drop{outline:2px dashed var(--gr);o
 .hg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hi{background:var(--p2);border-radius:var(--r);padding:8px 12px}.hi span{display:block;font-size:11px;color:var(--mu)}.hi b{font-size:15px}
 .hrec{display:flex;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid var(--row);cursor:pointer}.hrec:first-of-type{border:0}.hrec:hover{background:var(--p2)}.hrec span{flex:1}.hrec small{color:var(--mu);max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hrec b{color:var(--gr);min-width:40px;text-align:right}
 .tile{padding:18px}.tile:hover{border-color:var(--am)}.tile b{font-size:16px}.ti-i{color:var(--am);display:inline-block;width:24px}
-#bgl{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center;pointer-events:none}
 .acg{display:grid;grid-template-columns:minmax(300px,2fr) 3fr;gap:14px;margin-top:10px}@media(max-width:900px){.acg{grid-template-columns:1fr}}
 .lb{display:block;font-size:12px;color:var(--mu);margin-bottom:10px}.lb input,.lb textarea{display:block;width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--ln);border-radius:var(--r);padding:7px 10px;color:var(--tx);font:13px ui-monospace,Consolas,monospace;text-transform:uppercase}
 .acl{max-height:calc(100vh - 300px);overflow:auto;display:grid;gap:8px}.am{border:1px solid var(--ln);border-left:4px solid var(--bl);border-radius:var(--r);padding:8px 12px;background:var(--p2)}.am.out{border-left-color:var(--am)}
@@ -178,7 +177,7 @@ footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);ba
   <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="lockb" hidden title="Lock">🔒</button><button class="btn" id="strm" title="Streamer mode: hide private data">Streamer</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
 </header>
 <div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
-<footer>By: JR Sim Solutions // Version 0.9.35</footer>
+<footer>By: JR Sim Solutions // Version 0.9.36</footer>
 <input type="file" id="file" hidden>
 <script>
 /* ---------- seed checklists (Markdown format, same as the editor) ---------- */
@@ -437,12 +436,12 @@ const EXTRA=["# Boeing 757 Series Normal Checklist\n## PREFLIGHT\n- A/C ACCEPTAN
 const SEED=[A320,A330,NG,MAX,...EXTRA];
 
 /* ---------- helpers & settings ---------- */
-const K='jrsim.hub.v1',SV=2;
+const K='jrsim.hub.v1',SV=3;
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10),slug=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const title=md=>(md.match(/^#\s+(.*)/m)||[,'Untitled checklist'])[1].trim(),sname=md=>title(md).replace(/\s*Normal Checklist$/i,'');
 let ST={lang:'en',net:'vatsim'};try{Object.assign(ST,JSON.parse(localStorage.getItem('jrsim.set')))}catch(e){}
-ST.ch=Object.assign({chartfox:'https://chartfox.org/{ICAO}',navweb:'https://charts.navigraph.com/airport/{ICAO}',lido:''},ST.ch);ST.gsx=ST.gsx||'';ST.hop=Object.assign({code:'',call:'',auto:false},ST.hop);ST.nf=Object.assign({topic:'',server:'https://ntfy.sh',on:true,vol:0.8},ST.nf);ST.nf.types=Object.assign({contactme:1,pm:1,selcal:1},ST.nf.types);ST.nf.snd=Object.assign({contactme:'alarm',pm:'ping',selcal:'chime'},ST.nf.snd);ST.bgd=ST.bgd===undefined?0.6:ST.bgd;ST.penOnly=!!ST.penOnly;ST.src=ST.src||'chartfox';
+ST.ch=Object.assign({chartfox:'https://chartfox.org/{ICAO}',navweb:'https://charts.navigraph.com/airport/{ICAO}',lido:''},ST.ch);ST.gsx=ST.gsx||'';ST.hop=Object.assign({code:'',call:'',auto:false},ST.hop);ST.nf=Object.assign({topic:'',server:'https://ntfy.sh',on:true,vol:0.8},ST.nf);ST.nf.types=Object.assign({contactme:1,pm:1,selcal:1},ST.nf.types);ST.nf.snd=Object.assign({contactme:'alarm',pm:'ping',selcal:'chime'},ST.nf.snd);delete ST.bgd;ST.penOnly=!!ST.penOnly;ST.src=ST.src||'chartfox';
 document.documentElement.dataset.theme=ST.theme||'dark';if(ST.lock)document.documentElement.classList.add('lk');
 if(true){ST.ch.chartfox='https://chartfox.org/';ST.ch.lido='https://planner.flightsimulator.com/landing.html';ST.ch.navweb='https://charts.navigraph.com/flights/current';ST.chv=2;try{localStorage.setItem('jrsim.set',JSON.stringify(ST))}catch(e){}}
 const normU=v=>{v=(v||'').trim();return v&&!/^https?:\/\//i.test(v)?'http://'+v:v};
@@ -720,10 +719,6 @@ Hoppie ACARS¦Hoppie ACARS¦Hoppie ACARS¦Hoppie ACARS¦Hoppie ACARS¦Hoppie ACA
 Hoppie logon code¦Hoppie-inlogcode¦Hoppie-Logon-Code¦Code de connexion Hoppie¦Código de acceso de Hoppie¦Código de logon do Hoppie
 Callsign (empty = from your OFP)¦Callsign (leeg = uit je OFP)¦Rufzeichen (leer = aus deinem OFP)¦Indicatif (vide = depuis votre OFP)¦Indicativo (vacío = de tu OFP)¦Indicativo (vazio = do seu OFP)
 Your logon code is stored only in this browser.¦Je inlogcode wordt alleen in deze browser opgeslagen.¦Dein Logon-Code wird nur in diesem Browser gespeichert.¦Votre code n’est stocké que dans ce navigateur.¦Tu código solo se guarda en este navegador.¦Seu código é armazenado apenas neste navegador.
-Background¦Achtergrond¦Hintergrund¦Arrière-plan¦Fondo¦Plano de fundo
-Upload an image to use as app background.¦Upload een afbeelding als achtergrond van de app.¦Lade ein Bild als App-Hintergrund hoch.¦Téléversez une image comme arrière-plan de l’app.¦Sube una imagen como fondo de la app.¦Envie uma imagem como plano de fundo do app.
-Dimming¦Verdonkering¦Abdunkelung¦Assombrissement¦Atenuación¦Escurecimento
-Upload background¦Achtergrond uploaden¦Hintergrund hochladen¦Téléverser l’arrière-plan¦Subir fondo¦Enviar plano de fundo
 Remove¦Verwijderen¦Entfernen¦Supprimer¦Quitar¦Remover
 Hoppie telex and CPDLC¦Hoppie-telex en CPDLC¦Hoppie-Telex und CPDLC¦Télex et CPDLC Hoppie¦Télex y CPDLC de Hoppie¦Telex e CPDLC do Hoppie
 VATSIM Radar and IVAO Webeye¦VATSIM Radar en IVAO Webeye¦VATSIM Radar und IVAO Webeye¦VATSIM Radar et IVAO Webeye¦VATSIM Radar e IVAO Webeye¦VATSIM Radar e IVAO Webeye
@@ -853,7 +848,7 @@ async function del(){const n=get(sel);if(!n||n.lock)return;
   S.nodes=S.nodes.filter(x=>!ids.includes(x.id));ids.forEach(i=>delete S.checks[i]);
   sel=n.parent;V={t:'folder',id:sel};save();render()}
 function open(id){const n=get(id);if(n.type=='folder'){S.open[id]=!S.open[id]||V.id!==id?1:0;sel=id;V={t:'folder',id};save()}
-  else{sel=n.parent;V={t:n.sec=='cl'?'cl':'pdf',id,tab:0};S.recent=[id,...(S.recent||[]).filter(x=>x!==id)].slice(0,6);save()}render()}
+  else{sel=n.parent;V={t:n.sec=='cl'?'cl':'pdf',id,tab:0};S.recent=[id,...(S.recent||[]).filter(x=>x!==id)].slice(0,3);save()}render()}
 function tab(s){sec=s;sel=null;V={t:NT.includes(s)?s:'folder',id:null};render()}
 
 /* ---------- folder & checklist views ---------- */
@@ -1139,7 +1134,6 @@ function wxLoad(){const ic=WX.ap,tk=++WX.tk,I=info(ic),live=()=>tk===WX.tk&&sec=
 function setView(){return`<h1>Settings</h1><div class="mu">Preferences are stored in this browser.</div>
   <div class="sg"><div class="wc"><h3><span>SimBrief</span></h3><div class="sb"><label>SimBrief Pilot ID or username<input id="sid" class="sens" value="${esc(O.id)}"></label><button class="btn pri" id="ssave">Save ID</button></div></div>
   <div class="wc"><h3><span>Hoppie ACARS</span></h3><div class="sb"><label>Hoppie logon code<input id="hcode" class="sens" type="password" autocomplete="off" value="${esc(ST.hop.code)}"></label><label>Callsign (empty = from your OFP)<input id="hcall" maxlength="10" value="${esc(ST.hop.call)}"></label><button class="btn pri" id="hsave">Save</button><div class="hint">Your logon code is stored only in this browser.</div></div></div>
-  <div class="wc"><h3><span>Background</span></h3><div class="sb"><div class="hint">Upload an image to use as app background.</div><label>Dimming<input type="range" id="bgd" min="0" max="95" value="${Math.round(ST.bgd*100)}"></label><div class="bar2" style="margin:0"><button class="btn" id="bgu">Upload background</button><button class="btn dan" id="bgx">Remove</button></div></div></div>
   <div class="wc"><h3><span>GSX</span></h3><div class="sb"><label>GSX remote port<input id="gsxu" class="sens" inputmode="numeric" placeholder="8744" value="${esc((ST.gsx||'').replace(/^http:\/\/localhost:(\d+)\/?$/i,'$1'))}"></label><div class="hint" id="gsxh"></div><button class="btn pri" id="gsxs">Save</button></div></div>
   <div class="wc"><h3><span>Appearance</span></h3><div class="sb"><div class="hint">Theme</div><div class="srcbar" style="margin:0;padding:0;border:0;background:none">${[['dark','Dark'],['light','Light'],['black','Black']].map(([k,n])=>`<button class="btn srcb ${(ST.theme||'dark')==k?'on':''}" data-th="${k}">${n}</button>`).join('')}</div></div></div>
   <div class="wc"><h3><span>Login</span></h3><div class="sb">
@@ -1163,8 +1157,6 @@ function bindSet(){bindNfSetup();$('#snet').value=ST.net;
   $('#lgd').onclick=()=>dl('EFB-log.txt',lgText(''),'text/plain;charset=utf-8');
   $('#lgx').onclick=()=>{if(confirm(t('Clear the log?'))){LG.length=0;try{localStorage.removeItem('jrsim.log')}catch(e){}lgp()}};
   $('#hsave').onclick=()=>{ST.hop.code=$('#hcode').value.trim();ST.hop.call=$('#hcall').value.trim().toUpperCase();saveS();$('#hsave').textContent=t('Saved ✓')};
-  $('#bgd').oninput=e=>{ST.bgd=e.target.value/100;saveS();paintBg()};$('#bgx').onclick=async()=>{await tx('readwrite',o=>o.delete('bg'));paintBg()};
-  $('#bgu').onclick=()=>{const f=$('#file');f.accept='image/*';f.multiple=false;f.value='';f.onchange=async()=>{const x=f.files[0];if(!x)return;if(!/^image\//.test(x.type))return alert(t('Could not read this image.'));await tx('readwrite',o=>o.put(x,'bg'));paintBg()};f.click()};
   $('#ssave').onclick=()=>{O.id=$('#sid').value.trim();saveO();$('#ssave').textContent='✓'};
   const gAddr=v=>{v=(v||'').trim();return /^\d+$/.test(v)?'http://localhost:'+v:normU(v)},gH=()=>{const a=gAddr($('#gsxu').value);$('#gsxh').textContent=a?t('Address used: {0}',a+'/'):t('Enter the port of your GSX remote page, for example 8744.')};gH();$('#gsxu').oninput=gH;
   $('#gsxs').onclick=()=>{ST.gsx=gAddr($('#gsxu').value);const m=ST.gsx.match(/^http:\/\/localhost:(\d+)$/i);$('#gsxu').value=m?m[1]:ST.gsx;saveS();gH();$('#gsxs').textContent='✓'};
@@ -1256,7 +1248,7 @@ function homeView(){const d=O&&O.data,[u,l]=clk();let fl;
   else fl=`<div class="hc"><div class="hh"><h2>Current flight</h2></div><div class="mu">No OFP loaded yet. Click “Refresh OFP” at the top to load your latest SimBrief plan.</div></div>`;
   const aps=W&&W.aps?W.aps.filter(a=>!WH.includes(a.icao)):[];
   const ac=aps.length?`<div class="hc"><div class="hh"><h2>Airports</h2><button class="btn" data-go="wx">Open Weather</button></div><div class="chips" style="margin:0">${aps.map(a=>`<button class="btn ${a.role=='ALT'?'o':'g'}" data-wx="${a.icao}">${a.icao}<small>${a.role}</small></button>`).join('')}</div></div>`:'';
-  const rc=(S.recent||[]).map(get).filter(Boolean);
+  const rc=(S.recent||[]).map(get).filter(Boolean).slice(0,3);
   const rl=rc.length?`<div class="hc"><div class="hh"><h2>Recent</h2></div>${rc.map(n=>{let pr='';if(n.sec=='cl'){const T=parse(n.md,n.spo),c=S.checks[n.id]||{},N=T.secs.filter(x=>!x.sp).flatMap(x=>x.rows.filter(r=>r.k!==undefined));pr=N.length?Math.round(N.filter(r=>c[r.k]).length/N.length*100)+'%':''}
     return`<div class="hrec" data-rec="${n.id}">${lgi(n)}<span>${n.sec=='cl'?'☑':'▤'} ${esc(n.name)}</span><small>${esc(path(n.parent))}</small><b>${pr}</b></div>`}).join('')}</div>`:'';
   return`<div class="hero"><div><h1>Welcome aboard</h1><div class="mu">JR Sim Solutions · Flight Deck EFB</div></div><div class="clk"><div><span>UTC</span><b id="hu">${u}</b></div><div><span>Local</span><b id="hl">${l}</b></div></div></div>
@@ -1265,12 +1257,6 @@ function homeView(){const d=O&&O.data,[u,l]=clk();let fl;
 function bindHome(){HT=setInterval(()=>{if(sec!='home'||!$('#hu'))return clearInterval(HT);const[u,l]=clk();$('#hu').textContent=u;$('#hl').textContent=l},15000)}
 
 
-/* ---------- background ---------- */
-let bgUrl=null;
-async function paintBg(){let el=$('#bgl');if(!el){el=document.createElement('div');el.id='bgl';document.body.prepend(el)}
-  let b=null;try{b=await tx('readonly',o=>o.get('bg'))}catch(e){}if(bgUrl){URL.revokeObjectURL(bgUrl);bgUrl=null}
-  if(!b){el.style.backgroundImage='none';return}bgUrl=URL.createObjectURL(b);const a=ST.bgd;
-  const rg=getComputedStyle(document.documentElement).getPropertyValue('--bgrgb').trim()||'13,23,38';el.style.backgroundImage=`linear-gradient(rgba(${rg},${a}),rgba(${rg},${a})),url(${bgUrl})`}
 
 
 /* ---------- Hoppie ACARS + CPDLC ---------- */
@@ -1494,14 +1480,13 @@ function lockNow(){if(!ST.lock)return;locked=true;clearTimeout(lockT);if(sec!='h
   else{$('#lkgo').onclick=()=>tryIt($('#lkp').value);$('#lkp').onkeydown=e=>{if(e.key=='Enter')$('#lkgo').click()}}
   setTimeout(()=>$('#lku2').focus(),50)}
 
-function setTheme(k){ST.theme=k;saveS();document.documentElement.dataset.theme=k;paintBg()}
+function setTheme(k){ST.theme=k;saveS();document.documentElement.dataset.theme=k}
 function setStream(on){ST.stream=!!on;saveS();document.body.classList.toggle('stream',ST.stream);const b=$('#strm');if(b){b.classList.toggle('rec',ST.stream);b.textContent=ST.stream?t('STREAMER ON'):t('Streamer')}const c=$('#stm');if(c)c.checked=ST.stream;alog('app','Streamer mode '+(ST.stream?'on':'off'))}
 $('#strm').onclick=()=>setStream(!ST.stream);$('#lockb').onclick=lockNow;lockBtn();document.body.classList.toggle('stream',!!ST.stream);if(ST.stream){$('#strm').classList.add('rec');$('#strm').textContent=t('STREAMER ON')}
-paintBg();$('#brand').onclick=()=>tab('home');$('#rfo').onclick=refreshOfp;$('#set').onclick=()=>tab('set');
+tx('readwrite',o=>o.delete('bg')).catch(()=>{});$('#brand').onclick=()=>tab('home');$('#rfo').onclick=refreshOfp;$('#set').onclick=()=>tab('set');
 render();
 if(ST.lang!='en')xl(document.body);
 if(ST.lock)lockNow();
 </script>
 </body>
 </html>
-
