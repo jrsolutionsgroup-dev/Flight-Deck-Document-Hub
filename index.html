@@ -1,6 +1,6 @@
 <!--
   ==============================================================================
-  Flight Deck Document Hub (Version 0.9.36)
+  Flight Deck Document Hub (Version 0.9.41)
   Copyright (c) 2026 JR Solutions Group / JR Sim Solutions. All rights reserved.
 
   Legal Owner:         JR Solutions Group (Owner: Jeroen R.)
@@ -165,6 +165,15 @@ html.lk body>*:not(#lock){filter:blur(18px)}html.lk body{overflow:hidden}
 .lbc{padding:0;overflow-x:auto;margin-top:12px}.lbc .lbt{min-width:1000px;margin:0}.lbt thead th{background:var(--p2)}.lbt tr.l1:hover td,.lbt tr.l1:hover+tr.l2 td{background:var(--hov)}.lbt tr.l1 td{border-bottom:0;padding-bottom:3px}.lbt tr.l1:not(:has(+tr.l2)) td{border-bottom:1px solid var(--row);padding-bottom:7px}.lbt tr.l2 td{color:var(--mu);font-size:12px;padding:0 8px 7px;border-bottom:1px solid var(--row)}
 .hb{display:grid;grid-template-columns:120px 1fr 90px;gap:8px;align-items:center;padding:3px 0;font-size:13px}.hl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ht{height:12px;background:var(--p2);border-radius:6px;overflow:hidden}.ht i{display:block;height:100%;background:var(--bl);border-radius:6px}.hv{text-align:right;color:var(--mu);font-variant-numeric:tabular-nums}
 .mc{display:flex;gap:6px;align-items:flex-end;height:170px;padding-top:18px}.mcc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}.mcc i{display:block;width:70%;background:var(--am);border-radius:4px 4px 0 0;min-height:2px}.mcc .mv{font-size:10px;color:var(--mu);margin-bottom:2px}.mcc .ml{font-size:11px;color:var(--mu);margin-top:4px}
+.calc .sb input,.calc .sb select{width:100%}.calc .sb{gap:8px}.calc .wc h3 small{font-weight:400}
+.cin{width:100%;font:700 24px ui-monospace,Consolas,monospace;text-align:right;padding:10px 12px;background:var(--bg);border:1px solid var(--ln);border-radius:var(--r);color:var(--tx)}
+.cprev{width:100%;text-align:right;min-height:22px;color:var(--mu);font:600 15px ui-monospace,Consolas,monospace}
+.ckp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}.ckp button{height:54px;font-size:21px;font-weight:700;border-radius:10px;border:1px solid var(--ln);background:var(--p2);color:inherit;cursor:pointer;touch-action:manipulation}
+.ckp button:active{background:var(--on)}.ckp .op{color:var(--am)}.ckp .eq{grid-column:1/-1;background:var(--am);color:#1a1200;border-color:var(--am)}.ckp .fn{font-size:15px;color:var(--mu)}
+.chist{width:100%;max-height:260px;overflow:auto;display:grid;gap:4px}.chist div{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;background:var(--p2);border-radius:var(--r);cursor:pointer;font:13px ui-monospace,Consolas,monospace}.chist div b{color:var(--am)}
+.cres{width:100%;display:grid;gap:6px}.crr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:var(--p2);border-radius:var(--r);padding:7px 12px}.crr span{color:var(--mu);font-size:12px}.crr b{font:700 15px ui-monospace,Consolas,monospace;color:var(--am);text-align:right}.crr.big b{font-size:22px}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.c2 label{min-width:0}
+.tzr{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 12px;background:var(--p2);border-radius:var(--r)}.tzr b{font:700 15px ui-monospace,Consolas,monospace;color:var(--am)}.tzr small{color:var(--mu)}
 footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);background:var(--p1);border-top:1px solid var(--ln)}
 @media(max-width:800px){#app{flex-direction:column}aside{width:100%;max-height:38vh}.split{grid-template-columns:1fr}main{padding:16px}.brand small,.sim{display:none}textarea{height:300px}}
 @media print{header,aside,footer,.head .btn{display:none}body{background:#fff}}
@@ -173,11 +182,11 @@ footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);ba
 <body>
 <header>
   <div class="brand" id="brand" style="cursor:pointer">JR Sim Solutions <small>Flight Deck EFB</small></div>
-  <nav><button data-sec="home">Home</button><button data-sec="cl">Checklists</button><button data-sec="doc">Documentation</button><button data-sec="ofp">OFP</button><button data-sec="wx">Weather</button><button data-sec="ch">Charts</button><button data-sec="notif">Notifications</button><button data-sec="acars">ACARS</button><button data-sec="logbook">Logbook</button><button data-sec="gsx">GSX</button><button data-sec="pad">Scratchpad</button></nav>
+  <nav><button data-sec="home">Home</button><button data-sec="cl">Checklists</button><button data-sec="doc">Documentation</button><button data-sec="ofp">OFP</button><button data-sec="wx">Weather</button><button data-sec="ch">Charts</button><button data-sec="notif">Notifications</button><button data-sec="acars">ACARS</button><button data-sec="logbook">Logbook</button><button data-sec="gsx">GSX</button><button data-sec="pad">Scratchpad</button><button data-sec="calc">Calculator</button></nav>
   <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="lockb" hidden title="Lock">🔒</button><button class="btn" id="strm" title="Streamer mode: hide private data">Streamer</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
 </header>
 <div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
-<footer>By: JR Sim Solutions // Version 0.9.36</footer>
+<footer>By: JR Sim Solutions // Version 0.9.41</footer>
 <input type="file" id="file" hidden>
 <script>
 /* ---------- seed checklists (Markdown format, same as the editor) ---------- */
@@ -1637,6 +1646,39 @@ Your SimBrief flight plan¦Je SimBrief-vluchtplan¦Dein SimBrief-Flugplan¦Votre
 METAR, ATIS, TAF and NOTAMs¦METAR, ATIS, TAF en NOTAMs¦METAR, ATIS, TAF und NOTAMs¦METAR, ATIS, TAF et NOTAM¦METAR, ATIS, TAF y NOTAM¦METAR, ATIS, TAF e NOTAMs
 Chartfox, Navigraph and Lido¦Chartfox, Navigraph en Lido¦Chartfox, Navigraph und Lido¦Chartfox, Navigraph et Lido¦Chartfox, Navigraph y Lido¦Chartfox, Navigraph e Lido
 Ground services remote¦Grondservice-afstandsbediening¦GSX-Fernbedienung¦Télécommande des services au sol¦Control remoto de servicios en tierra¦Controle remoto dos serviços de solo
+Calculator¦Rekenmachine¦Rechner¦Calculatrice¦Calculadora¦Calculadora
+Calculator and aviation conversions¦Rekenmachine en luchtvaartomrekeningen¦Rechner und Luftfahrt-Umrechnungen¦Calculatrice et conversions aéronautiques¦Calculadora y conversiones aeronáuticas¦Calculadora e conversões aeronáuticas
+Conversions¦Omrekenen¦Umrechnungen¦Conversions¦Conversiones¦Conversões
+Flight tools¦Vliegtools¦Flug-Tools¦Outils de vol¦Herramientas de vuelo¦Ferramentas de voo
+Time zones¦Tijdzones¦Zeitzonen¦Fuseaux horaires¦Zonas horarias¦Fusos horários
+Normal calculations and aviation tools. Type a value in any field; the other fields update right away.¦Normale berekeningen en luchtvaarttools. Typ een waarde in een veld; de andere velden passen zich direct aan.¦Normale Berechnungen und Luftfahrt-Tools. Gib in ein Feld einen Wert ein; die anderen Felder passen sich sofort an.¦Calculs normaux et outils aéronautiques. Saisissez une valeur dans un champ ; les autres champs se mettent à jour immédiatement.¦Cálculos normales y herramientas aeronáuticas. Escribe un valor en cualquier campo; los demás se actualizan al instante.¦Cálculos normais e ferramentas aeronáuticas. Digite um valor em qualquer campo; os outros são atualizados na hora.
+History¦Geschiedenis¦Verlauf¦Historique¦Historial¦Histórico
+Weight¦Gewicht¦Gewicht¦Masse¦Peso¦Peso
+Speed¦Snelheid¦Geschwindigkeit¦Vitesse¦Velocidad¦Velocidade
+Vertical speed¦Verticale snelheid¦Vertikalgeschwindigkeit¦Vitesse verticale¦Velocidad vertical¦Velocidade vertical
+Pressure¦Druk¦Druck¦Pression¦Presión¦Pressão
+Temperature¦Temperatuur¦Temperatur¦Température¦Temperatura¦Temperatura
+Fuel volume and mass¦Brandstofvolume en -massa¦Kraftstoffvolumen und -masse¦Volume et masse de carburant¦Volumen y masa de combustible¦Volume e massa de combustível
+Density (kg/L, Jet A-1 ≈ 0.80)¦Dichtheid (kg/L, Jet A-1 ≈ 0,80)¦Dichte (kg/L, Jet A-1 ≈ 0,80)¦Densité (kg/L, Jet A-1 ≈ 0,80)¦Densidad (kg/L, Jet A-1 ≈ 0,80)¦Densidade (kg/L, Jet A-1 ≈ 0,80)
+Transition level¦Transitieniveau¦Übergangsfläche¦Niveau de transition¦Nivel de transición¦Nível de transição
+Transition altitude (ft)¦Transitiehoogte (ft)¦Übergangshöhe (ft)¦Altitude de transition (ft)¦Altitud de transición (ft)¦Altitude de transição (ft)
+QNH (hPa or inHg)¦QNH (hPa of inHg)¦QNH (hPa oder inHg)¦QNH (hPa ou inHg)¦QNH (hPa o inHg)¦QNH (hPa ou inHg)
+Minimum transition layer¦Minimale transitielaag¦Mindest-Übergangsschicht¦Couche de transition minimale¦Capa de transición mínima¦Camada de transição mínima
+Round to¦Afronden op¦Runden auf¦Arrondir à¦Redondear a¦Arredondar para
+Estimate only. Always use the transition level from the AIP, the ATIS or ATC.¦Alleen een schatting. Gebruik altijd het transitieniveau uit de AIP, de ATIS of van ATC.¦Nur eine Schätzung. Verwende immer die Übergangsfläche aus dem AIP, der ATIS oder von ATC.¦Estimation uniquement. Utilisez toujours le niveau de transition de l’AIP, de l’ATIS ou de l’ATC.¦Solo una estimación. Usa siempre el nivel de transición del AIP, del ATIS o de ATC.¦Apenas uma estimativa. Use sempre o nível de transição do AIP, do ATIS ou do ATC.
+Pressure and density altitude¦Druk- en dichtheidshoogte¦Druck- und Dichtehöhe¦Altitude-pression et altitude-densité¦Altitud de presión y de densidad¦Altitude-pressão e altitude-densidade
+Wind components¦Windcomponenten¦Windkomponenten¦Composantes du vent¦Componentes del viento¦Componentes do vento
+Headwind¦Tegenwind¦Gegenwind¦Vent de face¦Viento de cara¦Vento de proa
+Tailwind¦Rugwind¦Rückenwind¦Vent arrière¦Viento de cola¦Vento de cauda
+Crosswind¦Zijwind¦Seitenwind¦Vent traversier¦Viento cruzado¦Vento cruzado
+Descent planning¦Daalplanning¦Sinkflugplanung¦Planification de la descente¦Planificación del descenso¦Planejamento de descida
+Time, speed and distance¦Tijd, snelheid en afstand¦Zeit, Geschwindigkeit und Strecke¦Temps, vitesse et distance¦Tiempo, velocidad y distancia¦Tempo, velocidade e distância
+Fill in two fields; the third is calculated.¦Vul twee velden in; het derde wordt berekend.¦Fülle zwei Felder aus; das dritte wird berechnet.¦Remplissez deux champs ; le troisième est calculé.¦Rellena dos campos; el tercero se calcula.¦Preencha dois campos; o terceiro é calculado.
+Fuel burn¦Brandstofverbruik¦Kraftstoffverbrauch¦Consommation de carburant¦Consumo de combustible¦Consumo de combustível
+Time zone calculator¦Tijdzonecalculator¦Zeitzonenrechner¦Calculateur de fuseaux horaires¦Calculadora de zonas horarias¦Calculadora de fusos horários
+Now¦Nu¦Jetzt¦Maintenant¦Ahora¦Agora
+Add time zone¦Tijdzone toevoegen¦Zeitzone hinzufügen¦Ajouter un fuseau¦Añadir zona horaria¦Adicionar fuso
+Unknown time zone.¦Onbekende tijdzone.¦Unbekannte Zeitzone.¦Fuseau horaire inconnu.¦Zona horaria desconocida.¦Fuso horário desconhecido.
 Pen and keyboard notes¦Notities met pen en toetsenbord¦Notizen mit Stift und Tastatur¦Notes au stylet et au clavier¦Notas con lápiz y teclado¦Notas com caneta e teclado
 Language, network and backup¦Taal, netwerk en back-up¦Sprache, Netzwerk und Backup¦Langue, réseau et sauvegarde¦Idioma, red y copia de seguridad¦Idioma, rede e backup
 Skip this section? All open items will be marked as overridden.¦Deze sectie overslaan? Alle openstaande items worden als overschreven gemarkeerd.¦Diesen Abschnitt überspringen? Alle offenen Punkte werden als übersteuert markiert.¦Ignorer cette section ? Tous les points ouverts seront marqués comme contournés.¦¿Omitir esta sección? Todos los puntos abiertos se marcarán como omitidos.¦Pular esta seção? Todos os itens abertos serão marcados como ignorados.
@@ -1698,7 +1740,7 @@ const db=new Promise(r=>{const q=indexedDB.open('jrsim-hub',1);q.onupgradeneeded
 const tx=async(m,f)=>{const d=await db;return new Promise((res,rej)=>{const t=d.transaction('pdf',m),o=f(t.objectStore('pdf'));t.oncomplete=()=>res(o.result);t.onerror=()=>rej(t.error)})};
 
 /* ---------- state ---------- */
-let sec='home',sel=null,V={t:'home',id:null},url=null;const NT=['home','ofp','wx','set','ch','gsx','pad','acars','notif','logbook'];
+let sec='home',sel=null,V={t:'home',id:null},url=null;const NT=['home','ofp','wx','set','ch','gsx','pad','acars','notif','logbook','calc'];
 const get=id=>S.nodes.find(n=>n.id===id);
 const logoOf=n=>{for(let x=n,i=0;x&&i<12;x=get(x.parent),i++)if(x.logo)return{src:x.logo,own:x===n};return null};
 const lgi=n=>{const L=logoOf(n);return L?`<img class="lgi ${L.own?'':'inh'}" src="${L.src}" alt="">`:''};
@@ -2127,9 +2169,140 @@ function bindPad(){const cv=$('#pad'),cx=cv.getContext('2d'),KI='jrsim.pad.img',
   const up=()=>{if(down){down=0;keep()}};cv.onpointerup=up;cv.onpointercancel=up}
 
 
+
+/* ---------- Calculator & aviation tools ---------- */
+let CS={tab:'calc',hist:[],cv:{},f:{},tz:null};try{Object.assign(CS,JSON.parse(localStorage.getItem('jrsim.calc')||'{}'))}catch(e){}
+const saveCs=()=>{try{localStorage.setItem('jrsim.calc',JSON.stringify(CS))}catch(e){}};
+const LTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(e){return'UTC'}})();
+if(!Array.isArray(CS.tz))CS.tz=[...new Set(['UTC',LTZ,'Europe/London','America/New_York','Asia/Dubai','Asia/Singapore'])];
+const cn=v=>{v=String(v==null?'':v).trim().replace(',','.');return v===''?NaN:+v};
+const cr=v=>{if(!isFinite(v))return'';const a=Math.abs(v),d=a>=1000?1:a>=100?2:a>=1?3:a>=.01?4:6;return String(+v.toFixed(d))};
+const fi=v=>isFinite(v)?Math.round(v).toLocaleString('en-GB'):'–';
+const lin=(l,f)=>[l,v=>v*f,b=>b/f];
+const CU={
+  dist:['Distance',[lin('km',1000),lin('m',1),lin('ft',.3048),lin('NM (nmi)',1852),lin('mi (statute)',1609.344)]],
+  wt:['Weight',[lin('kg',1),lin('lbs',.45359237),lin('t (tonnes)',1000)]],
+  spd:['Speed',[lin('km/h',1/3.6),lin('m/s',1),lin('kts',1852/3600),lin('mph',.44704),lin('ft/min',.00508)]],
+  prs:['Pressure',[lin('hPa (mbar)',1),lin('inHg',33.8638866667),lin('mmHg',1.33322368),lin('psi',68.9475729)]],
+  tmp:['Temperature',[['°C',v=>v,b=>b],['°F',v=>(v-32)*5/9,b=>b*9/5+32],['K',v=>v-273.15,b=>b+273.15]]],
+  fuel:['Fuel volume and mass',[['L',v=>v,b=>b],['US gal',v=>v*3.785411784,b=>b/3.785411784],['Imp gal',v=>v*4.54609,b=>b/4.54609],['kg',(v,d)=>v/d,(b,d)=>b*d],['lbs',(v,d)=>v*.45359237/d,(b,d)=>b*d/.45359237]]]};
+/* safe expression parser: + - × ÷ ^ % ( ) sqrt sin cos tan (degrees) pi */
+function cEval(s){s=String(s).replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/,/g,'.').replace(/\s+/g,'').toLowerCase();let i=0;
+  const num=()=>{const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/);if(!m)throw 0;i+=m[0].length;return +m[0]};
+  const fac=()=>{if(s[i]=='+'){i++;return fac()}if(s[i]=='-'){i++;return -fac()}let v;
+    if(s[i]=='('){i++;v=add();if(s[i]!=')')throw 0;i++}
+    else{const f=s.slice(i).match(/^(sqrt|sin|cos|tan|pi)/);if(f){i+=f[0].length;if(f[0]=='pi')v=Math.PI;else{if(s[i]!='(')throw 0;i++;const a=add();if(s[i]!=')')throw 0;i++;v=f[0]=='sqrt'?Math.sqrt(a):Math[f[0]](a*Math.PI/180)}}else v=num()}
+    while(s[i]=='%'){i++;v/=100}if(s[i]=='^'){i++;v=Math.pow(v,fac())}return v};
+  const mul=()=>{let v=fac();while(s[i]=='*'||s[i]=='/'){const o=s[i++],r=fac();v=o=='*'?v*r:v/r}return v};
+  const add=()=>{let v=mul();while(s[i]=='+'||s[i]=='-'){const o=s[i++],r=mul();v=o=='+'?v+r:v-r}return v};
+  if(!s)throw 0;const v=add();if(i<s.length)throw 0;return v}
+const cRes=v=>isFinite(v)?String(+v.toPrecision(12)):'Error';
+/* small builders */
+const cIn=(id,l,ph)=>`<label>${l}<input id="${id}" data-f inputmode="decimal" autocomplete="off" ${ph!=null?`placeholder="${ph}"`:''}></label>`;
+const cSel=(id,l,opts)=>`<label>${l}<select id="${id}" data-f class="sel">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></label>`;
+const cRow=(id,l,big)=>`<div class="crr ${big?'big':''}"><span>${l}</span><b id="${id}">–</b></div>`;
+const cCard=(ti,body,wide)=>`<div class="wc"${wide?' style="grid-column:1/-1"':''}><h3><span>${ti}</span></h3><div class="sb">${body}</div></div>`;
+const isaT=pa=>pa<36089?15-.0019812*pa:-56.5;
+const qnhHpa=q=>q>0&&q<50?q*33.8638866667:q;
+const paOf=(alt,q)=>alt+(1013.25-qnhHpa(q))*27;
+function calcView(){const T=CS.tab,tabs=[['calc','Calculator'],['conv','Conversions'],['flight','Flight tools'],['tz','Time zones']];
+  let body='';
+  if(T=='calc')body=`<div class="sg">${cCard('Calculator',`<input id="cin" class="cin" autocomplete="off" inputmode="none" placeholder="0"><div class="cprev" id="cprev"></div>
+    <div class="ckp">${[['C','fn'],['⌫','fn'],['%','op'],['÷','op'],['7'],['8'],['9'],['×','op'],['4'],['5'],['6'],['−','op'],['1'],['2'],['3'],['+','op'],['('],['0'],['.'],[')'],['√','fn'],['x²','fn'],['^','op'],['±','fn'],['=','eq']].map(([k,c])=>`<button data-ck="${k}" class="${c||''}">${k}</button>`).join('')}</div>`)}
+    ${cCard('History',`<div class="chist" id="chist"></div><div class="hint" style="margin:0">sqrt( ) · sin( ) cos( ) tan( ) in degrees · pi · ^ · %</div>`)}</div>`;
+  if(T=='conv')body=`<div class="sg">${Object.entries(CU).map(([id,[ti,us]])=>cCard(ti,(id=='fuel'?cIn('fden','Density (kg/L, Jet A-1 ≈ 0.80)','0.80'):'')+us.map((u,i)=>`<label>${u[0]}<input data-cv="${id}" data-i="${i}" inputmode="decimal" autocomplete="off"></label>`).join(''))).join('')}</div>`;
+  if(T=='flight')body=`<div class="sg">
+    ${cCard('Transition level',`<div class="c2">${cIn('tl_ta','Transition altitude (ft)','5000')}${cIn('tl_q','QNH (hPa or inHg)','1013')}</div><div class="c2">${cSel('tl_l','Minimum transition layer',[[1000,'1000 ft'],[500,'500 ft'],[1500,'1500 ft'],[2000,'2000 ft']])}${cSel('tl_s','Round to',[[5,'FL × 5'],[10,'FL × 10']])}</div>
+      <div class="cres">${cRow('tl_o','Transition level',1)}${cRow('tl_pa','TA as pressure altitude')}${cRow('tl_ly','Transition layer')}</div><div class="hint" style="margin:0">Estimate only. Always use the transition level from the AIP, the ATIS or ATC.</div>`)}
+    ${cCard('Pressure and density altitude',`<div class="c2">${cIn('da_e','Elevation / altitude (ft)','0')}${cIn('da_q','QNH (hPa or inHg)','1013')}</div>${cIn('da_t','OAT (°C)','15')}
+      <div class="cres">${cRow('da_pa','Pressure altitude')}${cRow('da_isa','ISA temperature')}${cRow('da_dev','ISA deviation')}${cRow('da_o','Density altitude',1)}</div>`)}
+    ${cCard('Wind components',`<div class="c2">${cIn('wc_r','Runway (e.g. 27 or 274)','27')}${cIn('wc_d','Wind direction (°)','300')}</div><div class="c2">${cIn('wc_s','Wind speed (kt)','15')}${cIn('wc_g','Gust (kt, optional)','')}</div>
+      <div class="cres">${cRow('wc_h','Headwind')}${cRow('wc_x','Crosswind')}${cRow('wc_gh','Gust: headwind / crosswind')}</div>`)}
+    ${cCard('Descent planning',`<div class="c2">${cIn('ds_c','Current altitude (ft)','35000')}${cIn('ds_t','Target altitude (ft)','3000')}</div><div class="c2">${cIn('ds_g','Ground speed (kt)','420')}${cIn('ds_a','Descent angle (°)','3')}</div>
+      <div class="cres">${cRow('ds_d','Distance needed',1)}${cRow('ds_r','3:1 rule')}${cRow('ds_v','Rate of descent')}${cRow('ds_m','Time')}</div>`)}
+    ${cCard('CAS → TAS and Mach',`<div class="c2">${cIn('ts_c','CAS / IAS (kt)','280')}${cIn('ts_p','Pressure altitude (ft)','30000')}</div>${cIn('ts_t','OAT (°C, empty = ISA)','')}
+      <div class="cres">${cRow('ts_o','TAS',1)}${cRow('ts_m','Mach')}${cRow('ts_i','Temperature used')}</div>`)}
+    ${cCard('Mach → TAS',`<div class="c2">${cIn('mt_m','Mach','0.78')}${cIn('mt_t','OAT (°C)','-56.5')}</div><div class="cres">${cRow('mt_o','TAS',1)}${cRow('mt_a','Speed of sound')}</div>`)}
+    ${cCard('Time, speed and distance',`<div class="hint" style="margin:0">Fill in two fields; the third is calculated.</div><div class="c2">${cIn('tsd_d','Distance (NM)','')}${cIn('tsd_g','Ground speed (kt)','')}</div>${cIn('tsd_t','Time (h:mm or minutes)','')}
+      <div class="cres">${cRow('tsd_o','Result',1)}</div>`)}
+    ${cCard('Fuel burn',`<div class="c2">${cIn('fb_f','Fuel flow (per hour)','2400')}${cIn('fb_t','Time (h:mm or minutes)','1:30')}</div>${cIn('fb_o2','Fuel on board (optional)','')}
+      <div class="cres">${cRow('fb_o','Fuel needed',1)}${cRow('fb_e','Endurance with fuel on board')}</div>`)}
+  </div>`;
+  if(T=='tz')body=`<div class="sg">${cCard('Time zone calculator',`<div class="c2"><label>Date<input type="date" id="tz_d"></label><label>Time<input type="time" id="tz_t"></label></div>
+      <label>Time zone<input id="tz_f" list="tzl" autocomplete="off"></label><div class="bar2" style="margin:0"><button class="btn" id="tz_now">Now</button><button class="btn" id="tz_utc">UTC</button><button class="btn" id="tz_loc">Local</button></div>
+      <div class="cres" id="tz_o"></div>
+      <div class="c2" style="align-items:end"><label>Add time zone<input id="tz_a" list="tzl" autocomplete="off" placeholder="Europe/Paris"></label><button class="btn pri" id="tz_add">Add</button></div>
+      <datalist id="tzl">${tzList().map(z=>`<option value="${z}">`).join('')}</datalist>`,1)}</div>`;
+  return`<div class="calc"><h1>Calculator</h1><div class="mu">Normal calculations and aviation tools. Type a value in any field; the other fields update right away.</div>
+  <div class="srcbar">${tabs.map(([k,n])=>`<button class="btn srcb ${T==k?'on':''}" data-ct="${k}">${n}</button>`).join('')}</div>${body}</div>`}
+function tzList(){try{return['UTC',...Intl.supportedValuesOf('timeZone')]}catch(e){return['UTC','Europe/London','Europe/Amsterdam','Europe/Paris','Europe/Berlin','Europe/Madrid','Europe/Lisbon','Europe/Istanbul','Europe/Moscow','Asia/Dubai','Asia/Kolkata','Asia/Bangkok','Asia/Singapore','Asia/Hong_Kong','Asia/Shanghai','Asia/Tokyo','Australia/Sydney','Pacific/Auckland','Pacific/Honolulu','America/Anchorage','America/Los_Angeles','America/Denver','America/Chicago','America/New_York','America/Sao_Paulo','Africa/Johannesburg','Africa/Cairo']}}
+const tzOk=z=>{try{new Intl.DateTimeFormat('en-GB',{timeZone:z});return true}catch(e){return false}};
+const tzOff=(z,ms)=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(ms)),g=k=>+p.find(x=>x.type==k).value;
+  return Date.UTC(g('year'),g('month')-1,g('day'),g('hour')%24,g('minute'),g('second'))-Math.floor(ms/1000)*1000};
+const tzUtc=(z,y,mo,d,h,mi)=>{const g=Date.UTC(y,mo-1,d,h,mi),o=tzOff(z,g);let u=g-o;const o2=tzOff(z,u);if(o2!==o)u=g-o2;return u};
+const tzFmt=(z,ms)=>new Intl.DateTimeFormat('en-GB',{timeZone:z,weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ms));
+const tzOs=o=>{const m=Math.round(o/60000),s=m<0?'−':'+',a=Math.abs(m);return'UTC'+s+p2(Math.floor(a/60))+':'+p2(a%60)};
+const hm=v=>{v=String(v||'').trim();const m=v.match(/^(\d+):(\d{1,2})$/);if(m)return +m[1]+ +m[2]/60;const n=cn(v);return isNaN(n)?NaN:n/60};
+const fhm=h=>isFinite(h)&&h>=0?Math.floor(h)+':'+p2(Math.round((h%1)*60)%60):'–';
+function calcFlight(){const g=id=>{const e=$('#'+id);return e?cn(e.value):NaN},gv=id=>($('#'+id)||{}).value||'',put=(id,v)=>{const e=$('#'+id);if(e)e.textContent=v===''||v==null?'–':v};
+  // transition level
+  {const ta=g('tl_ta'),q=g('tl_q'),l=+gv('tl_l')||1000,st=+gv('tl_s')||5;if(isFinite(ta)&&isFinite(q)&&q>0){const pa=paOf(ta,q),fl=Math.ceil((pa+l)/(st*100))*st;put('tl_o','FL'+String(fl).padStart(3,'0'));put('tl_pa',fi(pa)+' ft');put('tl_ly',fi(fl*100-pa)+' ft')}else['tl_o','tl_pa','tl_ly'].forEach(i=>put(i,''))}
+  // pressure & density altitude
+  {const e=g('da_e'),q=g('da_q'),o=g('da_t');if(isFinite(e)&&isFinite(q)&&q>0){const pa=paOf(e,q),it=isaT(pa);put('da_pa',fi(pa)+' ft');put('da_isa',cr(it)+' °C');if(isFinite(o)){put('da_dev',(o-it>=0?'+':'')+cr(o-it)+' °C');put('da_o',fi(pa+118.8*(o-it))+' ft')}else{put('da_dev','');put('da_o','')}}else['da_pa','da_isa','da_dev','da_o'].forEach(i=>put(i,''))}
+  // wind components
+  {let r=cn((gv('wc_r').match(/\d+/)||[''])[0]);const d=g('wc_d'),s=g('wc_s'),gu=g('wc_g');if(r<=36)r*=10;
+    const comp=v=>{const a=(d-r)*Math.PI/180,h=v*Math.cos(a),x=v*Math.sin(a);return[h,x]},hs=h=>Math.abs(Math.round(h))+' kt '+(h>=0?'HEAD':'TAIL'),xs=x=>Math.abs(Math.round(x))+' kt '+(Math.round(x)==0?'':x>0?'R':'L');
+    if(isFinite(r)&&isFinite(d)&&isFinite(s)){const[h,x]=comp(s);put('wc_h',hs(h));put('wc_x',xs(x));if(isFinite(gu)){const[gh,gx]=comp(gu);put('wc_gh',hs(gh)+' / '+xs(gx))}else put('wc_gh','')}else['wc_h','wc_x','wc_gh'].forEach(i=>put(i,''))}
+  // descent
+  {const c=g('ds_c'),tg=g('ds_t'),gs=g('ds_g'),an=isFinite(g('ds_a'))?g('ds_a'):3,dz=c-tg,tn=Math.tan(an*Math.PI/180);
+    if(isFinite(dz)&&dz>0&&tn>0){const d=dz/(tn*6076.12);put('ds_d',cr(d)+' NM');put('ds_r',cr(dz/1000*3)+' NM');if(isFinite(gs)&&gs>0){put('ds_v',fi(gs*6076.12/60*tn)+' ft/min');put('ds_m',fhm(d/gs))}else{put('ds_v','');put('ds_m','')}}else['ds_d','ds_r','ds_v','ds_m'].forEach(i=>put(i,''))}
+  // CAS -> TAS
+  {const c=g('ts_c'),pa=g('ts_p'),ot=g('ts_t');if(isFinite(c)&&c>0&&isFinite(pa)){const T=isFinite(ot)?ot:isaT(pa),P=pa<36089?1013.25*Math.pow(1-6.87559e-6*pa,5.25588):226.32*Math.exp(-(pa-36089)/20806),qc=1013.25*(Math.pow(1+.2*Math.pow(c/661.4786,2),3.5)-1),M=Math.sqrt(5*(Math.pow(qc/P+1,2/7)-1));
+      put('ts_o',fi(M*38.967854*Math.sqrt(T+273.15))+' kt');put('ts_m','M '+M.toFixed(3));put('ts_i',cr(T)+' °C'+(isFinite(ot)?'':' (ISA)'))}else['ts_o','ts_m','ts_i'].forEach(i=>put(i,''))}
+  // Mach -> TAS
+  {const m=g('mt_m'),ot=g('mt_t');if(isFinite(m)&&isFinite(ot)&&ot>-273){const a=38.967854*Math.sqrt(ot+273.15);put('mt_o',fi(m*a)+' kt');put('mt_a',fi(a)+' kt')}else['mt_o','mt_a'].forEach(i=>put(i,''))}
+  // time speed distance
+  {const d=g('tsd_d'),gs=g('tsd_g'),tm=hm(gv('tsd_t'));let o='';if(isFinite(d)&&isFinite(gs)&&gs>0)o=t('Time')+': '+fhm(d/gs)+' h';else if(isFinite(gs)&&isFinite(tm))o=t('Distance')+': '+cr(gs*tm)+' NM';else if(isFinite(d)&&isFinite(tm)&&tm>0)o=t('Ground speed')+': '+fi(d/tm)+' kt';put('tsd_o',o)}
+  // fuel burn
+  {const f=g('fb_f'),tm=hm(gv('fb_t')),fob=g('fb_o2');put('fb_o',isFinite(f)&&isFinite(tm)?fi(f*tm):'');put('fb_e',isFinite(f)&&f>0&&isFinite(fob)?fhm(fob/f)+' h':'')}}
+function tzPaint(){const o=$('#tz_o');if(!o)return;const d=$('#tz_d').value,tm=$('#tz_t').value,z=$('#tz_f').value.trim()||LTZ;
+  if(!d||!tm||!tzOk(z)){o.innerHTML=`<div class="mu">${esc(tzOk(z)?'':t('Unknown time zone.'))}</div>`;return}
+  const[y,mo,da]=d.split('-').map(Number),[h,mi]=tm.split(':').map(Number),u=tzUtc(z,y,mo,da,h,mi);
+  o.innerHTML=CS.tz.map((x,i)=>`<div class="tzr"><div><b>${esc(tzFmt(x,u))}</b><br><small>${esc(x==LTZ?x+' (local)':x)} · ${tzOs(tzOff(x,u))}</small></div><span></span><button class="mini" data-tzx="${i}">✕</button></div>`).join('');
+  o.querySelectorAll('[data-tzx]').forEach(b=>b.onclick=()=>{CS.tz.splice(+b.dataset.tzx,1);saveCs();tzPaint()})}
+function bindCalc(){
+  document.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{CS.tab=b.dataset.ct;saveCs();$('#main').innerHTML=calcView();bindCalc()});
+  if(CS.tab=='calc'){const ci=$('#cin'),pv=$('#cprev');ci.value=CS.expr||'';
+    const prev=()=>{CS.expr=ci.value;saveCs();try{pv.textContent=/[+\-×÷*\/^%(]|sqrt|sin|cos|tan|pi/i.test(ci.value)?'= '+cRes(cEval(ci.value)):''}catch(e){pv.textContent=''}};
+    const hist=()=>{$('#chist').innerHTML=CS.hist.length?CS.hist.map((x,i)=>`<div data-ch="${i}"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join(''):'<span class="mu">–</span>';
+      document.querySelectorAll('[data-ch]').forEach(e=>e.onclick=()=>{ci.value+=CS.hist[+e.dataset.ch][1];prev()})};
+    const eq=()=>{try{const r=cRes(cEval(ci.value));if(r!='Error'){CS.hist.unshift([ci.value,r]);CS.hist=CS.hist.slice(0,20)}ci.value=r=='Error'?ci.value:r;pv.textContent=r=='Error'?'Error':''}catch(e){pv.textContent='Error'}CS.expr=ci.value;saveCs();hist()};
+    const lastNum=()=>{const m=ci.value.match(/(\d+\.?\d*|\.\d+)$/);return m};
+    document.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const k=b.dataset.ck;
+      if(k=='=')return eq();if(k=='C')ci.value='';else if(k=='⌫')ci.value=ci.value.slice(0,-1);
+      else if(k=='√')ci.value+='sqrt(';else if(k=='x²')ci.value+='^2';
+      else if(k=='±'){const m=lastNum();if(m){const s=ci.value.slice(0,m.index);ci.value=/-$/.test(s)&&!/[\d)]-$/.test(s)?s.slice(0,-1)+m[0]:s+'(-'+m[0]+')'}else ci.value+='-'}
+      else ci.value+=k;prev()});
+    ci.oninput=prev;ci.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();eq()}if(e.key=='Escape'){ci.value='';prev()}};ci.removeAttribute('inputmode');if(matchMedia('(pointer:coarse)').matches)ci.setAttribute('inputmode','none');
+    prev();hist()}
+  if(CS.tab=='conv'){const den=()=>{const d=cn(($('#fden')||{}).value);return d>0?d:.8};
+    if($('#fden')){$('#fden').value=CS.f.fden||'';$('#fden').oninput=e=>{CS.f.fden=e.target.value;saveCs();const l=CS.cv.fuel;if(l)run('fuel',l[0],l[1])}}
+    const run=(id,i,val)=>{const us=CU[id][1],v=cn(val),b=isFinite(v)?us[i][1](v,den()):NaN;
+      document.querySelectorAll(`[data-cv="${id}"]`).forEach(e=>{const j=+e.dataset.i;if(j!==i)e.value=isFinite(b)?cr(us[j][2](b,den())):''})};
+    document.querySelectorAll('[data-cv]').forEach(e=>{e.oninput=()=>{const id=e.dataset.cv,i=+e.dataset.i;CS.cv[id]=[i,e.value];saveCs();run(id,i,e.value)}});
+    Object.entries(CS.cv).forEach(([id,[i,v]])=>{const e=document.querySelector(`[data-cv="${id}"][data-i="${i}"]`);if(e&&CU[id]){e.value=v;run(id,i,v)}})}
+  if(CS.tab=='flight'){document.querySelectorAll('[data-f]').forEach(e=>{if(CS.f[e.id]!==undefined)e.value=CS.f[e.id];else if(e.tagName=='INPUT'&&e.placeholder)e.value=e.placeholder;
+      e.oninput=e.onchange=()=>{CS.f[e.id]=e.value;saveCs();calcFlight()}});calcFlight()}
+  if(CS.tab=='tz'){const now=()=>{const z=$('#tz_f').value.trim();const n=Date.now(),zz=tzOk(z)?z:LTZ,p=new Intl.DateTimeFormat('en-CA',{timeZone:zz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(n)),g=k=>p.find(x=>x.type==k).value;
+      $('#tz_d').value=g('year')+'-'+g('month')+'-'+g('day');$('#tz_t').value=g('hour')+':'+g('minute');tzPaint()};
+    $('#tz_f').value=CS.tzf||LTZ;['#tz_d','#tz_t','#tz_f'].forEach(i=>$(i).oninput=()=>{if(i=='#tz_f'){CS.tzf=$('#tz_f').value;saveCs()}tzPaint()});
+    $('#tz_now').onclick=now;$('#tz_utc').onclick=()=>{$('#tz_f').value='UTC';CS.tzf='UTC';saveCs();now()};$('#tz_loc').onclick=()=>{$('#tz_f').value=LTZ;CS.tzf=LTZ;saveCs();now()};
+    $('#tz_add').onclick=()=>{const z=$('#tz_a').value.trim();if(!tzOk(z))return alert(t('Unknown time zone.'));if(!CS.tz.includes(z))CS.tz.push(z);saveCs();$('#tz_a').value='';tzPaint()};
+    now()}}
+
 /* ---------- Home ---------- */
 let HT=0;
-const TILES=[['cl','☑','Checklists','Normal and special procedures'],['doc','▤','Documentation','FCOM, SOP, QRH and more'],['ofp','✈','OFP','Your SimBrief flight plan'],['wx','☁','Weather','METAR, ATIS, TAF and NOTAMs'],['ch','⌖','Charts','Chartfox, Navigraph and Lido'],['logbook','📖','Logbook','Your flown flights'],['notif','🔔','Notifications','vPilot messages, SELCAL and contact me'],['acars','✉','ACARS','Hoppie telex and CPDLC'],['gsx','⛽','GSX','Ground services remote'],['pad','✎','Scratchpad','Pen and keyboard notes'],['set','⚙','Settings','Language, network and backup']];
+const TILES=[['cl','☑','Checklists','Normal and special procedures'],['doc','▤','Documentation','FCOM, SOP, QRH and more'],['ofp','✈','OFP','Your SimBrief flight plan'],['wx','☁','Weather','METAR, ATIS, TAF and NOTAMs'],['ch','⌖','Charts','Chartfox, Navigraph and Lido'],['logbook','📖','Logbook','Your flown flights'],['notif','🔔','Notifications','vPilot messages, SELCAL and contact me'],['acars','✉','ACARS','Hoppie telex and CPDLC'],['gsx','⛽','GSX','Ground services remote'],['pad','✎','Scratchpad','Pen and keyboard notes'],['calc','±','Calculator','Calculator and aviation conversions'],['set','⚙','Settings','Language, network and backup']];
 const clk=()=>{const d=new Date(),f=(o)=>d.toLocaleTimeString('en-GB',o);return[f({timeZone:'UTC',hour:'2-digit',minute:'2-digit'}),f({hour:'2-digit',minute:'2-digit'})]};
 function homeView(){const d=O&&O.data,[u,l]=clk();let fl;
   if(d){const g=d.general||{},o=d.origin||{},de=d.destination||{},a=d.aircraft||{},e=+((d.times||{}).est_time_enroute||0),un=d.params&&d.params.units&&/^K/i.test(d.params.units)?'KG':'LBS';
@@ -2313,7 +2486,6 @@ async function pushOff(){const c=ST.nf;try{const reg=await navigator.serviceWork
 /* keep the subscription alive: ntfy drops web push subscriptions that are not refreshed */
 if(ST.nf.push&&pushOK()){if(Notification.permission!=='granted'){ST.nf.push=false;saveS()}else if(Date.now()-(ST.nf.pushAt||0)>12*3600e3)setTimeout(()=>pushOn().catch(e=>nfLog('push refresh: '+e.message)),2000);else navigator.serviceWorker.register(SWF).catch(()=>{})}
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.efb=='notif')tab('notif')});
-if(!ST.nf.topic){ST.nf.topic=rndTopic();saveS()}
 setInterval(()=>nfPoll(),5000);setTimeout(()=>nfPoll(),800);setTimeout(nfBadge,0);alog('app','Started ('+location.protocol+'//'+(location.host||'file')+')');
 
 /* ---------- render ---------- */
@@ -2332,6 +2504,7 @@ async function render(){
   if(sec=='acars'){$('#main').innerHTML=acView();bindAc();return}
   if(sec=='gsx'){$('#main').innerHTML=gsxView();bindGsx();return}
   if(sec=='pad'){$('#main').innerHTML=padView();bindPad();return}
+  if(sec=='calc'){$('#main').innerHTML=calcView();bindCalc();return}
   if(sec=='wx'){wxRender();return}
   if(sec=='ofp'){$('#main').innerHTML=ofpView();bindOfp();return}
   const n=get(sel);
