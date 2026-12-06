@@ -26,7 +26,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JR Sim Solutions – Flight Deck EFB</title>
 <style>
-:root{--bg:#0d1726;--p1:#132035;--p2:#1a2b45;--ln:#27395a;--tx:#dbe5f3;--mu:#8497b4;--am:#f2b134;--gr:#46d39a;--bl:#5aa9ff;--rd:#ff6b5e;--r:6px}
+:root{--bg:#0d1726;--p1:#132035;--p2:#1a2b45;--ln:#27395a;--tx:#dbe5f3;--mu:#8497b4;--am:#f2b134;--gr:#46d39a;--bl:#5aa9ff;--rd:#ff6b5e;--r:6px;--or:#ff9a3c;--bd:#27395a;--row:#1b2c47;--hov:#17294a;--sel:#16294a;--okbg:#123b34;--dot:#3a5075;--on:#26406b;--spbg:#3a2a12;--spx:#ffb35e;--bgrgb:13,23,38;color-scheme:dark}
+:root[data-theme=black]{--bg:#000;--p1:#0b0b0b;--p2:#151515;--ln:#2a2a2a;--tx:#ececec;--mu:#8c8c8c;--bd:#2a2a2a;--row:#1a1a1a;--hov:#171717;--sel:#1c1c1c;--okbg:#06241b;--dot:#4a4a4a;--on:#242424;--spbg:#2b1c08;--bgrgb:0,0,0}
+:root[data-theme=light]{--bg:#eef2f7;--p1:#ffffff;--p2:#e7edf5;--ln:#cdd7e4;--tx:#15202e;--mu:#58687c;--am:#c27c00;--gr:#12895b;--bl:#1565c0;--rd:#d63a2b;--or:#e07b00;--bd:#cdd7e4;--row:#e3e9f1;--hov:#eef3fa;--sel:#dfe9f8;--okbg:#d9f3e8;--dot:#9aa9bd;--on:#d3e2fa;--spbg:#ffe8c9;--spx:#8a4b00;--bgrgb:238,242,247;color-scheme:light}
+:root[data-theme=light] .btn.grn{color:#fff}:root[data-theme=light] .btn.pri{color:#fff}:root[data-theme=light] .unit{color:#fff}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--tx);font:14px/1.45 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -45,7 +48,7 @@ aside{width:290px;flex:none;background:var(--p1);border-right:1px solid var(--ln
 .btn:focus-visible,.ti:focus-visible,.row:focus-visible{outline:2px solid var(--bl);outline-offset:1px}
 #tree{overflow:auto;padding:6px 0;flex:1}
 .ti{padding:6px 10px;cursor:pointer;display:flex;gap:7px;align-items:center;border-left:3px solid transparent}
-.ti:hover{background:var(--p2)}.ti.sel{background:#16294a}.ti.on{border-color:var(--am);background:var(--p2)}
+.ti:hover{background:var(--p2)}.ti.sel{background:var(--sel)}.ti.on{border-color:var(--am);background:var(--p2)}
 .ti .ic{color:var(--am);width:12px;flex:none;text-align:center}.ti.f .ic{color:var(--mu)}
 main{flex:1;overflow:auto;padding:22px 28px}
 h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:0}
@@ -59,17 +62,17 @@ h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:0}
 .secs{columns:2 340px;column-gap:16px}
 .sec{break-inside:avoid;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);margin:0 0 16px;overflow:hidden}
 .sec h3{margin:0;padding:7px 12px;background:var(--p2);font-size:13px;letter-spacing:.4px;display:flex;justify-content:space-between;border-bottom:1px solid var(--ln)}
-.sec.ok h3{background:#123b34;color:var(--gr)}
-.row{display:flex;align-items:baseline;gap:8px;padding:6px 12px;cursor:pointer;font-family:ui-monospace,Consolas,"SF Mono",monospace;font-size:13px;border-bottom:1px solid #1b2c47;user-select:none}
-.row:last-child{border:0}.row:hover{background:#17294a}
+.sec.ok h3{background:var(--okbg);color:var(--gr)}
+.row{display:flex;align-items:baseline;gap:8px;padding:6px 12px;cursor:pointer;font-family:ui-monospace,Consolas,"SF Mono",monospace;font-size:13px;border-bottom:1px solid var(--row);user-select:none}
+.row:last-child{border:0}.row:hover{background:var(--hov)}
 .row.sub{padding-left:34px;font-style:italic}
 .box{width:16px;height:16px;border:2px solid var(--mu);border-radius:3px;flex:none;align-self:center;display:grid;place-items:center}
 .row.d .box{background:var(--gr);border-color:var(--gr)}.row.d .box:after{content:"";width:4px;height:8px;border:solid #06251a;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.dots{flex:1;border-bottom:2px dotted #3a5075;transform:translateY(-3px);min-width:10px}
+.dots{flex:1;border-bottom:2px dotted var(--dot);transform:translateY(-3px);min-width:10px}
 .row .b{color:var(--am);font-weight:700;text-align:right}
 .row.d .a,.row.d .dots{opacity:.45}.row.d .b{color:var(--gr)}
-.note{padding:5px 12px;color:var(--bl);font-size:12px;text-align:center;border-bottom:1px solid #1b2c47}
-.done{background:#123b34;border:1px solid var(--gr);color:var(--gr);padding:10px 14px;border-radius:var(--r);margin-bottom:14px;font-weight:600}
+.note{padding:5px 12px;color:var(--bl);font-size:12px;text-align:center;border-bottom:1px solid var(--row)}
+.done{background:var(--okbg);border:1px solid var(--gr);color:var(--gr);padding:10px 14px;border-radius:var(--r);margin-bottom:14px;font-weight:600}
 iframe{width:100%;height:calc(100vh - 210px);border:1px solid var(--ln);border-radius:var(--r);background:#fff}
 .ed .bar2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .ed input,.ed select,.ed textarea{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px}
@@ -85,22 +88,22 @@ a.btn{text-decoration:none;color:inherit;display:inline-block}
 .pt input{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:5px 8px}
 .pdfc{display:flex;flex-direction:column;gap:12px;background:#0a111c;padding:10px;border:1px solid var(--ln);border-radius:var(--r);overflow-x:auto}
 .pg{margin:0 auto;background:#fff;box-shadow:0 2px 10px #0008;flex:none}.pg canvas{display:block}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 16px}.chips .btn{border:2px solid var(--ln);user-select:none}.chips .btn.g{border-color:var(--gr)}.chips .btn.o{border-color:#ff9a3c}.chips .btn.on{background:#26406b;font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 16px}.chips .btn{border:2px solid var(--ln);user-select:none}.chips .btn.g{border-color:var(--gr)}.chips .btn.o{border-color:#ff9a3c}.chips .btn.on{background:var(--on);font-weight:700}
 .btn.grn{background:var(--gr);color:#04241a;border-color:var(--gr);font-weight:700}.btn.grn:disabled{opacity:.6;cursor:wait}.chips small{color:var(--mu);margin-left:6px}
 .wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-bottom:14px}
 .wc{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
 .wc h3{margin:0;padding:7px 12px;background:var(--p2);font-size:13px;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--ln)}
 .wc h3 small{color:var(--mu);font-weight:400}
 .wc pre{margin:0;padding:12px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,Consolas,monospace}
-.wc .mt{padding:10px 12px;border-bottom:1px solid #1b2c47}.wc .mt:last-child{border:0}.wc .mt b{color:var(--am);font:600 12px ui-monospace,Consolas,monospace}.wc .mt pre{padding:6px 0 0}
+.wc .mt{padding:10px 12px;border-bottom:1px solid var(--row)}.wc .mt:last-child{border:0}.wc .mt b{color:var(--am);font:600 12px ui-monospace,Consolas,monospace}.wc .mt pre{padding:6px 0 0}
 .wn{max-height:60vh;overflow:auto}.wf{padding:8px 12px;border-bottom:1px solid var(--ln)}.wf input{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px}
 .unit{margin-left:auto;background:var(--rd);color:#fff;font-weight:700;padding:6px 18px;border-radius:var(--r);min-width:64px;text-align:center;letter-spacing:.5px}
 .kp{display:grid;gap:12px;margin-top:12px}.kp.c6{grid-template-columns:repeat(6,1fr)}.kp.c7{grid-template-columns:repeat(7,1fr)}.kp .card b{font-size:15px;overflow-wrap:anywhere}
 @media(max-width:1100px){.kp.c6,.kp.c7{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.kp.c6,.kp.c7{grid-template-columns:repeat(2,1fr)}}
-.sec.sp{border:2px solid #ff9a3c}.sec.sp h3{background:#3a2a12;color:#ffb35e}.sec.sp.ok h3{background:#123b34;color:var(--gr)}
+.sec.sp{border:2px solid #ff9a3c}.sec.sp h3{background:var(--spbg);color:var(--spx)}.sec.sp.ok h3{background:var(--okbg);color:var(--gr)}
 .tabs{display:flex;gap:6px;margin:0 0 14px}.tb2{background:var(--p2);border:1px solid var(--ln);border-radius:var(--r);padding:7px 16px;cursor:pointer;color:var(--mu);font-weight:600}
-.tb2.on{color:var(--tx);border-color:var(--am)}.tb2.sp.on{border-color:#ff9a3c;color:#ffb35e}
-.tr{display:flex;gap:6px;padding:5px 12px;font:12px ui-monospace,Consolas,monospace;border-bottom:1px solid #1b2c47;overflow-x:auto}.tr span{flex:1 0 34px;text-align:center}.tr span:first-child{flex:0 0 76px;text-align:left;color:var(--mu)}
+.tb2.on{color:var(--tx);border-color:var(--am)}.tb2.sp.on{border-color:#ff9a3c;color:var(--spx)}
+.tr{display:flex;gap:6px;padding:5px 12px;font:12px ui-monospace,Consolas,monospace;border-bottom:1px solid var(--row);overflow-x:auto}.tr span{flex:1 0 34px;text-align:center}.tr span:first-child{flex:0 0 76px;text-align:left;color:var(--mu)}
 .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:16px}.sb{padding:12px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.sb label{display:flex;flex-direction:column;gap:5px;color:var(--mu);font-size:12px;width:100%}
 .sb input,.sb select,.sel{background:var(--bg);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px;color:var(--tx);font-size:14px}
 #set.on{border-color:var(--am);color:var(--am)}
@@ -115,7 +118,7 @@ nav{overflow-x:auto}nav button{white-space:nowrap}
 .padt{width:100%;min-height:180px;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:10px;font:14px/1.5 "Segoe UI",system-ui,sans-serif;resize:vertical}
 .lgbox{width:64px;height:64px;border:2px dashed var(--ln);border-radius:var(--r);background:var(--p1);color:var(--mu);cursor:pointer;display:grid;place-items:center;padding:4px;font-size:12px;flex:none}.lgbox:hover{border-color:var(--am)}.lgbox.has{border-style:solid}.lgbox img{max-width:100%;max-height:100%;object-fit:contain}.fh{display:flex;align-items:center;gap:14px}.inh{opacity:.5}
 .srcbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 6px;padding:8px;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r)}
-.srcb.on{background:#26406b;border-color:var(--am)}.srcb.ext{border:2px solid #ff9a3c;text-decoration:none;color:inherit}.srcb.ext:hover{border-color:#ffb766}
+.srcb.on{background:var(--on);border-color:var(--am)}.srcb.ext{border:2px solid #ff9a3c;text-decoration:none;color:inherit}.srcb.ext:hover{border-color:#ffb766}
 .sel{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px;color:var(--tx)}
 nav{flex:1;min-width:0}nav button{padding:0 12px}#rfo,#set{white-space:nowrap;flex:none}header{gap:12px}
 @media(max-width:1500px){.brand small{display:none}}@media(max-width:1250px){.sim{display:none}}
@@ -123,14 +126,14 @@ nav{flex:1;min-width:0}nav button{padding:0 12px}#rfo,#set{white-space:nowrap;fl
 .spb{background:#ff9a3c;color:#2a1700;font-size:10px;font-weight:800;padding:1px 6px;border-radius:9px;letter-spacing:.5px}
 .ti[data-id],.card[data-id]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ghost{position:fixed;z-index:999;pointer-events:none;background:var(--am);color:#1a1200;font-weight:600;padding:5px 12px;border-radius:var(--r);box-shadow:0 4px 14px #0009;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.dragging{cursor:grabbing}.ti.drop,.card.drop{outline:2px dashed var(--gr);outline-offset:-2px;background:#123b34}#tree.drop{outline:2px dashed var(--gr);outline-offset:-2px}
+body.dragging{cursor:grabbing}.ti.drop,.card.drop{outline:2px dashed var(--gr);outline-offset:-2px;background:var(--okbg)}#tree.drop{outline:2px dashed var(--gr);outline-offset:-2px}
 .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--ln)}.hero h1{font-size:28px}
 .clk{display:flex;gap:10px}.clk div{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:8px 16px;text-align:center;min-width:96px}.clk span{display:block;font-size:11px;color:var(--mu);letter-spacing:1px}.clk b{font:700 24px ui-monospace,Consolas,monospace;color:var(--am)}
 .hgrid{display:grid;grid-template-columns:3fr 2fr;gap:14px}@media(max-width:900px){.hgrid{grid-template-columns:1fr}}
 .hc{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px}.hh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .hroute{font:700 34px ui-monospace,Consolas,monospace;letter-spacing:2px;margin-bottom:14px}.hroute i{color:var(--am);font-style:normal}
 .hg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hi{background:var(--p2);border-radius:var(--r);padding:8px 12px}.hi span{display:block;font-size:11px;color:var(--mu)}.hi b{font-size:15px}
-.hrec{display:flex;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid #1b2c47;cursor:pointer}.hrec:first-of-type{border:0}.hrec:hover{background:var(--p2)}.hrec span{flex:1}.hrec small{color:var(--mu);max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hrec b{color:var(--gr);min-width:40px;text-align:right}
+.hrec{display:flex;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid var(--row);cursor:pointer}.hrec:first-of-type{border:0}.hrec:hover{background:var(--p2)}.hrec span{flex:1}.hrec small{color:var(--mu);max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hrec b{color:var(--gr);min-width:40px;text-align:right}
 .tile{padding:18px}.tile:hover{border-color:var(--am)}.tile b{font-size:16px}.ti-i{color:var(--am);display:inline-block;width:24px}
 #bgl{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center;pointer-events:none}
 .acg{display:grid;grid-template-columns:minmax(300px,2fr) 3fr;gap:14px;margin-top:10px}@media(max-width:900px){.acg{grid-template-columns:1fr}}
@@ -140,19 +143,29 @@ body.dragging{cursor:grabbing}.ti.drop,.card.drop{outline:2px dashed var(--gr);o
 .bdg{background:var(--rd);color:#fff;font-size:10px;font-weight:700;border-radius:9px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 .nfr{display:flex;align-items:center;gap:8px;margin-top:8px}.nfr label{flex:1}
 .fct{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}.fct th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);padding:6px 8px;border-bottom:1px solid var(--bd)}.fct td{padding:6px 8px;border-bottom:1px solid var(--bd)}.fct .n{text-align:right}.fct .fi{font-weight:700}
-.fct tr.fsel td{background:rgba(255,160,40,.12)}.fin{min-width:110px;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;background:rgba(255,255,255,.04);cursor:pointer;font-weight:700}.fsel .fin{border-color:var(--or);box-shadow:0 0 0 2px rgba(255,160,40,.3)}
+.fct tr.fsel td{background:rgba(255,160,40,.12)}.fin{min-width:110px;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--p2);cursor:pointer;font-weight:700}.fsel .fin{border-color:var(--or);box-shadow:0 0 0 2px rgba(255,160,40,.3)}
 .d.ok{color:var(--gr)}.d.warn{color:var(--or)}.d.bad{color:var(--rd)}
-.np{position:fixed;right:12px;bottom:12px;width:min(340px,94vw);background:#0d1726;border:1px solid var(--or);border-radius:14px;padding:12px;box-shadow:0 10px 40px rgba(0,0,0,.6);z-index:50}.np[hidden]{display:none}@media(min-width:900px){#fcw.open{margin-right:364px}}
+.np{position:fixed;right:12px;bottom:12px;width:min(340px,94vw);background:var(--bg);border:1px solid var(--or);border-radius:14px;padding:12px;box-shadow:0 10px 40px rgba(0,0,0,.6);z-index:50}.np[hidden]{display:none}@media(min-width:900px){#fcw.open{margin-right:364px}}
 .nph{display:flex;align-items:center;gap:10px;margin-bottom:8px}.nph .npv{flex:1;text-align:right;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
-.npg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.npg button,.npn button{height:58px;font-size:24px;font-weight:700;border-radius:10px;border:1px solid var(--bd);background:#16253b;color:inherit;cursor:pointer}.npg button:active,.npn button:active{background:var(--or);color:#000}
+.npg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.npg button,.npn button{height:58px;font-size:24px;font-weight:700;border-radius:10px;border:1px solid var(--bd);background:var(--p2);color:inherit;cursor:pointer}.npg button:active,.npn button:active{background:var(--or);color:#000}
 .npn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.npn button{height:46px;font-size:16px}
 body.stream .sens{filter:blur(9px);user-select:none;pointer-events:none}
 #strm{white-space:nowrap;flex:none}#strm.rec{background:var(--rd);border-color:var(--rd);color:#fff;font-weight:700}
 .ogr{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}@media(max-width:1000px){.ogr{grid-template-columns:1fr}}
 .og{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:12px 14px}.og h4{margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--am)}
-.og .kp.ka{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.og .card{background:transparent;padding:8px 10px}
-.lbw{overflow-x:auto;margin-top:12px}.lbt{width:100%;border-collapse:collapse;font-size:13px;min-width:1000px}.lbt th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);padding:6px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}.lbt td{padding:7px 8px;border-bottom:1px solid var(--ln);vertical-align:top}.lbt .ft{cursor:pointer;white-space:nowrap}.lbt .ft.sg{color:var(--mu);font-style:italic}.lbt .tm{white-space:nowrap}
+.kp.ka{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.og .kp.ka{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.og .card{background:transparent;padding:8px 10px}
+.lbw{overflow-x:auto;margin-top:12px}.lbt{width:100%;border-collapse:collapse;font-size:13px;min-width:1000px}.lbt th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);padding:6px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}.lbt td{padding:7px 8px;border-bottom:1px solid var(--ln);vertical-align:top}.lbt .lft{cursor:pointer;white-space:nowrap}.lbt .lft.sg{color:var(--mu);font-style:italic}.lbt .tm{white-space:nowrap}
 .lbf{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:10px}.lbf label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu)}
+#lkpw input,#lku,#lkm,#lka,#gsxu{width:100%!important}.patb{position:relative;width:240px;height:240px;margin:8px auto;touch-action:none;user-select:none}.patb svg{position:absolute;inset:0;pointer-events:none}.patb b{position:absolute;width:40px;height:40px;border-radius:50%;border:2px solid var(--ln);background:var(--p2)}.patb b.on{border-color:var(--am);background:var(--am)}
+#lock{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(var(--bgrgb),.4);-webkit-backdrop-filter:blur(22px) saturate(1.1);backdrop-filter:blur(22px) saturate(1.1)}#lock[hidden]{display:none}
+.lkc{width:min(360px,92vw);background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.45);text-align:center}.lkb{font-size:22px;font-weight:700}.lkc input{width:100%;margin:5px 0;padding:10px 12px;background:var(--p2);border:1px solid var(--ln);border-radius:var(--r)}.lke{color:var(--rd);min-height:20px;margin-top:8px;font-size:13px}
+.shake{animation:shk .35s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+html.lk body>*:not(#lock){filter:blur(18px)}html.lk body{overflow:hidden}
+.lbf9{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin-top:10px}.lbf9 label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu);min-width:0}.lbf9 input,.lbf9 textarea{width:100%;padding:7px 9px;background:var(--p2);border:1px solid var(--ln);border-radius:var(--r);color:var(--tx)}.lbf9 textarea{resize:vertical;min-height:34px;height:34px}.lbf9 .lbrm{grid-column:4/span 6}
+@media(max-width:1100px){.lbf9{grid-template-columns:repeat(4,minmax(0,1fr))}.lbf9 .lbrm{grid-column:1/-1}}@media(max-width:600px){.lbf9{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lbc{padding:0;overflow-x:auto;margin-top:12px}.lbc .lbt{min-width:1000px;margin:0}.lbt thead th{background:var(--p2)}.lbt tr.l1:hover td,.lbt tr.l1:hover+tr.l2 td{background:var(--hov)}.lbt tr.l1 td{border-bottom:0;padding-bottom:3px}.lbt tr.l1:not(:has(+tr.l2)) td{border-bottom:1px solid var(--row);padding-bottom:7px}.lbt tr.l2 td{color:var(--mu);font-size:12px;padding:0 8px 7px;border-bottom:1px solid var(--row)}
+.hb{display:grid;grid-template-columns:120px 1fr 90px;gap:8px;align-items:center;padding:3px 0;font-size:13px}.hl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ht{height:12px;background:var(--p2);border-radius:6px;overflow:hidden}.ht i{display:block;height:100%;background:var(--bl);border-radius:6px}.hv{text-align:right;color:var(--mu);font-variant-numeric:tabular-nums}
+.mc{display:flex;gap:6px;align-items:flex-end;height:170px;padding-top:18px}.mcc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}.mcc i{display:block;width:70%;background:var(--am);border-radius:4px 4px 0 0;min-height:2px}.mcc .mv{font-size:10px;color:var(--mu);margin-bottom:2px}.mcc .ml{font-size:11px;color:var(--mu);margin-top:4px}
 footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);background:var(--p1);border-top:1px solid var(--ln)}
 @media(max-width:800px){#app{flex-direction:column}aside{width:100%;max-height:38vh}.split{grid-template-columns:1fr}main{padding:16px}.brand small,.sim{display:none}textarea{height:300px}}
 @media print{header,aside,footer,.head .btn{display:none}body{background:#fff}}
@@ -162,10 +175,10 @@ footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);ba
 <header>
   <div class="brand" id="brand" style="cursor:pointer">JR Sim Solutions <small>Flight Deck EFB</small></div>
   <nav><button data-sec="home">Home</button><button data-sec="cl">Checklists</button><button data-sec="doc">Documentation</button><button data-sec="ofp">OFP</button><button data-sec="wx">Weather</button><button data-sec="ch">Charts</button><button data-sec="notif">Notifications</button><button data-sec="acars">ACARS</button><button data-sec="logbook">Logbook</button><button data-sec="gsx">GSX</button><button data-sec="pad">Scratchpad</button></nav>
-  <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="strm" title="Streamer mode: hide private data">Streamer</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
+  <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="lockb" hidden title="Lock">🔒</button><button class="btn" id="strm" title="Streamer mode: hide private data">Streamer</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
 </header>
 <div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
-<footer>By: JR Sim Solutions // Version 0.8.0</footer>
+<footer>By: JR Sim Solutions // Version 0.9.35</footer>
 <input type="file" id="file" hidden>
 <script>
 /* ---------- seed checklists (Markdown format, same as the editor) ---------- */
@@ -430,6 +443,7 @@ const uid=()=>Math.random().toString(36).slice(2,10),slug=x=>x.toLowerCase().rep
 const title=md=>(md.match(/^#\s+(.*)/m)||[,'Untitled checklist'])[1].trim(),sname=md=>title(md).replace(/\s*Normal Checklist$/i,'');
 let ST={lang:'en',net:'vatsim'};try{Object.assign(ST,JSON.parse(localStorage.getItem('jrsim.set')))}catch(e){}
 ST.ch=Object.assign({chartfox:'https://chartfox.org/{ICAO}',navweb:'https://charts.navigraph.com/airport/{ICAO}',lido:''},ST.ch);ST.gsx=ST.gsx||'';ST.hop=Object.assign({code:'',call:'',auto:false},ST.hop);ST.nf=Object.assign({topic:'',server:'https://ntfy.sh',on:true,vol:0.8},ST.nf);ST.nf.types=Object.assign({contactme:1,pm:1,selcal:1},ST.nf.types);ST.nf.snd=Object.assign({contactme:'alarm',pm:'ping',selcal:'chime'},ST.nf.snd);ST.bgd=ST.bgd===undefined?0.6:ST.bgd;ST.penOnly=!!ST.penOnly;ST.src=ST.src||'chartfox';
+document.documentElement.dataset.theme=ST.theme||'dark';if(ST.lock)document.documentElement.classList.add('lk');
 if(true){ST.ch.chartfox='https://chartfox.org/';ST.ch.lido='https://planner.flightsimulator.com/landing.html';ST.ch.navweb='https://charts.navigraph.com/flights/current';ST.chv=2;try{localStorage.setItem('jrsim.set',JSON.stringify(ST))}catch(e){}}
 const normU=v=>{v=(v||'').trim();return v&&!/^https?:\/\//i.test(v)?'http://'+v:v};
 const saveS=()=>{try{localStorage.setItem('jrsim.set',JSON.stringify(ST))}catch(e){}};
@@ -565,6 +579,62 @@ SimBrief (OFP) · {0} unavailable¦SimBrief (OFP) · {0} niet beschikbaar¦SimBr
 Reset everything? All checklists, folders, uploaded PDFs and settings will be deleted.¦Alles resetten? Alle checklists, mappen, geüploade PDF's en instellingen worden verwijderd.¦Alles zurücksetzen? Alle Checklisten, Ordner, hochgeladenen PDFs und Einstellungen werden gelöscht.¦Tout réinitialiser ? Toutes les checklists, dossiers, PDF téléversés et paramètres seront supprimés.¦¿Restablecer todo? Se eliminarán todas las listas, carpetas, PDF subidos y ajustes.¦Redefinir tudo? Todas as checklists, pastas, PDFs carregados e configurações serão excluídos.
 Backup restored.¦Back-up hersteld.¦Backup wiederhergestellt.¦Sauvegarde restaurée.¦Copia restaurada.¦Backup restaurado.
 Invalid backup file.¦Ongeldig back-upbestand.¦Ungültige Backup-Datei.¦Fichier de sauvegarde invalide.¦Archivo de copia no válido.¦Arquivo de backup inválido.
+Data visualization¦Datavisualisatie¦Datenvisualisierung¦Visualisation des données¦Visualización de datos¦Visualização de dados
+Statistics of your logged flights: airlines, aircraft, airports and more.¦Statistieken van je gelogde vluchten: airlines, vliegtuigen, luchthavens en meer.¦Statistiken deiner erfassten Flüge: Airlines, Flugzeuge, Flughäfen und mehr.¦Statistiques de vos vols : compagnies, avions, aéroports et plus.¦Estadísticas de tus vuelos: aerolíneas, aeronaves, aeropuertos y más.¦Estatísticas dos seus voos: companhias, aeronaves, aeroportos e mais.
+Hours¦Uren¦Stunden¦Heures¦Horas¦Horas
+Add some flights to see your statistics.¦Voeg vluchten toe om je statistieken te zien.¦Füge Flüge hinzu, um deine Statistiken zu sehen.¦Ajoutez des vols pour voir vos statistiques.¦Añade vuelos para ver tus estadísticas.¦Adicione voos para ver suas estatísticas.
+Total time¦Totale tijd¦Gesamtzeit¦Temps total¦Tiempo total¦Tempo total
+Total distance¦Totale afstand¦Gesamtstrecke¦Distance totale¦Distancia total¦Distância total
+Average flight¦Gemiddelde vlucht¦Durchschnittlicher Flug¦Vol moyen¦Vuelo medio¦Voo médio
+Longest flight¦Langste vlucht¦Längster Flug¦Vol le plus long¦Vuelo más largo¦Voo mais longo
+Airlines¦Airlines¦Airlines¦Compagnies¦Aerolíneas¦Companhias
+Aircraft types¦Vliegtuigtypes¦Flugzeugtypen¦Types d’avion¦Tipos de aeronave¦Tipos de aeronave
+Airports¦Luchthavens¦Flughäfen¦Aéroports¦Aeropuertos¦Aeroportos
+Per month (last 12 months)¦Per maand (laatste 12 maanden)¦Pro Monat (letzte 12 Monate)¦Par mois (12 derniers mois)¦Por mes (últimos 12 meses)¦Por mês (últimos 12 meses)
+By airline¦Per airline¦Nach Airline¦Par compagnie¦Por aerolínea¦Por companhia
+By aircraft type¦Per vliegtuigtype¦Nach Flugzeugtyp¦Par type d’avion¦Por tipo de aeronave¦Por tipo de aeronave
+Top airports (departures and arrivals)¦Top luchthavens (vertrek en aankomst)¦Top-Flughäfen (Abflüge und Ankünfte)¦Principaux aéroports (départs et arrivées)¦Principales aeropuertos (salidas y llegadas)¦Principais aeroportos (partidas e chegadas)
+Top registrations¦Top registraties¦Top-Kennzeichen¦Principales immatriculations¦Principales matrículas¦Principais matrículas
+Top routes¦Top routes¦Top-Strecken¦Principales routes¦Principales rutas¦Principais rotas
+Top departure airports¦Top vertrekluchthavens¦Top-Abflughäfen¦Principaux aéroports de départ¦Principales aeropuertos de salida¦Principais aeroportos de partida
+GSX remote port¦GSX-remote-poort¦GSX-Remote-Port¦Port GSX distant¦Puerto remoto de GSX¦Porta remota do GSX
+Address used: {0}¦Gebruikt adres: {0}¦Verwendete Adresse: {0}¦Adresse utilisée : {0}¦Dirección usada: {0}¦Endereço usado: {0}
+Enter the port of your GSX remote page, for example 8744.¦Voer de poort van je GSX-remotepagina in, bijvoorbeeld 8744.¦Gib den Port deiner GSX-Remote-Seite ein, z. B. 8744.¦Saisissez le port de votre page GSX distante, par exemple 8744.¦Introduce el puerto de tu página remota de GSX, por ejemplo 8744.¦Digite a porta da sua página remota do GSX, por exemplo 8744.
+Appearance¦Weergave¦Darstellung¦Apparence¦Apariencia¦Aparência
+Theme¦Thema¦Design¦Thème¦Tema¦Tema
+Dark¦Donker¦Dunkel¦Sombre¦Oscuro¦Escuro
+Light¦Licht¦Hell¦Clair¦Claro¦Claro
+Black¦Zwart¦Schwarz¦Noir¦Negro¦Preto
+Login¦Inloggen¦Anmeldung¦Connexion¦Inicio de sesión¦Login
+Username¦Gebruikersnaam¦Benutzername¦Nom d’utilisateur¦Usuario¦Usuário
+Password¦Wachtwoord¦Passwort¦Mot de passe¦Contraseña¦Senha
+Confirm password¦Bevestig wachtwoord¦Passwort bestätigen¦Confirmer le mot de passe¦Confirmar contraseña¦Confirmar senha
+Pattern¦Patroon¦Muster¦Schéma¦Patrón¦Padrão
+Login method¦Inlogmethode¦Anmeldemethode¦Méthode de connexion¦Método de acceso¦Método de login
+Auto-lock¦Automatisch vergrendelen¦Automatisch sperren¦Verrouillage auto¦Bloqueo automático¦Bloqueio automático
+Never¦Nooit¦Nie¦Jamais¦Nunca¦Nunca
+1 minute¦1 minuut¦1 Minute¦1 minute¦1 minuto¦1 minuto
+5 minutes¦5 minuten¦5 Minuten¦5 minutes¦5 minutos¦5 minutos
+15 minutes¦15 minuten¦15 Minuten¦15 minutes¦15 minutos¦15 minutos
+30 minutes¦30 minuten¦30 Minuten¦30 minutes¦30 minutos¦30 minutos
+Save login¦Login opslaan¦Anmeldung speichern¦Enregistrer¦Guardar acceso¦Salvar login
+Lock now¦Nu vergrendelen¦Jetzt sperren¦Verrouiller¦Bloquear ahora¦Bloquear agora
+Remove login¦Login verwijderen¦Anmeldung entfernen¦Supprimer la connexion¦Quitar acceso¦Remover login
+Remove the login?¦De login verwijderen?¦Die Anmeldung entfernen?¦Supprimer la connexion ?¦¿Quitar el acceso?¦Remover o login?
+Draw a pattern (min. 4 dots)¦Teken een patroon (min. 4 punten)¦Zeichne ein Muster (mind. 4 Punkte)¦Dessinez un schéma (min. 4 points)¦Dibuja un patrón (mín. 4 puntos)¦Desenhe um padrão (mín. 4 pontos)
+Draw it again to confirm¦Teken het opnieuw ter bevestiging¦Zur Bestätigung erneut zeichnen¦Redessinez pour confirmer¦Dibújalo de nuevo para confirmar¦Desenhe novamente para confirmar
+Pattern set ✓¦Patroon ingesteld ✓¦Muster festgelegt ✓¦Schéma défini ✓¦Patrón definido ✓¦Padrão definido ✓
+Pattern does not match¦Patroon komt niet overeen¦Muster stimmt nicht überein¦Le schéma ne correspond pas¦El patrón no coincide¦O padrão não coincide
+Pattern too short (min. 4 dots)¦Patroon te kort (min. 4 punten)¦Muster zu kurz (mind. 4 Punkte)¦Schéma trop court (min. 4 points)¦Patrón demasiado corto (mín. 4 puntos)¦Padrão muito curto (mín. 4 pontos)
+Enter a username.¦Voer een gebruikersnaam in.¦Gib einen Benutzernamen ein.¦Saisissez un nom d’utilisateur.¦Introduce un usuario.¦Digite um usuário.
+Password too short (min. 4 characters)¦Wachtwoord te kort (min. 4 tekens)¦Passwort zu kurz (mind. 4 Zeichen)¦Mot de passe trop court (min. 4 caractères)¦Contraseña demasiado corta (mín. 4 caracteres)¦Senha muito curta (mín. 4 caracteres)
+Passwords do not match¦Wachtwoorden komen niet overeen¦Passwörter stimmen nicht überein¦Les mots de passe ne correspondent pas¦Las contraseñas no coinciden¦As senhas não coincidem
+Login saved ✓¦Login opgeslagen ✓¦Anmeldung gespeichert ✓¦Connexion enregistrée ✓¦Acceso guardado ✓¦Login salvo ✓
+This lock keeps casual users away from your EFB. It is not encryption: your data stays in this browser.¦Deze vergrendeling houdt toevallige gebruikers weg van je EFB. Het is geen versleuteling: je gegevens blijven in deze browser.¦Diese Sperre hält Gelegenheitsnutzer von deinem EFB fern. Sie ist keine Verschlüsselung: Deine Daten bleiben in diesem Browser.¦Ce verrouillage éloigne les curieux de votre EFB. Ce n’est pas du chiffrement : vos données restent dans ce navigateur.¦Este bloqueo mantiene alejados a los curiosos de tu EFB. No es cifrado: tus datos permanecen en este navegador.¦Este bloqueio afasta curiosos do seu EFB. Não é criptografia: seus dados ficam neste navegador.
+Locked¦Vergrendeld¦Gesperrt¦Verrouillé¦Bloqueado¦Bloqueado
+Unlock¦Ontgrendelen¦Entsperren¦Déverrouiller¦Desbloquear¦Desbloquear
+Wrong username or password¦Onjuiste gebruikersnaam of wachtwoord¦Falscher Benutzername oder falsches Passwort¦Nom d’utilisateur ou mot de passe incorrect¦Usuario o contraseña incorrectos¦Usuário ou senha incorretos
+Wrong username or pattern¦Onjuiste gebruikersnaam of patroon¦Falscher Benutzername oder falsches Muster¦Nom d’utilisateur ou schéma incorrect¦Usuario o patrón incorrectos¦Usuário ou padrão incorretos
 GSX opens in a new tab: your browser does not allow showing an http page inside this https page.¦GSX opent in een nieuw tabblad: je browser staat niet toe dat een http-pagina binnen deze https-pagina wordt getoond.¦GSX öffnet sich in einem neuen Tab: Dein Browser erlaubt keine http-Seite innerhalb dieser https-Seite.¦GSX s’ouvre dans un nouvel onglet : votre navigateur n’autorise pas l’affichage d’une page http dans cette page https.¦GSX se abre en una pestaña nueva: tu navegador no permite mostrar una página http dentro de esta página https.¦O GSX abre em uma nova aba: seu navegador não permite exibir uma página http dentro desta página https.
 Logbook¦Logboek¦Logbuch¦Carnet de vol¦Libro de vuelos¦Diário de bordo
 Your flown flights¦Je gevlogen vluchten¦Deine geflogenen Flüge¦Vos vols effectués¦Tus vuelos realizados¦Seus voos realizados
@@ -893,7 +963,7 @@ function bindOfp(){const d=O.data;
     $('#dtx').onclick=()=>dl(nm+'.txt',T(),'text/plain;charset=utf-8');
     $('#dpf').onclick=async()=>{try{await ofpPdf(T(),nm)}catch(x){alert(t('PDF export failed: {0}',x.message))}};
     $('#dht').onclick=()=>dl(nm+'.html','<!doctype html><meta charset="utf-8"><title>'+nm+'</title><style>body{font:13px/1.35 ui-monospace,Consolas,monospace;padding:16px}</style>'+h,'text/html;charset=utf-8')}
-  if(d&&d.text&&$('#ofr'))$('#ofr').srcdoc='<style>body{margin:0;padding:16px;background:#0d1726;color:#dbe5f3;font:13px/1.35 ui-monospace,Consolas,monospace}pre{margin:0}</style>'+d.text.plan_html;
+  if(d&&d.text&&$('#ofr')){const cs=getComputedStyle(document.body);$('#ofr').srcdoc='<style>body{margin:0;padding:16px;background:'+cs.backgroundColor+';color:'+cs.color+';font:13px/1.35 ui-monospace,Consolas,monospace}pre{margin:0}</style>'+d.text.plan_html}
   const go=async()=>{const id=(O.id||'').trim();if(!id){$('#omsg').style.color='var(--rd)';$('#omsg').textContent=t('Enter your SimBrief ID in Settings first.');return}$('#omsg').textContent=t('Fetching…');
     try{await loadOfp(id);$('#main').innerHTML=ofpView();bindOfp()}
     catch(x){$('#main').innerHTML=ofpView(t('Fetch failed: {0}. Check your ID and that you have generated an OFP.',x.message)+' '+(O.data?t('Your last saved OFP remains visible.'):''),1);bindOfp()}};
@@ -950,20 +1020,37 @@ const toMs=(d,t)=>d&&t?Date.parse(d+'T'+t+':00Z'):null;
 let LBE=null;
 function lbFromOfp(){const d=O.data;if(!d)return null;const g=d.general||{},tm=d.times||{},n=k=>+tm[k]>0?+tm[k]*1000:null;
   return{id:null,fn:(g.icao_airline||'')+(g.flight_number||''),cs:(d.atc&&d.atc.callsign)||g.callsign||'',ac:(d.aircraft||{}).icaocode||'',reg:(d.aircraft||{}).reg||'',from:(d.origin||{}).icao_code||'',to:(d.destination||{}).icao_code||'',t1:n('sched_out')||n('est_out'),t2:n('sched_in')||n('est_in'),ft:null,dist:g.route_distance!==undefined&&g.route_distance!==''?Math.round(+g.route_distance):'',rem:''}}
-function lbView(){const L=[...LB].sort((a,b)=>(b.t1||0)-(a.t1||0)),tot=L.reduce((x,e)=>x+(lbFt(e)||0),0),dist=L.reduce((x,e)=>x+(+e.dist||0),0);
-  const F=LBE,f=F?`<div class="hc" style="margin-top:12px"><h2 style="margin:0">${F.id?'Edit flight':'Add flight'}</h2><div class="lbf">
+let LBT='log',LBM='n';
+function lbForm(F){return`<div class="hc" style="margin-top:12px"><h2 style="margin:0 0 4px">${F.id?'Edit flight':'Add flight'}</h2><div class="lbf9">
    <label>Flight Number<input id="lf_fn" value="${esc(F.fn)}"></label><label>Callsign<input id="lf_cs" value="${esc(F.cs)}"></label><label>Aircraft Type<input id="lf_ac" maxlength="4" value="${esc(F.ac)}"></label><label>Registration<input id="lf_reg" value="${esc(F.reg)}"></label>
    <label>Departure<input id="lf_from" maxlength="4" value="${esc(F.from)}"></label><label>Arrival<input id="lf_to" maxlength="4" value="${esc(F.to)}"></label>
-   <label>Departure date (Zulu)<input type="date" id="lf_d1" value="${isoD(F.t1)||isoD(Date.now())}"></label><label>Departure time (Zulu)<input type="time" id="lf_t1" value="${isoT(F.t1)}"></label>
-   <label>Arrival date (Zulu)<input type="date" id="lf_d2" value="${isoD(F.t2)||isoD(F.t1)}"></label><label>Arrival time (Zulu)<input type="time" id="lf_t2" value="${isoT(F.t2)}"></label>
-   <label>Flight Time (h:mm)<input id="lf_ft" readonly title="Suggested: arrival − departure. Click to accept, double-click to enter manually." value="${F.ft!=null?fmtH(F.ft):''}"></label><label>Distance (NM)<input id="lf_dist" type="number" min="0" value="${esc(F.dist)}"></label>
-   <label style="grid-column:1/-1">Remarks<textarea id="lf_rem" rows="2">${esc(F.rem)}</textarea></label></div>
-   <div class="bar2" style="margin:10px 0 0"><button class="btn pri" id="lfs">Save</button><button class="btn" id="lfc">Cancel</button><span class="mu" id="lfm"></span></div></div>`:'';
-  return`<h1>Logbook</h1><div class="mu">Your flown flights. Save your latest SimBrief flight or add a flight yourself.</div>
-  <div class="bar2"><button class="btn grn" id="lbo">Save OFP to logbook</button><button class="btn pri" id="lba">Add flight</button><span style="flex:1"></span><span class="mu">${L.length} ${t('flights')} · ${fmtH(tot)||'0:00'} h · ${dist.toLocaleString('en-GB')} NM</span><button class="btn" id="lbx">Export CSV</button></div>${f}
-  ${L.length?`<div class="lbw"><table class="lbt"><thead><tr><th>Flight Number</th><th>Callsign</th><th>Aircraft Type</th><th>Registration</th><th>Departure</th><th>Arrival</th><th>Departure Time</th><th>Arrival Time</th><th>Flight Time</th><th>Distance</th><th>Remarks</th><th></th></tr></thead><tbody>${L.map(e=>{const ft=lbFt(e);return`<tr data-id="${e.id}"><td><b>${esc(e.fn)}</b></td><td>${esc(e.cs)}</td><td>${esc(e.ac)}</td><td>${esc(e.reg)}</td><td>${esc(e.from)}</td><td>${esc(e.to)}</td><td class="tm">${esc(fmtT(e.t1))}</td><td class="tm">${esc(fmtT(e.t2))}</td><td class="ft ${e.ft==null?'sg':''}" data-ft="${e.id}" title="Suggested: arrival − departure. Click to accept, double-click to enter manually.">${ft!=null?fmtH(ft):'–'}</td><td>${e.dist!==''&&e.dist!=null?esc(e.dist)+' NM':''}</td><td>${esc(e.rem)}</td><td style="white-space:nowrap"><button class="mini" data-le="${e.id}">Edit</button> <button class="mini" data-ld="${e.id}">✕</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">No flights logged yet.</div>'}`}
-function lbOpen(e){LBE=e;$('#main').innerHTML=lbView();bindLb();const f=$('#lf_fn');if(f)f.scrollIntoView({block:'center'})}
+   <label>Departure date (Zulu)<input type="date" id="lf_d1" value="${isoD(F.t1)||isoD(Date.now())}"></label><label>Departure time (Zulu)<input type="time" id="lf_t1" value="${isoT(F.t1)}"></label><label>Arrival date (Zulu)<input type="date" id="lf_d2" value="${isoD(F.t2)||isoD(F.t1)}"></label>
+   <label>Arrival time (Zulu)<input type="time" id="lf_t2" value="${isoT(F.t2)}"></label><label>Flight Time (h:mm)<input id="lf_ft" readonly title="Suggested: arrival − departure. Click to accept, double-click to enter manually." value="${F.ft!=null?fmtH(F.ft):''}"></label><label>Distance (NM)<input id="lf_dist" type="number" min="0" value="${esc(F.dist)}"></label>
+   <label class="lbrm">Remarks<textarea id="lf_rem" rows="1">${esc(F.rem)}</textarea></label></div>
+   <div class="bar2" style="margin:10px 0 0"><button class="btn pri" id="lfs">Save</button><button class="btn" id="lfc">Cancel</button><span class="mu" id="lfm"></span></div></div>`}
+function lbList(L){return L.length?`<div class="hc lbc"><table class="lbt"><thead><tr><th>Flight Number</th><th>Callsign</th><th>Aircraft Type</th><th>Registration</th><th>Departure</th><th>Arrival</th><th>Departure Time</th><th>Arrival Time</th><th>Flight Time</th><th>Distance</th><th></th></tr></thead><tbody>${L.map(e=>{const ft=lbFt(e);return`<tr class="l1" data-id="${e.id}"><td><b>${esc(e.fn)}</b></td><td>${esc(e.cs)}</td><td>${esc(e.ac)}</td><td>${esc(e.reg)}</td><td>${esc(e.from)}</td><td>${esc(e.to)}</td><td class="tm">${esc(fmtT(e.t1))}</td><td class="tm">${esc(fmtT(e.t2))}</td><td class="lft ${e.ft==null?'sg':''}" data-ft="${e.id}" title="Suggested: arrival − departure. Click to accept, double-click to enter manually.">${ft!=null?fmtH(ft):'–'}</td><td>${e.dist!==''&&e.dist!=null?esc(e.dist)+' NM':''}</td><td style="white-space:nowrap;text-align:right"><button class="mini" data-le="${e.id}">Edit</button> <button class="mini" data-ld="${e.id}">✕</button></td></tr>${e.rem?`<tr class="l2"><td></td><td colspan="10">${esc(e.rem)}</td></tr>`:''}`}).join('')}</tbody></table></div>`:'<div class="empty">No flights logged yet.</div>'}
+const lbAir=e=>{const m=String(e.fn||'').toUpperCase().match(/^[A-Z]{2,3}/)||String(e.cs||'').toUpperCase().match(/^[A-Z]{3}/);return m?m[0]:'—'};
+function lbViz(L){if(!L.length)return'<div class="empty">Add some flights to see your statistics.</div>';
+  const val=e=>LBM=='n'?1:LBM=='h'?(lbFt(e)||0):(+e.dist||0),fv=v=>LBM=='n'?String(Math.round(v)):LBM=='h'?fmtH(v)+' h':Math.round(v).toLocaleString('en-GB')+' NM';
+  const agg=(f,n)=>{const m={};L.forEach(e=>{const ks=[].concat(f(e)).filter(k=>k&&k!='—');ks.forEach(k=>m[k]=(m[k]||0)+val(e))});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n||8)};
+  const bar=(ti,it)=>{const mx=Math.max(...it.map(x=>x[1]),1);return`<div class="og"><h4>${ti}</h4>${it.length?it.map(([k,v])=>`<div class="hb"><span class="hl">${esc(k)}</span><span class="ht"><i style="width:${Math.max(2,v/mx*100)}%"></i></span><span class="hv">${fv(v)}</span></div>`).join(''):'<div class="mu">–</div>'}</div>`};
+  const tot=L.reduce((x,e)=>x+(lbFt(e)||0),0),dist=L.reduce((x,e)=>x+(+e.dist||0),0),lg=L.reduce((a,e)=>(lbFt(e)||0)>(lbFt(a)||0)?e:a,L[0]),cell=(l,v)=>`<div class="card" style="cursor:default"><span>${l}</span><b>${esc(v)}</b></div>`;
+  const uniq=f=>new Set(L.flatMap(e=>[].concat(f(e))).filter(k=>k&&k!='—')).size;
+  const now=new Date(),mo=[];for(let i=11;i>=0;i--){const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-i,1));mo.push({k:d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1),l:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()],v:0})}
+  L.forEach(e=>{if(!e.t1)return;const d=new Date(e.t1),k=d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1),m=mo.find(x=>x.k==k);if(m)m.v+=val(e)});const mm=Math.max(...mo.map(x=>x.v),1);
+  return`<div class="kp ka" style="margin-top:12px">${cell('Flights',String(L.length))+cell('Total time',fmtH(tot)+' h')+cell('Total distance',Math.round(dist).toLocaleString('en-GB')+' NM')+cell('Average flight',fmtH(tot/L.length)+' h')+cell('Longest flight',fmtH(lbFt(lg))+' h '+(lg.from||'')+'–'+(lg.to||''))+cell('Airlines',String(uniq(lbAir)))+cell('Aircraft types',String(uniq(e=>e.ac)))+cell('Airports',String(uniq(e=>[e.from,e.to])))}</div>
+  <div class="og" style="margin-top:14px"><h4>Per month (last 12 months)</h4><div class="mc">${mo.map(m=>`<div class="mcc" title="${m.k}: ${fv(m.v)}"><span class="mv">${m.v?fv(m.v).replace(' NM','').replace(' h',''):''}</span><i style="height:${m.v/mm*100}%"></i><span class="ml">${m.l}</span></div>`).join('')}</div></div>
+  <div class="ogr">${bar('By airline',agg(lbAir))+bar('By aircraft type',agg(e=>e.ac))+bar('Top airports (departures and arrivals)',agg(e=>[e.from,e.to]))+bar('Top registrations',agg(e=>e.reg))+bar('Top routes',agg(e=>e.from&&e.to?e.from+' → '+e.to:''))+bar('Top departure airports',agg(e=>e.from))}</div>`}
+function lbView(){const L=[...LB].sort((a,b)=>(b.t1||0)-(a.t1||0)),tot=L.reduce((x,e)=>x+(lbFt(e)||0),0),dist=L.reduce((x,e)=>x+(+e.dist||0),0);
+  const tabs=`<div class="srcbar"><button class="btn srcb ${LBT=='log'?'on':''}" data-lt="log">Logbook</button><button class="btn srcb ${LBT=='viz'?'on':''}" data-lt="viz">Data visualization</button></div>`;
+  if(LBT=='viz')return`<h1>Logbook</h1><div class="mu">Statistics of your logged flights: airlines, aircraft, airports and more.</div>${tabs}<div class="srcbar" style="margin-top:0"><button class="btn srcb ${LBM=='n'?'on':''}" data-lm="n">Flights</button><button class="btn srcb ${LBM=='h'?'on':''}" data-lm="h">Hours</button><button class="btn srcb ${LBM=='d'?'on':''}" data-lm="d">Distance</button></div>${lbViz(L)}`;
+  return`<h1>Logbook</h1><div class="mu">Your flown flights. Save your latest SimBrief flight or add a flight yourself.</div>${tabs}
+  <div class="bar2"><button class="btn grn" id="lbo">Save OFP to logbook</button><button class="btn pri" id="lba">Add flight</button><span style="flex:1"></span><span class="mu">${L.length} ${t('flights')} · ${fmtH(tot)||'0:00'} h · ${dist.toLocaleString('en-GB')} NM</span><button class="btn" id="lbx">Export CSV</button></div>${LBE?lbForm(LBE):''}${lbList(L)}`}
+function lbOpen(e){LBT='log';LBE=e;$('#main').innerHTML=lbView();bindLb();const f=$('#lf_fn');if(f)f.scrollIntoView({block:'center'})}
 function bindLb(){
+  document.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{LBT=b.dataset.lt;LBE=null;$('#main').innerHTML=lbView();bindLb()});
+  document.querySelectorAll('[data-lm]').forEach(b=>b.onclick=()=>{LBM=b.dataset.lm;$('#main').innerHTML=lbView();bindLb()});
+  if(LBT=='viz')return;
   $('#lba').onclick=()=>lbOpen({id:null,fn:'',cs:'',ac:'',reg:'',from:'',to:'',t1:null,t2:null,ft:null,dist:'',rem:''});
   $('#lbo').onclick=()=>{const e=lbFromOfp();if(!e)return alert(t('No OFP loaded yet. Click “Refresh OFP” at the top.'));lbOpen(e)};
   $('#lbx').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';dl('logbook.csv','﻿'+['Flight Number','Callsign','Aircraft Type','Registration','Departure','Arrival','Departure Time','Arrival Time','Flight Time','Distance','Remarks'].join(',')+'\r\n'+[...LB].sort((a,b)=>(a.t1||0)-(b.t1||0)).map(e=>[e.fn,e.cs,e.ac,e.reg,e.from,e.to,fmtT(e.t1),fmtT(e.t2),fmtH(lbFt(e)),e.dist,e.rem].map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8')};
@@ -1053,7 +1140,16 @@ function setView(){return`<h1>Settings</h1><div class="mu">Preferences are store
   <div class="sg"><div class="wc"><h3><span>SimBrief</span></h3><div class="sb"><label>SimBrief Pilot ID or username<input id="sid" class="sens" value="${esc(O.id)}"></label><button class="btn pri" id="ssave">Save ID</button></div></div>
   <div class="wc"><h3><span>Hoppie ACARS</span></h3><div class="sb"><label>Hoppie logon code<input id="hcode" class="sens" type="password" autocomplete="off" value="${esc(ST.hop.code)}"></label><label>Callsign (empty = from your OFP)<input id="hcall" maxlength="10" value="${esc(ST.hop.call)}"></label><button class="btn pri" id="hsave">Save</button><div class="hint">Your logon code is stored only in this browser.</div></div></div>
   <div class="wc"><h3><span>Background</span></h3><div class="sb"><div class="hint">Upload an image to use as app background.</div><label>Dimming<input type="range" id="bgd" min="0" max="95" value="${Math.round(ST.bgd*100)}"></label><div class="bar2" style="margin:0"><button class="btn" id="bgu">Upload background</button><button class="btn dan" id="bgx">Remove</button></div></div></div>
-  <div class="wc"><h3><span>GSX</span></h3><div class="sb"><label>GSX remote address<input id="gsxu" class="sens" placeholder="http://192.168.1.20:8744/" value="${esc(ST.gsx)}"></label><button class="btn pri" id="gsxs">Save address</button></div></div>
+  <div class="wc"><h3><span>GSX</span></h3><div class="sb"><label>GSX remote port<input id="gsxu" class="sens" inputmode="numeric" placeholder="8744" value="${esc((ST.gsx||'').replace(/^http:\/\/localhost:(\d+)\/?$/i,'$1'))}"></label><div class="hint" id="gsxh"></div><button class="btn pri" id="gsxs">Save</button></div></div>
+  <div class="wc"><h3><span>Appearance</span></h3><div class="sb"><div class="hint">Theme</div><div class="srcbar" style="margin:0;padding:0;border:0;background:none">${[['dark','Dark'],['light','Light'],['black','Black']].map(([k,n])=>`<button class="btn srcb ${(ST.theme||'dark')==k?'on':''}" data-th="${k}">${n}</button>`).join('')}</div></div></div>
+  <div class="wc"><h3><span>Login</span></h3><div class="sb">
+   <label>Username<input id="lku" class="sens" autocomplete="off" value="${esc(ST.lock?ST.lock.name:'')}"></label>
+   <label>Login method<select id="lkm" class="sel"><option value="pw" ${!ST.lock||ST.lock.type=='pw'?'selected':''}>Password</option><option value="pat" ${ST.lock&&ST.lock.type=='pat'?'selected':''}>Pattern</option></select></label>
+   <div id="lkpw"><label>Password<input id="lkp1" class="sens" type="password" autocomplete="new-password"></label><label>Confirm password<input id="lkp2" class="sens" type="password" autocomplete="new-password"></label></div>
+   <div id="lkpt" hidden><div class="hint" id="lkph">Draw a pattern (min. 4 dots)</div><div class="patb" id="lkpb"></div></div>
+   <label>Auto-lock<select id="lka" class="sel">${[[0,'Never'],[1,'1 minute'],[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes']].map(([v,n])=>`<option value="${v}" ${(ST.lockMin||0)==v?'selected':''}>${n}</option>`).join('')}</select></label>
+   <div class="bar2" style="margin:0"><button class="btn pri" id="lks">Save login</button>${ST.lock?'<button class="btn" id="lkn">Lock now</button><button class="btn dan" id="lkr">Remove login</button>':''}<span class="mu" id="lkmsg"></span></div>
+   <div class="hint">This lock keeps casual users away from your EFB. It is not encryption: your data stays in this browser.</div></div></div>
   <div class="wc"><h3><span>Streamer mode</span></h3><div class="sb"><label class="mu" style="display:flex;flex-direction:row;gap:10px;align-items:flex-start"><input type="checkbox" id="stm" style="width:auto;margin-top:3px" ${ST.stream?'checked':''}> <span>Hide private data (IDs, codes, addresses, messages)</span></label></div></div>
   <div class="wc"><h3><span>Language</span></h3><div class="sb"><label>Interface language<select id="slang">${LANGS.map(l=>`<option value="${l[0]}" ${ST.lang==l[0]?'selected':''}>${l[1]}</option>`).join('')}</select></label><div class="hint">Language changes apply after the page reloads.</div></div></div>
   <div class="wc"><h3><span>Live weather network</span></h3><div class="sb"><label>Source for live METAR and ATIS<select id="snet"><option value="vatsim">VATSIM</option><option value="ivao">IVAO</option></select></label></div></div>
@@ -1070,8 +1166,23 @@ function bindSet(){bindNfSetup();$('#snet').value=ST.net;
   $('#bgd').oninput=e=>{ST.bgd=e.target.value/100;saveS();paintBg()};$('#bgx').onclick=async()=>{await tx('readwrite',o=>o.delete('bg'));paintBg()};
   $('#bgu').onclick=()=>{const f=$('#file');f.accept='image/*';f.multiple=false;f.value='';f.onchange=async()=>{const x=f.files[0];if(!x)return;if(!/^image\//.test(x.type))return alert(t('Could not read this image.'));await tx('readwrite',o=>o.put(x,'bg'));paintBg()};f.click()};
   $('#ssave').onclick=()=>{O.id=$('#sid').value.trim();saveO();$('#ssave').textContent='✓'};
-  $('#gsxs').onclick=()=>{ST.gsx=normU($('#gsxu').value);$('#gsxu').value=ST.gsx;saveS();$('#gsxs').textContent='✓'};
+  const gAddr=v=>{v=(v||'').trim();return /^\d+$/.test(v)?'http://localhost:'+v:normU(v)},gH=()=>{const a=gAddr($('#gsxu').value);$('#gsxh').textContent=a?t('Address used: {0}',a+'/'):t('Enter the port of your GSX remote page, for example 8744.')};gH();$('#gsxu').oninput=gH;
+  $('#gsxs').onclick=()=>{ST.gsx=gAddr($('#gsxu').value);const m=ST.gsx.match(/^http:\/\/localhost:(\d+)$/i);$('#gsxu').value=m?m[1]:ST.gsx;saveS();gH();$('#gsxs').textContent='✓'};
   $('#stm').onchange=e=>setStream(e.target.checked);
+  document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);$('#main').innerHTML=setView();bindSet()});
+  let pend=null;const lkm=()=>{const pt=$('#lkm').value=='pat';$('#lkpw').hidden=pt;$('#lkpt').hidden=!pt};lkm();$('#lkm').onchange=lkm;
+  const pw=patW($('#lkpb'),(q,n)=>{if(n<4){pend=null;$('#lkph').textContent=t('Pattern too short (min. 4 dots)');return pw.reset()}
+    if(!pend||pend.ok){pend={q,ok:0};$('#lkph').textContent=t('Draw it again to confirm');return setTimeout(()=>pw.reset(),300)}
+    if(pend.q===q){pend.ok=1;$('#lkph').textContent=t('Pattern set ✓')}else{pend=null;$('#lkph').textContent=t('Pattern does not match');setTimeout(()=>pw.reset(),300)}});
+  $('#lka').onchange=e=>{ST.lockMin=+e.target.value;saveS();lockBump()};
+  $('#lks').onclick=async()=>{const u=$('#lku').value.trim().toLowerCase(),ty=$('#lkm').value,m=$('#lkmsg');let sec;
+    if(!u)return m.textContent=t('Enter a username.');
+    if(ty=='pw'){const a=$('#lkp1').value;if(a.length<4)return m.textContent=t('Password too short (min. 4 characters)');if(a!==$('#lkp2').value)return m.textContent=t('Passwords do not match');sec=a}
+    else{if(!pend||!pend.ok)return m.textContent=t('Draw a pattern (min. 4 dots)');sec=pend.q}
+    const salt=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+    ST.lock={name:$('#lku').value.trim(),u,type:ty,salt,hash:await lkHash(salt,u+'|'+sec)};saveS();alog('app','Login saved');lockBtn();$('#main').innerHTML=setView();bindSet();$('#lkmsg').textContent=t('Login saved ✓')};
+  if($('#lkn'))$('#lkn').onclick=lockNow;
+  if($('#lkr'))$('#lkr').onclick=()=>{if(confirm(t('Remove the login?'))){ST.lock=null;ST.lockMin=0;saveS();lockBtn();$('#main').innerHTML=setView();bindSet()}};
   $('#slang').onchange=e=>{ST.lang=e.target.value;saveS();location.reload()};
   $('#snet').onchange=e=>{ST.net=e.target.value;saveS();WC={};vd=null};
   $('#sexp').onclick=()=>dl('jrsim-backup.json',JSON.stringify({app:'jrsim-hub',S,ST,id:O.id,lb:LB}),'application/json');
@@ -1159,7 +1270,7 @@ let bgUrl=null;
 async function paintBg(){let el=$('#bgl');if(!el){el=document.createElement('div');el.id='bgl';document.body.prepend(el)}
   let b=null;try{b=await tx('readonly',o=>o.get('bg'))}catch(e){}if(bgUrl){URL.revokeObjectURL(bgUrl);bgUrl=null}
   if(!b){el.style.backgroundImage='none';return}bgUrl=URL.createObjectURL(b);const a=ST.bgd;
-  el.style.backgroundImage=`linear-gradient(rgba(13,23,38,${a}),rgba(13,23,38,${a})),url(${bgUrl})`}
+  const rg=getComputedStyle(document.documentElement).getPropertyValue('--bgrgb').trim()||'13,23,38';el.style.backgroundImage=`linear-gradient(rgba(${rg},${a}),rgba(${rg},${a})),url(${bgUrl})`}
 
 
 /* ---------- Hoppie ACARS + CPDLC ---------- */
@@ -1294,7 +1405,7 @@ async function render(){
   if(sec=='home'){$('#main').innerHTML=homeView();bindHome();return}
   if(sec=='set'){$('#main').innerHTML=setView();bindSet();return}
   if(sec=='ch'){$('#main').innerHTML=chView();bindCh();return}
-  if(sec=='logbook'){LBE=null;$('#main').innerHTML=lbView();bindLb();return}
+  if(sec=='logbook'){LBE=null;LBT='log';$('#main').innerHTML=lbView();bindLb();return}
   if(sec=='notif'){NF.unread=0;nfBadge();$('#main').innerHTML=nfView();bindNf();return}
   if(sec=='acars'){$('#main').innerHTML=acView();bindAc();return}
   if(sec=='gsx'){$('#main').innerHTML=gsxView();bindGsx();return}
@@ -1352,13 +1463,45 @@ document.addEventListener('click',e=>{
     if(k===lastK&&now-lastT<400){c[k]=prevS==2?0:2;lastT=0}else{prevS=c[k]||0;c[k]=c[k]?0:1;lastT=now;lastK=k}save();paintCl()}});
 let lastT=0,lastK=null,prevS=0;
 document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('.row,.ti')){e.preventDefault();e.target.click()}});
+
+/* ---------- Login / lock screen ---------- */
+async function lkHash(salt,sec){const x=salt+'|'+sec;try{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return Array.from(new Uint8Array(b),y=>y.toString(16).padStart(2,'0')).join('')}}catch(e){}
+  let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<x.length;i++){const c=x.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^h1>>>16,2246822507)^Math.imul(h2^h2>>>13,3266489909);h2=Math.imul(h2^h2>>>16,2246822507)^Math.imul(h1^h1>>>13,3266489909);return'x'+(4294967296*(2097151&h2)+(h1>>>0)).toString(16)}
+function patW(box,done){box.innerHTML='<svg width="240" height="240"><polyline fill="none" stroke="var(--am)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'+Array.from({length:9},(_,i)=>`<b data-i="${i}" style="left:${(i%3)*80+20}px;top:${Math.floor(i/3)*80+20}px"></b>`).join('');
+  const pl=box.querySelector('polyline'),C=i=>[(i%3)*80+40,Math.floor(i/3)*80+40];let seq=[],on=false,cur=null;
+  const draw=()=>{pl.setAttribute('points',seq.map(C).map(q=>q.join(',')).concat(cur?[cur.join(',')]:[]).join(' '));box.querySelectorAll('b').forEach(b=>b.classList.toggle('on',seq.includes(+b.dataset.i)))};
+  const hit=(x,y)=>{const r=box.getBoundingClientRect(),px=x-r.left,py=y-r.top;for(let i=0;i<9;i++){const[cx,cy]=C(i);if(Math.hypot(px-cx,py-cy)<30&&!seq.includes(i)){seq.push(i);break}}cur=[px,py];draw()};
+  box.onpointerdown=e=>{e.preventDefault();try{box.setPointerCapture(e.pointerId)}catch(x){}seq=[];on=true;hit(e.clientX,e.clientY)};
+  box.onpointermove=e=>{if(on)hit(e.clientX,e.clientY)};
+  const end=()=>{if(!on)return;on=false;cur=null;draw();done(seq.join('-'),seq.length)};box.onpointerup=end;box.onpointercancel=end;
+  return{reset(){if(on)return;seq=[];cur=null;draw()}}}
+let locked=false,lockT=0,lkFail=0;
+function lockBtn(){const b=$('#lockb');if(b)b.hidden=!ST.lock}
+function lockBump(){clearTimeout(lockT);if(ST.lock&&ST.lockMin&&!locked)lockT=setTimeout(lockNow,ST.lockMin*60000)}
+['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{if(!locked)lockBump()},{passive:true,capture:true}));
+function lockNow(){if(!ST.lock)return;locked=true;clearTimeout(lockT);if(sec!='home')tab('home');
+  let el=$('#lock');if(!el){el=document.createElement('div');el.id='lock';document.body.append(el)}
+  const L=ST.lock,pt=L.type=='pat';
+  el.innerHTML=`<div class="lkc"><div class="lkb">JR Sim Solutions</div><div class="mu" style="margin-bottom:14px">Flight Deck EFB · ${esc(t('Locked'))}</div>
+   <input id="lku2" placeholder="${esc(t('Username'))}" autocomplete="off" autocapitalize="off">${pt?'<div class="patb" id="lkpb2"></div>':`<input id="lkp" type="password" placeholder="${esc(t('Password'))}" autocomplete="current-password"><button class="btn pri" id="lkgo" style="width:100%;margin-top:6px">${esc(t('Unlock'))}</button>`}
+   <div class="lke" id="lke"></div></div>`;
+  el.hidden=false;document.documentElement.classList.remove('lk');
+  document.querySelectorAll('body > *:not(#lock)').forEach(x=>x.inert=true);
+  const err=()=>{lkFail++;const e=$('#lke');e.textContent=t(pt?'Wrong username or pattern':'Wrong username or password');el.firstChild.classList.remove('shake');void el.firstChild.offsetWidth;el.firstChild.classList.add('shake')};
+  const ok=()=>{locked=false;lkFail=0;el.hidden=true;el.innerHTML='';document.querySelectorAll('body > *').forEach(x=>x.inert=false);alog('app','Unlocked');lockBump()};
+  const tryIt=async sec=>{await new Promise(r=>setTimeout(r,Math.min(lkFail,5)*500));const u=$('#lku2').value.trim().toLowerCase();if(u===L.u&&await lkHash(L.salt,u+'|'+sec)===L.hash)ok();else err()};
+  if(pt){const w=patW($('#lkpb2'),(q,n)=>{if(n<4){$('#lke').textContent=t('Pattern too short (min. 4 dots)');return w.reset()}tryIt(q).then(()=>w.reset())})}
+  else{$('#lkgo').onclick=()=>tryIt($('#lkp').value);$('#lkp').onkeydown=e=>{if(e.key=='Enter')$('#lkgo').click()}}
+  setTimeout(()=>$('#lku2').focus(),50)}
+
+function setTheme(k){ST.theme=k;saveS();document.documentElement.dataset.theme=k;paintBg()}
 function setStream(on){ST.stream=!!on;saveS();document.body.classList.toggle('stream',ST.stream);const b=$('#strm');if(b){b.classList.toggle('rec',ST.stream);b.textContent=ST.stream?t('STREAMER ON'):t('Streamer')}const c=$('#stm');if(c)c.checked=ST.stream;alog('app','Streamer mode '+(ST.stream?'on':'off'))}
-$('#strm').onclick=()=>setStream(!ST.stream);document.body.classList.toggle('stream',!!ST.stream);if(ST.stream){$('#strm').classList.add('rec');$('#strm').textContent=t('STREAMER ON')}
+$('#strm').onclick=()=>setStream(!ST.stream);$('#lockb').onclick=lockNow;lockBtn();document.body.classList.toggle('stream',!!ST.stream);if(ST.stream){$('#strm').classList.add('rec');$('#strm').textContent=t('STREAMER ON')}
 paintBg();$('#brand').onclick=()=>tab('home');$('#rfo').onclick=refreshOfp;$('#set').onclick=()=>tab('set');
 render();
 if(ST.lang!='en')xl(document.body);
+if(ST.lock)lockNow();
 </script>
 </body>
 </html>
-
 
