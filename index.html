@@ -416,7 +416,7 @@ const uid=()=>Math.random().toString(36).slice(2,10),slug=x=>x.toLowerCase().rep
 const title=md=>(md.match(/^#\s+(.*)/m)||[,'Untitled checklist'])[1].trim(),sname=md=>title(md).replace(/\s*Normal Checklist$/i,'');
 let ST={lang:'en',net:'vatsim'};try{Object.assign(ST,JSON.parse(localStorage.getItem('jrsim.set')))}catch(e){}
 ST.ch=Object.assign({chartfox:'https://chartfox.org/{ICAO}',navweb:'https://charts.navigraph.com/airport/{ICAO}',navapp:'',lido:''},ST.ch);ST.gsx=ST.gsx||'';ST.hop=Object.assign({code:'',call:'',auto:false},ST.hop);ST.nf=Object.assign({topic:'',server:'https://ntfy.sh',on:true,vol:0.8},ST.nf);ST.nf.types=Object.assign({contactme:1,pm:1,selcal:1},ST.nf.types);ST.nf.snd=Object.assign({contactme:'alarm',pm:'ping',selcal:'chime'},ST.nf.snd);ST.bgd=ST.bgd===undefined?0.6:ST.bgd;ST.penOnly=!!ST.penOnly;ST.src=ST.src||'chartfox';
-const NAVAPP='intent:#Intent;package=com.navigraph.chartsrn;S.browser_fallback_url=https%3A%2F%2Fcharts.navigraph.com%2F;end';if(!ST.ch.navapp||/package=com\.navigraph\.charts;/.test(ST.ch.navapp))ST.ch.navapp=NAVAPP;
+const NAVAPP='intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.navigraph.chartsrn;S.browser_fallback_url=https%3A%2F%2Fcharts.navigraph.com%2F;end';if(!ST.ch.navapp||/navigraph\.charts[;]|chartsrn;S\.browser|chartsrn;end/.test(ST.ch.navapp)||ST.ch.navapp.indexOf('LAUNCHER')<0&&ST.ch.navapp.indexOf('intent:')==0)ST.ch.navapp=NAVAPP;
 if(true){ST.ch.chartfox='https://chartfox.org/';ST.ch.lido='https://planner.flightsimulator.com/landing.html';ST.ch.navweb='https://charts.navigraph.com/flights/current';ST.chv=2;try{localStorage.setItem('jrsim.set',JSON.stringify(ST))}catch(e){}}
 const normU=v=>{v=(v||'').trim();return v&&!/^https?:\/\//i.test(v)?'http://'+v:v};
 const saveS=()=>{try{localStorage.setItem('jrsim.set',JSON.stringify(ST))}catch(e){}};
@@ -1156,5 +1156,6 @@ if(ST.lang!='en')xl(document.body);
 </script>
 </body>
 </html>
+
 
 
