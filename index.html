@@ -147,7 +147,7 @@ footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);ba
 <body>
 <header>
   <div class="brand" id="brand" style="cursor:pointer">JR Sim Solutions <small>Flight Deck EFB</small></div>
-  <nav><button data-sec="home">Home</button><button data-sec="cl">Checklists</button><button data-sec="doc">Documentation</button><button data-sec="ofp">OFP</button><button data-sec="wx">Weather</button><button data-sec="ch">Charts</button><button data-sec="notif">Notifications</button><button data-sec="acars">ACARS</button><button data-sec="radar">Radar</button><button data-sec="gsx">GSX</button><button data-sec="pad">Scratchpad</button></nav>
+  <nav><button data-sec="home">Home</button><button data-sec="cl">Checklists</button><button data-sec="doc">Documentation</button><button data-sec="ofp">OFP</button><button data-sec="wx">Weather</button><button data-sec="ch">Charts</button><button data-sec="notif">Notifications</button><button data-sec="acars">ACARS</button><button data-sec="gsx">GSX</button><button data-sec="pad">Scratchpad</button></nav>
   <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
 </header>
 <div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
@@ -415,8 +415,8 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&'
 const uid=()=>Math.random().toString(36).slice(2,10),slug=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const title=md=>(md.match(/^#\s+(.*)/m)||[,'Untitled checklist'])[1].trim(),sname=md=>title(md).replace(/\s*Normal Checklist$/i,'');
 let ST={lang:'en',net:'vatsim'};try{Object.assign(ST,JSON.parse(localStorage.getItem('jrsim.set')))}catch(e){}
-ST.ch=Object.assign({chartfox:'https://chartfox.org/{ICAO}',navweb:'https://charts.navigraph.com/airport/{ICAO}',navapp:'',lido:''},ST.ch);ST.gsx=ST.gsx||'';ST.hop=Object.assign({code:'',call:'',auto:false},ST.hop);ST.rd=ST.rd||'vatsim';ST.nf=Object.assign({topic:'',server:'https://ntfy.sh',on:true,vol:0.8},ST.nf);ST.nf.types=Object.assign({contactme:1,pm:1,selcal:1},ST.nf.types);ST.nf.snd=Object.assign({contactme:'alarm',pm:'ping',selcal:'chime'},ST.nf.snd);ST.bgd=ST.bgd===undefined?0.6:ST.bgd;ST.penOnly=!!ST.penOnly;ST.src=ST.src||'chartfox';
-const NAVAPP='intent:#Intent;package=com.navigraph.charts;S.browser_fallback_url=https%3A%2F%2Fcharts.navigraph.com%2F;end';if(!ST.ch.navapp)ST.ch.navapp=NAVAPP;
+ST.ch=Object.assign({chartfox:'https://chartfox.org/{ICAO}',navweb:'https://charts.navigraph.com/airport/{ICAO}',navapp:'',lido:''},ST.ch);ST.gsx=ST.gsx||'';ST.hop=Object.assign({code:'',call:'',auto:false},ST.hop);ST.nf=Object.assign({topic:'',server:'https://ntfy.sh',on:true,vol:0.8},ST.nf);ST.nf.types=Object.assign({contactme:1,pm:1,selcal:1},ST.nf.types);ST.nf.snd=Object.assign({contactme:'alarm',pm:'ping',selcal:'chime'},ST.nf.snd);ST.bgd=ST.bgd===undefined?0.6:ST.bgd;ST.penOnly=!!ST.penOnly;ST.src=ST.src||'chartfox';
+const NAVAPP='intent:#Intent;package=com.navigraph.chartsrn;S.browser_fallback_url=https%3A%2F%2Fcharts.navigraph.com%2F;end';if(!ST.ch.navapp||/package=com\.navigraph\.charts;/.test(ST.ch.navapp))ST.ch.navapp=NAVAPP;
 if(true){ST.ch.chartfox='https://chartfox.org/';ST.ch.lido='https://planner.flightsimulator.com/landing.html';ST.ch.navweb='https://charts.navigraph.com/flights/current';ST.chv=2;try{localStorage.setItem('jrsim.set',JSON.stringify(ST))}catch(e){}}
 const normU=v=>{v=(v||'').trim();return v&&!/^https?:\/\//i.test(v)?'http://'+v:v};
 const saveS=()=>{try{localStorage.setItem('jrsim.set',JSON.stringify(ST))}catch(e){}};
@@ -552,6 +552,10 @@ SimBrief (OFP) · {0} unavailable¦SimBrief (OFP) · {0} niet beschikbaar¦SimBr
 Reset everything? All checklists, folders, uploaded PDFs and settings will be deleted.¦Alles resetten? Alle checklists, mappen, geüploade PDF's en instellingen worden verwijderd.¦Alles zurücksetzen? Alle Checklisten, Ordner, hochgeladenen PDFs und Einstellungen werden gelöscht.¦Tout réinitialiser ? Toutes les checklists, dossiers, PDF téléversés et paramètres seront supprimés.¦¿Restablecer todo? Se eliminarán todas las listas, carpetas, PDF subidos y ajustes.¦Redefinir tudo? Todas as checklists, pastas, PDFs carregados e configurações serão excluídos.
 Backup restored.¦Back-up hersteld.¦Backup wiederhergestellt.¦Sauvegarde restaurée.¦Copia restaurada.¦Backup restaurado.
 Invalid backup file.¦Ongeldig back-upbestand.¦Ungültige Backup-Datei.¦Fichier de sauvegarde invalide.¦Archivo de copia no válido.¦Arquivo de backup inválido.
+This address points to the device you are on. On a tablet, use the IP address of your PC instead, for example http://192.168.1.20:8080/¦Dit adres wijst naar het apparaat waarop je zit. Gebruik op een tablet het IP-adres van je pc, bijvoorbeeld http://192.168.1.20:8080/¦Diese Adresse zeigt auf das Gerät, das du gerade benutzt. Verwende auf einem Tablet die IP-Adresse deines PCs, z. B. http://192.168.1.20:8080/¦Cette adresse pointe vers l’appareil que vous utilisez. Sur une tablette, utilisez l’adresse IP de votre PC, par exemple http://192.168.1.20:8080/¦Esta dirección apunta al dispositivo que estás usando. En una tableta, usa la IP de tu PC, por ejemplo http://192.168.1.20:8080/¦Este endereço aponta para o dispositivo que você está usando. Em um tablet, use o IP do seu PC, por exemplo http://192.168.1.20:8080/
+This hub is opened over https, so your browser blocks the GSX page inside it. Use the “Open GSX” button, which opens it in a new tab.¦Deze hub is geopend via https, dus je browser blokkeert de GSX-pagina hierin. Gebruik de knop “Open GSX”, die opent in een nieuw tabblad.¦Dieser Hub wurde über https geöffnet, daher blockiert dein Browser die GSX-Seite darin. Nutze die Schaltfläche „GSX öffnen“, sie öffnet einen neuen Tab.¦Ce hub est ouvert en https, votre navigateur bloque donc la page GSX. Utilisez le bouton « Ouvrir GSX » qui l’ouvre dans un nouvel onglet.¦Este hub se abre por https, así que tu navegador bloquea la página de GSX. Usa el botón «Abrir GSX», que la abre en una pestaña nueva.¦Este hub foi aberto via https, então seu navegador bloqueia a página do GSX. Use o botão “Abrir GSX”, que abre em uma nova aba.
+If the page stays blank, use the “Open GSX” button.¦Blijft de pagina leeg, gebruik dan de knop “Open GSX”.¦Bleibt die Seite leer, nutze die Schaltfläche „GSX öffnen“.¦Si la page reste vide, utilisez le bouton « Ouvrir GSX ».¦Si la página queda en blanco, usa el botón «Abrir GSX».¦Se a página ficar em branco, use o botão “Abrir GSX”.
+Open GSX¦GSX openen¦GSX öffnen¦Ouvrir GSX¦Abrir GSX¦Abrir GSX
 Notifications¦Meldingen¦Benachrichtigungen¦Notifications¦Notificaciones¦Notificações
 vPilot messages, SELCAL and contact me¦vPilot-berichten, SELCAL en contact me¦vPilot-Nachrichten, SELCAL und Contact me¦Messages vPilot, SELCAL et contact me¦Mensajes de vPilot, SELCAL y contact me¦Mensagens do vPilot, SELCAL e contact me
 Get a sound and a message for vPilot “contact me”, private messages and SELCAL, even when you are away from your PC. Needs the vPilot plugin (see below).¦Krijg een geluid en een bericht bij vPilot “contact me”, privéberichten en SELCAL, ook als je niet achter je pc zit. Vereist de vPilot-plugin (zie onder).¦Erhalte Ton und Nachricht bei vPilot „Contact me“, privaten Nachrichten und SELCAL, auch wenn du nicht am PC bist. Benötigt das vPilot-Plugin (siehe unten).¦Recevez un son et un message pour « contact me », les messages privés et SELCAL de vPilot, même loin de votre PC. Nécessite le plugin vPilot (voir ci-dessous).¦Recibe un sonido y un mensaje para «contact me», mensajes privados y SELCAL de vPilot, incluso lejos de tu PC. Requiere el plugin de vPilot (ver abajo).¦Receba som e mensagem para “contact me”, mensagens privadas e SELCAL do vPilot, mesmo longe do seu PC. Requer o plugin do vPilot (veja abaixo).
@@ -669,7 +673,7 @@ const db=new Promise(r=>{const q=indexedDB.open('jrsim-hub',1);q.onupgradeneeded
 const tx=async(m,f)=>{const d=await db;return new Promise((res,rej)=>{const t=d.transaction('pdf',m),o=f(t.objectStore('pdf'));t.oncomplete=()=>res(o.result);t.onerror=()=>rej(t.error)})};
 
 /* ---------- state ---------- */
-let sec='home',sel=null,V={t:'home',id:null},url=null;const NT=['home','ofp','wx','set','ch','gsx','pad','acars','radar','notif'];
+let sec='home',sel=null,V={t:'home',id:null},url=null;const NT=['home','ofp','wx','set','ch','gsx','pad','acars','notif'];
 const get=id=>S.nodes.find(n=>n.id===id);
 const logoOf=n=>{for(let x=n,i=0;x&&i<12;x=get(x.parent),i++)if(x.logo)return{src:x.logo,own:x===n};return null};
 const lgi=n=>{const L=logoOf(n);return L?`<img class="lgi ${L.own?'':'inh'}" src="${L.src}" alt="">`:''};
@@ -919,10 +923,11 @@ function bindCh(){const re=()=>{$('#main').innerHTML=chView();bindCh()};
   $('#navapp').onclick=e=>{if(!/Android/i.test(navigator.userAgent)){e.preventDefault();window.open((ST.ch.navweb||'https://charts.navigraph.com/flights/current').replace(/\{ICAO\}/gi,WX.ap||''),'_blank')}};}
 
 /* ---------- GSX ---------- */
-function gsxView(){const u=ST.gsx;return`<h1>GSX</h1><div class="mu">Enter the address of your GSX remote page (http://&lt;address&gt;/).</div>
-  <div class="bar2"><input id="gu" placeholder="http://&lt;address&gt;/" value="${esc(u)}" size="34"><button class="btn pri" id="gs">Save</button>${u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Open in new tab</a><button class="btn" id="gr">Reload</button>`:''}</div>
-  <div class="hint">If the page stays blank, your browser may block http content inside an https page. Use “Open in new tab”, or open this hub over http.</div>
-  ${u?`<iframe id="gf" class="gf" src="${esc(u)}" title="GSX"></iframe>`:'<div class="empty">No GSX address set yet.</div>'}`}
+function gsxView(){const u=ST.gsx,loc=/\/\/(localhost|127\.|\[::1\])/i.test(u),mixed=u&&/^http:/i.test(u)&&location.protocol=='https:';return`<h1>GSX</h1><div class="mu">Enter the address of your GSX remote page (http://&lt;address&gt;/).</div>
+  <div class="bar2"><input id="gu" placeholder="http://&lt;address&gt;/" value="${esc(u)}" size="34"><button class="btn pri" id="gs">Save</button>${u?`<a class="btn grn" href="${esc(u)}" target="_blank" rel="noopener">Open GSX</a><button class="btn" id="gr">Reload</button>`:''}</div>
+  ${loc?'<div class="hint" style="border-color:var(--or)">This address points to the device you are on. On a tablet, use the IP address of your PC instead, for example http://192.168.1.20:8080/</div>':''}
+  ${mixed?'<div class="hint">This hub is opened over https, so your browser blocks the GSX page inside it. Use the “Open GSX” button, which opens it in a new tab.</div>':'<div class="hint">If the page stays blank, use the “Open GSX” button.</div>'}
+  ${u&&!mixed?`<iframe id="gf" class="gf" src="${esc(u)}" title="GSX"></iframe>`:u?'':'<div class="empty">No GSX address set yet.</div>'}`}
 function bindGsx(){$('#gs').onclick=()=>{ST.gsx=normU($('#gu').value);saveS();$('#main').innerHTML=gsxView();bindGsx()};$('#gu').onkeydown=e=>{if(e.key=='Enter')$('#gs').click()};if($('#gr'))$('#gr').onclick=()=>{$('#gf').src=ST.gsx}}
 
 /* ---------- Scratchpad ---------- */
@@ -953,7 +958,7 @@ function bindPad(){const cv=$('#pad'),cx=cv.getContext('2d'),KI='jrsim.pad.img',
 
 /* ---------- Home ---------- */
 let HT=0;
-const TILES=[['cl','☑','Checklists','Normal and special procedures'],['doc','▤','Documentation','FCOM, SOP, QRH and more'],['ofp','✈','OFP','Your SimBrief flight plan'],['wx','☁','Weather','METAR, ATIS, TAF and NOTAMs'],['ch','⌖','Charts','Chartfox, Navigraph and Lido'],['notif','🔔','Notifications','vPilot messages, SELCAL and contact me'],['acars','✉','ACARS','Hoppie telex and CPDLC'],['radar','◉','Radar','VATSIM Radar and IVAO Webeye'],['gsx','⛽','GSX','Ground services remote'],['pad','✎','Scratchpad','Pen and keyboard notes'],['set','⚙','Settings','Language, network and backup']];
+const TILES=[['cl','☑','Checklists','Normal and special procedures'],['doc','▤','Documentation','FCOM, SOP, QRH and more'],['ofp','✈','OFP','Your SimBrief flight plan'],['wx','☁','Weather','METAR, ATIS, TAF and NOTAMs'],['ch','⌖','Charts','Chartfox, Navigraph and Lido'],['notif','🔔','Notifications','vPilot messages, SELCAL and contact me'],['acars','✉','ACARS','Hoppie telex and CPDLC'],['gsx','⛽','GSX','Ground services remote'],['pad','✎','Scratchpad','Pen and keyboard notes'],['set','⚙','Settings','Language, network and backup']];
 const clk=()=>{const d=new Date(),f=(o)=>d.toLocaleTimeString('en-GB',o);return[f({timeZone:'UTC',hour:'2-digit',minute:'2-digit'}),f({hour:'2-digit',minute:'2-digit'})]};
 function homeView(){const d=O&&O.data,[u,l]=clk();let fl;
   if(d){const g=d.general||{},o=d.origin||{},de=d.destination||{},a=d.aircraft||{},e=+((d.times||{}).est_time_enroute||0),un=d.params&&d.params.units&&/^K/i.test(d.params.units)?'KG':'LBS';
@@ -978,13 +983,6 @@ async function paintBg(){let el=$('#bgl');if(!el){el=document.createElement('div
   if(!b){el.style.backgroundImage='none';return}bgUrl=URL.createObjectURL(b);const a=ST.bgd;
   el.style.backgroundImage=`linear-gradient(rgba(13,23,38,${a}),rgba(13,23,38,${a})),url(${bgUrl})`}
 
-/* ---------- Radar (VATSIM Radar / IVAO Webeye) ---------- */
-const RD={vatsim:['VATSIM Radar','https://vatsim-radar.com/'],ivao:['IVAO Webeye','https://webeye.ivao.aero/']};
-function rdView(){const k=RD[ST.rd]?ST.rd:'vatsim',[n,u]=RD[k];
-  return`<h1>Radar</h1><div class="mu">Live traffic maps of the online networks. If the map stays blank, the site may not allow embedding. Use “Open in new tab”.</div>
-  <div class="srcbar">${Object.entries(RD).map(([i,v])=>`<button class="btn srcb ${k==i?'on':''}" data-rd="${i}">${v[0]}</button>`).join('')}<span style="flex:1"></span><a class="btn" href="${u}" target="_blank" rel="noopener">Open in new tab</a></div>
-  <iframe class="gf" style="height:calc(100vh - 260px)" src="${u}" title="${n}" allow="fullscreen;geolocation"></iframe>`}
-function bindRd(){document.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{ST.rd=b.dataset.rd;saveS();$('#main').innerHTML=rdView();bindRd()})}
 
 /* ---------- Hoppie ACARS + CPDLC ---------- */
 let AT=0,AC={msgs:[],min:0,atc:'',busy:0};try{Object.assign(AC,JSON.parse(localStorage.getItem('jrsim.acars')))}catch(e){}AC.busy=0;
@@ -1097,7 +1095,6 @@ async function render(){
   if(sec=='ch'){$('#main').innerHTML=chView();bindCh();return}
   if(sec=='notif'){NF.unread=0;nfBadge();$('#main').innerHTML=nfView();bindNf();return}
   if(sec=='acars'){$('#main').innerHTML=acView();bindAc();return}
-  if(sec=='radar'){$('#main').innerHTML=rdView();bindRd();return}
   if(sec=='gsx'){$('#main').innerHTML=gsxView();bindGsx();return}
   if(sec=='pad'){$('#main').innerHTML=padView();bindPad();return}
   if(sec=='wx'){wxRender();return}
@@ -1159,4 +1156,5 @@ if(ST.lang!='en')xl(document.body);
 </script>
 </body>
 </html>
+
 
