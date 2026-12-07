@@ -1,5 +1,5 @@
 /*
-  JR Sim Solutions – Flight Deck EFB · background notifications (Version 0.9.36)
+  JR Sim Solutions – Flight Deck EFB · background notifications (Version 0.9.37) · Condor Virtual edition
   Copyright (c) 2026 JR Solutions Group / JR Sim Solutions. All rights reserved.
   Receives Web Push messages from ntfy and shows them as device notifications,
   also while the screen is off or the EFB is closed.
@@ -23,7 +23,7 @@ self.addEventListener('push', e => e.waitUntil((async () => {
   const scope = self.registration.scope;
 
   if (d.event === 'subscription_expiring') {
-    return self.registration.showNotification('JR Sim EFB', {
+    return self.registration.showNotification('Condor Virtual EFB', {
       body: 'Open the EFB once to keep background notifications active.',
       tag: 'efb-expiring', icon: scope + 'icon-192.png', data: { url: scope }
     });
