@@ -174,6 +174,44 @@ html.lk body>*:not(#lock){filter:blur(18px)}html.lk body{overflow:hidden}
 .cres{width:100%;display:grid;gap:6px}.crr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:var(--p2);border-radius:var(--r);padding:7px 12px}.crr span{color:var(--mu);font-size:12px}.crr b{font:700 15px ui-monospace,Consolas,monospace;color:var(--am);text-align:right}.crr.big b{font-size:22px}
 .c2{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.c2 label{min-width:0}
 .tzr{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 12px;background:var(--p2);border-radius:var(--r)}.tzr b{font:700 15px ui-monospace,Consolas,monospace;color:var(--am)}.tzr small{color:var(--mu)}
+.rpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}.rpc{background:var(--p1);border:1px solid var(--ln);border-left:4px solid var(--rc,var(--am));border-radius:var(--r);padding:12px 14px;cursor:pointer}.rpc:hover{border-color:var(--am);border-left-color:var(--rc,var(--am))}.rpc b{display:block;margin-bottom:2px}.rpc span{color:var(--mu);font-size:12px}
+.rpf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}.rpf label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu);min-width:0}.rpf .full{grid-column:1/-1}
+.rpf input,.rpf select,.rpf textarea{width:100%;padding:7px 9px;background:var(--p2);border:1px solid var(--ln);border-radius:var(--r);color:var(--tx);font-size:14px}.rpf textarea{min-height:110px;resize:vertical;font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+.rpf h4,.rph{grid-column:1/-1;margin:8px 0 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--am)}.rpf .req:after{content:" *";color:var(--rd)}
+.rpst{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:9px;margin-left:6px}.rpst.ok{background:var(--okbg);color:var(--gr)}.rpst.bad{background:var(--rd);color:#fff}
+.rpth{display:flex;gap:6px;flex-wrap:wrap}.rpth img{width:72px;height:72px;object-fit:cover;border-radius:6px;border:1px solid var(--ln)}
+.cmw{display:flex;flex-direction:column;gap:12px;height:calc(100vh - 150px);min-height:560px}
+.rmp{display:grid;grid-template-columns:1fr 1fr minmax(230px,.9fr) minmax(220px,.9fr);gap:0;background:linear-gradient(180deg,#1b1f26,#121419);border:1px solid #2d333d;border-radius:12px;box-shadow:inset 0 1px 0 #ffffff10,0 6px 18px #0006;color:#e8e8e8;overflow:hidden}
+:root[data-theme=light] .rmp{background:linear-gradient(180deg,#2a2f38,#1d2129)}
+@media(max-width:1100px){.rmp{grid-template-columns:1fr 1fr}}
+.rmu{padding:10px 14px;border-right:1px solid #2d333d;display:flex;flex-direction:column;gap:6px;min-width:0}.rmu:last-child{border-right:0}
+.rml{font-size:10px;font-weight:800;letter-spacing:.18em;color:#8a93a3;display:flex;justify-content:space-between;align-items:center}
+.rmd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
+.rmd div{background:#07090c;border:1px solid #262b33;border-radius:6px;padding:6px 4px;text-align:center;cursor:pointer;min-width:0}
+.rmd small{display:block;font-size:9px;letter-spacing:.14em;color:#6f7888}
+.rmd b{display:block;font:700 22px/1.1 ui-monospace,Consolas,monospace;letter-spacing:.04em;white-space:nowrap}
+.rma b{color:#ffb000;text-shadow:0 0 8px #ffb00055}.rms b{color:#4fd3ff;text-shadow:0 0 8px #4fd3ff44}
+.xfr{background:#2a303a;border:1px solid #3a414d;color:#e8e8e8;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}.xfr:active{background:#3a4352}
+.leds{display:flex;gap:8px}.led{flex:1;background:#20252d;border:1px solid #333a45;border-radius:6px;padding:5px 0;font:700 11px "Segoe UI",system-ui,sans-serif;letter-spacing:.12em;color:#8a93a3;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.led:before{content:"";width:8px;height:8px;border-radius:50%;background:#3b424d}.led.on{color:#dfffe9;border-color:#2f8f5b}.led.on:before{background:#3dff8a;box-shadow:0 0 6px #3dff8a}
+.rmx{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.rmx input{background:#07090c;border:1px solid #262b33;border-radius:6px;color:#ffb000;font:700 24px ui-monospace,Consolas,monospace;text-align:center;width:100%;padding:4px;letter-spacing:.2em}
+.idn{background:#c62828;border:1px solid #ff6b5e;color:#fff;font-weight:800;letter-spacing:.14em;border-radius:6px;padding:9px 14px;cursor:pointer;box-shadow:0 2px 0 #7a1515}.idn:active{transform:translateY(2px);box-shadow:none}
+.rmid b{font:800 20px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.12em;color:#fff}.rmid .bar2{margin:0}.rmid .btn{background:#20252d;border-color:#333a45;color:#e8e8e8}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:#20252d;color:#8a93a3}.chip:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip.ok{color:#3dff8a}.chip.warn{color:#ffb000}.chip.bad{color:#ff6b5e}
+.cmb{flex:1;display:grid;grid-template-columns:190px 1fr 270px;gap:12px;min-height:0}@media(max-width:1100px){.cmb{grid-template-columns:1fr}}
+.cmtabs{display:flex;flex-direction:column;gap:4px;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:8px;overflow:auto}
+.cmtab{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--r);cursor:pointer;color:var(--mu);font-weight:600;font-size:13px;border-left:3px solid transparent}.cmtab:hover{background:var(--p2)}.cmtab.on{background:var(--p2);color:var(--tx);border-left-color:var(--am)}
+.cmtab span.n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmtab i{font-style:normal;opacity:.5}.cmtab i:hover{opacity:1;color:var(--rd)}
+.cmm{display:flex;flex-direction:column;gap:8px;min-height:0}
+.cmlog{flex:1;min-height:220px;overflow:auto;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:10px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.msg{max-width:85%;padding:6px 10px;border-radius:10px;background:var(--p2);align-self:flex-start;word-break:break-word}.msg small{display:block;font-size:10px;color:var(--mu);margin-bottom:1px}.msg b{font-family:ui-monospace,Consolas,monospace}
+.msg.out{align-self:flex-end;background:var(--on)}.msg.pm{border-left:3px solid var(--bl)}.msg.me{border-left:3px solid var(--rd)}.msg.sys{align-self:center;background:none;color:var(--mu);font-style:italic;font-size:12px;padding:2px}
+.fpw{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}.fpc{width:min(340px,94vw);background:var(--bg);border:1px solid var(--or);border-radius:14px;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,.6)}.fpc .npv{font-family:ui-monospace,Consolas,monospace;letter-spacing:.06em}.fpc .npv.ph{opacity:.35}.fpe{color:var(--rd);min-height:18px;font-size:12px;margin-top:6px;text-align:center}.fpc .npn .pri{background:var(--am);color:#1a1200;border-color:var(--am)}.cmin[hidden]{display:none}.cmin{display:flex;gap:8px;align-items:center;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:6px}.cmin .to{font:700 11px ui-monospace,Consolas,monospace;background:var(--p2);color:var(--am);padding:5px 8px;border-radius:6px;white-space:nowrap}
+.cmin input{flex:1;background:transparent;border:0;outline:0;padding:6px;color:var(--tx);font-size:14px;min-width:0}
+.cmct{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:10px;overflow:auto}.cmct h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--am);margin:0 0 8px}
+.cmcr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px;border-radius:var(--r);background:var(--p2);margin-bottom:6px;cursor:pointer;font-size:13px}.cmcr:hover{outline:1px solid var(--am)}
+.cmcr b{font-family:ui-monospace,Consolas,monospace}.cmcr span{color:var(--bl);font:700 13px ui-monospace,Consolas,monospace;text-align:right}.cmcr small{color:var(--mu);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmcr em{font-style:normal;color:var(--mu);font-size:11px;text-align:right}
 footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);background:var(--p1);border-top:1px solid var(--ln)}
 @media(max-width:800px){#app{flex-direction:column}aside{width:100%;max-height:38vh}.split{grid-template-columns:1fr}main{padding:16px}.brand small,.sim{display:none}textarea{height:300px}}
 @media print{header,aside,footer,.head .btn{display:none}body{background:#fff}}
@@ -182,7 +220,7 @@ footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);ba
 <body>
 <header>
   <div class="brand" id="brand" style="cursor:pointer">JR Sim Solutions <small>Flight Deck EFB</small></div>
-  <nav><button data-sec="home">Home</button><button data-sec="cl">Checklists</button><button data-sec="doc">Documentation</button><button data-sec="ofp">OFP</button><button data-sec="wx">Weather</button><button data-sec="ch">Charts</button><button data-sec="notif">Notifications</button><button data-sec="acars">ACARS</button><button data-sec="logbook">Logbook</button><button data-sec="gsx">GSX</button><button data-sec="pad">Scratchpad</button><button data-sec="calc">Calculator</button></nav>
+  <nav><button data-sec="home">Home</button><button data-sec="cl">Checklists</button><button data-sec="doc">Documentation</button><button data-sec="ofp">OFP</button><button data-sec="wx">Weather</button><button data-sec="ch">Charts</button><button data-sec="notif">Communication</button><button data-sec="acars">ACARS</button><button data-sec="logbook">Logbook</button><button data-sec="rep">Reports (SMS)</button><button data-sec="gsx">GSX</button><button data-sec="pad">Scratchpad</button><button data-sec="calc">Calculator</button></nav>
   <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="lockb" hidden title="Lock">🔒</button><button class="btn" id="strm" title="Streamer mode: hide private data">Streamer</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
 </header>
 <div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
@@ -451,7 +489,7 @@ const uid=()=>Math.random().toString(36).slice(2,10),slug=x=>x.toLowerCase().rep
 const title=md=>(md.match(/^#\s+(.*)/m)||[,'Untitled checklist'])[1].trim(),sname=md=>title(md).replace(/\s*Normal Checklist$/i,'');
 let ST={lang:'en',net:'vatsim'};try{Object.assign(ST,JSON.parse(localStorage.getItem('jrsim.set')))}catch(e){}
 ST.ch=Object.assign({chartfox:'https://chartfox.org/{ICAO}',navweb:'https://charts.navigraph.com/airport/{ICAO}',lido:''},ST.ch);ST.gsx=ST.gsx||'';ST.hop=Object.assign({code:'',call:'',auto:false},ST.hop);ST.nf=Object.assign({topic:'',server:'https://ntfy.sh',on:true,vol:0.8},ST.nf);ST.nf.types=Object.assign({contactme:1,pm:1,selcal:1},ST.nf.types);ST.nf.snd=Object.assign({contactme:'alarm',pm:'ping',selcal:'chime'},ST.nf.snd);delete ST.bgd;ST.penOnly=!!ST.penOnly;ST.src=ST.src||'chartfox';
-document.documentElement.dataset.theme=ST.theme||'dark';if(ST.lock)document.documentElement.classList.add('lk');
+document.documentElement.dataset.theme=ST.theme||'dark';const lockActive=()=>!!(ST.lock&&ST.lockOn!==false);if(lockActive())document.documentElement.classList.add('lk');
 if(true){ST.ch.chartfox='https://chartfox.org/';ST.ch.lido='https://planner.flightsimulator.com/landing.html';ST.ch.navweb='https://charts.navigraph.com/flights/current';ST.chv=2;try{localStorage.setItem('jrsim.set',JSON.stringify(ST))}catch(e){}}
 const normU=v=>{v=(v||'').trim();return v&&!/^https?:\/\//i.test(v)?'http://'+v:v};
 const saveS=()=>{try{localStorage.setItem('jrsim.set',JSON.stringify(ST))}catch(e){}};
@@ -705,6 +743,8 @@ This hub is opened over https, so the browser may block the GSX page inside it. 
 If the page stays blank, use the “Open GSX” button.¦Blijft de pagina leeg, gebruik dan de knop “Open GSX”.¦Bleibt die Seite leer, nutze die Schaltfläche „GSX öffnen“.¦Si la page reste vide, utilisez le bouton « Ouvrir GSX ».¦Si la página queda en blanco, usa el botón «Abrir GSX».¦Se a página ficar em branco, use o botão “Abrir GSX”.
 Open GSX¦GSX openen¦GSX öffnen¦Ouvrir GSX¦Abrir GSX¦Abrir GSX
 Notifications¦Meldingen¦Benachrichtigungen¦Notifications¦Notificaciones¦Notificações
+Communication¦Communicatie¦Kommunikation¦Communication¦Comunicación¦Comunicação
+Communication (vPilot)¦Communicatie (vPilot)¦Kommunikation (vPilot)¦Communication (vPilot)¦Comunicación (vPilot)¦Comunicação (vPilot)
 vPilot messages, SELCAL and contact me¦vPilot-berichten, SELCAL en contact me¦vPilot-Nachrichten, SELCAL und Contact me¦Messages vPilot, SELCAL et contact me¦Mensajes de vPilot, SELCAL y contact me¦Mensagens do vPilot, SELCAL e contact me
 Get a sound and a message for vPilot “contact me”, private messages and SELCAL, even when you are away from your PC. Needs the vPilot plugin (see below).¦Krijg een geluid en een bericht bij vPilot “contact me”, privéberichten en SELCAL, ook als je niet achter je pc zit. Vereist de vPilot-plugin (zie onder).¦Erhalte Ton und Nachricht bei vPilot „Contact me“, privaten Nachrichten und SELCAL, auch wenn du nicht am PC bist. Benötigt das vPilot-Plugin (siehe unten).¦Recevez un son et un message pour « contact me », les messages privés et SELCAL de vPilot, même loin de votre PC. Nécessite le plugin vPilot (voir ci-dessous).¦Recibe un sonido y un mensaje para «contact me», mensajes privados y SELCAL de vPilot, incluso lejos de tu PC. Requiere el plugin de vPilot (ver abajo).¦Receba som e mensagem para “contact me”, mensagens privadas e SELCAL do vPilot, mesmo longe do seu PC. Requer o plugin do vPilot (veja abaixo).
 Connection problem: {0}¦Verbindingsprobleem: {0}¦Verbindungsproblem: {0}¦Problème de connexion : {0}¦Problema de conexión: {0}¦Problema de conexão: {0}
@@ -799,6 +839,51 @@ Time zone calculator¦Tijdzonecalculator¦Zeitzonenrechner¦Calculateur de fusea
 Now¦Nu¦Jetzt¦Maintenant¦Ahora¦Agora
 Add time zone¦Tijdzone toevoegen¦Zeitzone hinzufügen¦Ajouter un fuseau¦Añadir zona horaria¦Adicionar fuso
 Unknown time zone.¦Onbekende tijdzone.¦Unbekannte Zeitzone.¦Fuseau horaire inconnu.¦Zona horaria desconocida.¦Fuso horário desconhecido.
+Reports¦Rapporten¦Berichte¦Rapports¦Informes¦Relatórios
+Reports (SMS)¦Rapporten (SMS)¦Berichte (SMS)¦Rapports (SMS)¦Informes (SMS)¦Relatórios (SMS)
+Safety, damage and maintenance reports¦Safety-, schade- en onderhoudsrapporten¦Safety-, Schadens- und Wartungsberichte¦Rapports de sécurité, de dommages et de maintenance¦Informes de seguridad, daños y mantenimiento¦Relatórios de segurança, danos e manutenção
+Write a report and send it to your airline's Discord channel. Choose a report type to start.¦Schrijf een rapport en stuur het naar het Discord-kanaal van je airline. Kies een type rapport om te beginnen.¦Schreibe einen Bericht und sende ihn an den Discord-Kanal deiner Airline. Wähle einen Berichtstyp, um zu beginnen.¦Rédigez un rapport et envoyez-le sur le canal Discord de votre compagnie. Choisissez un type de rapport pour commencer.¦Escribe un informe y envíalo al canal de Discord de tu aerolínea. Elige un tipo de informe para empezar.¦Escreva um relatório e envie-o ao canal do Discord da sua companhia. Escolha um tipo de relatório para começar.
+New report¦Nieuw rapport¦Neuer Bericht¦Nouveau rapport¦Nuevo informe¦Novo relatório
+Sent reports¦Verzonden rapporten¦Gesendete Berichte¦Rapports envoyés¦Informes enviados¦Relatórios enviados
+Fill from OFP¦Invullen uit OFP¦Aus OFP ausfüllen¦Remplir depuis l’OFP¦Rellenar desde el OFP¦Preencher pelo OFP
+Send report¦Rapport verzenden¦Bericht senden¦Envoyer le rapport¦Enviar informe¦Enviar relatório
+Back¦Terug¦Zurück¦Retour¦Volver¦Voltar
+Clear form¦Formulier wissen¦Formular leeren¦Effacer le formulaire¦Borrar formulario¦Limpar formulário
+Flight details¦Vluchtgegevens¦Flugdaten¦Détails du vol¦Datos del vuelo¦Dados do voo
+Report details¦Rapportgegevens¦Berichtsdetails¦Détails du rapport¦Detalles del informe¦Detalhes do relatório
+Description¦Omschrijving¦Beschreibung¦Description¦Descripción¦Descrição
+Photos (optional, max. 4)¦Foto's (optioneel, max. 4)¦Fotos (optional, max. 4)¦Photos (facultatif, max. 4)¦Fotos (opcional, máx. 4)¦Fotos (opcional, máx. 4)
+Report sent ✓¦Rapport verzonden ✓¦Bericht gesendet ✓¦Rapport envoyé ✓¦Informe enviado ✓¦Relatório enviado ✓
+Sending…¦Verzenden…¦Wird gesendet…¦Envoi…¦Enviando…¦Enviando…
+Sending failed: {0}. The report is saved under Sent reports so you can send it again.¦Verzenden mislukt: {0}. Het rapport staat onder Verzonden rapporten, zodat je het opnieuw kunt verzenden.¦Senden fehlgeschlagen: {0}. Der Bericht ist unter Gesendete Berichte gespeichert, damit du ihn erneut senden kannst.¦Échec de l’envoi : {0}. Le rapport est enregistré dans Rapports envoyés pour être renvoyé.¦Error al enviar: {0}. El informe se guarda en Informes enviados para reenviarlo.¦Falha no envio: {0}. O relatório foi salvo em Relatórios enviados para reenviar.
+Fill in the required fields (*).¦Vul de verplichte velden (*) in.¦Fülle die Pflichtfelder (*) aus.¦Remplissez les champs obligatoires (*).¦Rellena los campos obligatorios (*).¦Preencha os campos obrigatórios (*).
+Set a valid Discord webhook URL in Settings first.¦Stel eerst een geldige Discord-webhook-URL in bij Instellingen.¦Lege zuerst eine gültige Discord-Webhook-URL in den Einstellungen fest.¦Définissez d’abord une URL de webhook Discord valide dans les Paramètres.¦Configura primero una URL de webhook de Discord válida en Ajustes.¦Defina primeiro uma URL de webhook do Discord válida em Configurações.
+No reports yet.¦Nog geen rapporten.¦Noch keine Berichte.¦Aucun rapport.¦Aún no hay informes.¦Nenhum relatório ainda.
+Send again¦Opnieuw verzenden¦Erneut senden¦Renvoyer¦Reenviar¦Reenviar
+Delete this report from the list?¦Dit rapport uit de lijst verwijderen?¦Diesen Bericht aus der Liste löschen?¦Supprimer ce rapport de la liste ?¦¿Eliminar este informe de la lista?¦Excluir este relatório da lista?
+Sent¦Verzonden¦Gesendet¦Envoyé¦Enviado¦Enviado
+Failed¦Mislukt¦Fehlgeschlagen¦Échec¦Fallido¦Falhou
+Reports (Discord)¦Rapporten (Discord)¦Berichte (Discord)¦Rapports (Discord)¦Informes (Discord)¦Relatórios (Discord)
+Discord webhook URL¦Discord-webhook-URL¦Discord-Webhook-URL¦URL du webhook Discord¦URL del webhook de Discord¦URL do webhook do Discord
+Pilot name / ID¦Naam / ID piloot¦Pilotenname / ID¦Nom / ID du pilote¦Nombre / ID del piloto¦Nome / ID do piloto
+Airline name (optional)¦Naam airline (optioneel)¦Airline-Name (optional)¦Nom de la compagnie (facultatif)¦Nombre de la aerolínea (opcional)¦Nome da companhia (opcional)
+Mention (optional, e.g. <@&role ID> or @here)¦Vermelding (optioneel, bijv. <@&rol-ID> of @here)¦Erwähnung (optional, z. B. <@&Rollen-ID> oder @here)¦Mention (facultatif, p. ex. <@&ID du rôle> ou @here)¦Mención (opcional, p. ej. <@&ID del rol> o @here)¦Menção (opcional, ex.: <@&ID do cargo> ou @here)
+Send test¦Test verzenden¦Test senden¦Envoyer un test¦Enviar prueba¦Enviar teste
+Separate webhook per report type (optional)¦Aparte webhook per rapporttype (optioneel)¦Eigener Webhook pro Berichtstyp (optional)¦Webhook distinct par type de rapport (facultatif)¦Webhook distinto por tipo de informe (opcional)¦Webhook separado por tipo de relatório (opcional)
+In Discord: channel settings → Integrations → Webhooks → New webhook → Copy webhook URL. Anyone with this URL can post in that channel, so only share it with your pilots.¦In Discord: kanaalinstellingen → Integraties → Webhooks → Nieuwe webhook → Webhook-URL kopiëren. Iedereen met deze URL kan in dat kanaal posten, deel hem dus alleen met je piloten.¦In Discord: Kanaleinstellungen → Integrationen → Webhooks → Neuer Webhook → Webhook-URL kopieren. Jeder mit dieser URL kann in dem Kanal posten, teile sie also nur mit deinen Piloten.¦Dans Discord : paramètres du salon → Intégrations → Webhooks → Nouveau webhook → Copier l’URL. Toute personne ayant cette URL peut publier dans ce salon : ne la partagez qu’avec vos pilotes.¦En Discord: ajustes del canal → Integraciones → Webhooks → Nuevo webhook → Copiar URL. Cualquiera con esta URL puede publicar en ese canal, compártela solo con tus pilotos.¦No Discord: configurações do canal → Integrações → Webhooks → Novo webhook → Copiar URL. Qualquer pessoa com esta URL pode postar no canal, compartilhe apenas com seus pilotos.
+Test sent ✓¦Test verzonden ✓¦Test gesendet ✓¦Test envoyé ✓¦Prueba enviada ✓¦Teste enviado ✓
+ATC nearby¦ATC in de buurt¦ATC in der Nähe¦ATC à proximité¦ATC cercano¦ATC por perto
+Bridge offline: install plugin v2 (see Settings).¦Brug offline: installeer plugin v2 (zie Instellingen).¦Brücke offline: Plugin v2 installieren (siehe Einstellungen).¦Pont hors ligne : installez le plugin v2 (voir Paramètres).¦Puente desconectado: instala el plugin v2 (ver Ajustes).¦Ponte offline: instale o plugin v2 (veja Configurações).
+Set a topic and bridge key in Settings first.¦Stel eerst een topic en bridge key in bij Instellingen.¦Lege zuerst ein Topic und einen Bridge-Key in den Einstellungen fest.¦Définissez d’abord un topic et une clé de pont dans les Paramètres.¦Configura primero un topic y una clave de puente en Ajustes.¦Defina primeiro um tópico e uma chave de ponte em Configurações.
+Bridge key (keep it secret)¦Bridge key (houd geheim)¦Bridge-Key (geheim halten)¦Clé de pont (à garder secrète)¦Clave de puente (mantenla en secreto)¦Chave de ponte (mantenha em segredo)
+Generate key¦Key genereren¦Key erzeugen¦Générer une clé¦Generar clave¦Gerar chave
+The bridge key signs every command from the EFB, so only your EFB can send messages or change your radios. It is written into EfbNotify.cfg when you download the plugin.¦De bridge key ondertekent elk commando uit de EFB, zodat alleen jouw EFB berichten kan sturen of je radio's kan wijzigen. Hij komt in EfbNotify.cfg als je de plugin downloadt.¦Der Bridge-Key signiert jeden Befehl aus dem EFB, sodass nur dein EFB Nachrichten senden oder deine Funkgeräte ändern kann. Er wird beim Download in EfbNotify.cfg geschrieben.¦La clé de pont signe chaque commande de l’EFB : seul votre EFB peut envoyer des messages ou modifier vos radios. Elle est écrite dans EfbNotify.cfg lors du téléchargement.¦La clave de puente firma cada comando del EFB, así solo tu EFB puede enviar mensajes o cambiar tus radios. Se escribe en EfbNotify.cfg al descargar el plugin.¦A chave de ponte assina cada comando do EFB, para que só o seu EFB possa enviar mensagens ou mudar seus rádios. Ela é gravada no EfbNotify.cfg ao baixar o plugin.
+Alerts¦Meldingen¦Alarme¦Alertes¦Alertas¦Alertas
+Require login to unlock the EFB¦Inloggen verplicht om de EFB te ontgrendelen¦Anmeldung zum Entsperren des EFB erforderlich¦Connexion requise pour déverrouiller l’EFB¦Requerir inicio de sesión para desbloquear el EFB¦Exigir login para desbloquear o EFB
+On: the EFB asks for your username and password when it opens and after auto-lock.¦Aan: de EFB vraagt om je gebruikersnaam en wachtwoord bij het openen en na automatisch vergrendelen.¦An: Das EFB fragt beim Öffnen und nach der automatischen Sperre nach Benutzername und Passwort.¦Activé : l’EFB demande votre identifiant et mot de passe à l’ouverture et après le verrouillage auto.¦Activado: el EFB pide tu usuario y contraseña al abrirse y tras el bloqueo automático.¦Ativado: o EFB pede usuário e senha ao abrir e após o bloqueio automático.
+Off: your login is saved but the EFB opens without asking for it.¦Uit: je login is opgeslagen, maar de EFB opent zonder erom te vragen.¦Aus: Deine Anmeldung ist gespeichert, aber das EFB öffnet ohne Abfrage.¦Désactivé : votre connexion est enregistrée mais l’EFB s’ouvre sans la demander.¦Desactivado: tu acceso está guardado, pero el EFB se abre sin pedirlo.¦Desativado: seu login está salvo, mas o EFB abre sem pedir.
+Save a username and password below first, then switch this on.¦Sla hieronder eerst een gebruikersnaam en wachtwoord op en zet dit daarna aan.¦Speichere unten zuerst Benutzername und Passwort und schalte dies dann ein.¦Enregistrez d’abord un identifiant et un mot de passe ci-dessous, puis activez ceci.¦Guarda primero un usuario y contraseña abajo y luego activa esto.¦Salve primeiro um usuário e senha abaixo e depois ative isto.
+Keep the screen on while the EFB is open, so alert sounds keep playing¦Houd het scherm aan zolang de EFB open is, zodat meldingsgeluiden blijven klinken¦Bildschirm anlassen, solange das EFB geöffnet ist, damit Alarmtöne weiter abgespielt werden¦Garder l’écran allumé tant que l’EFB est ouvert, pour que les sons d’alerte continuent¦Mantener la pantalla encendida con el EFB abierto, para que los sonidos de alerta sigan sonando¦Manter a tela ligada com o EFB aberto, para que os sons de alerta continuem
 Pen and keyboard notes¦Notities met pen en toetsenbord¦Notizen mit Stift und Tastatur¦Notes au stylet et au clavier¦Notas con lápiz y teclado¦Notas com caneta e teclado
 Language, network and backup¦Taal, netwerk en back-up¦Sprache, Netzwerk und Backup¦Langue, réseau et sauvegarde¦Idioma, red y copia de seguridad¦Idioma, rede e backup
 Skip this section? All open items will be marked as overridden.¦Deze sectie overslaan? Alle openstaande items worden als overschreven gemarkeerd.¦Diesen Abschnitt überspringen? Alle offenen Punkte werden als übersteuert markiert.¦Ignorer cette section ? Tous les points ouverts seront marqués comme contournés.¦¿Omitir esta sección? Todos los puntos abiertos se marcarán como omitidos.¦Pular esta seção? Todos os itens abertos serão marcados como ignorados.
@@ -860,7 +945,7 @@ const db=new Promise(r=>{const q=indexedDB.open('jrsim-hub',1);q.onupgradeneeded
 const tx=async(m,f)=>{const d=await db;return new Promise((res,rej)=>{const t=d.transaction('pdf',m),o=f(t.objectStore('pdf'));t.oncomplete=()=>res(o.result);t.onerror=()=>rej(t.error)})};
 
 /* ---------- state ---------- */
-let sec='home',sel=null,V={t:'home',id:null},url=null;const NT=['home','ofp','wx','set','ch','gsx','pad','acars','notif','logbook','calc'];
+let sec='home',sel=null,V={t:'home',id:null},url=null;const NT=['home','ofp','wx','set','ch','gsx','pad','acars','notif','logbook','calc','rep'];
 const get=id=>S.nodes.find(n=>n.id===id);
 const logoOf=n=>{for(let x=n,i=0;x&&i<12;x=get(x.parent),i++)if(x.logo)return{src:x.logo,own:x===n};return null};
 const lgi=n=>{const L=logoOf(n);return L?`<img class="lgi ${L.own?'':'inh'}" src="${L.src}" alt="">`:''};
@@ -1189,21 +1274,24 @@ function setView(){return`<h1>Settings</h1><div class="mu">Preferences are store
   <div class="wc"><h3><span>GSX</span></h3><div class="sb"><label>GSX remote port<input id="gsxu" class="sens" inputmode="numeric" value="${esc((ST.gsx||'').replace(/^http:\/\/localhost:(\d+)\/?$/i,'$1'))}"></label><div class="hint" id="gsxh"></div><button class="btn pri" id="gsxs">Save</button></div></div>
   <div class="wc"><h3><span>Appearance</span></h3><div class="sb"><div class="hint">Theme</div><div class="srcbar" style="margin:0;padding:0;border:0;background:none">${[['dark','Dark'],['light','Light'],['black','Black']].map(([k,n])=>`<button class="btn srcb ${(ST.theme||'dark')==k?'on':''}" data-th="${k}">${n}</button>`).join('')}</div></div></div>
   <div class="wc"><h3><span>Login</span></h3><div class="sb">
+   <label class="mu" style="display:flex;flex-direction:row;gap:10px;align-items:center"><input type="checkbox" id="lkon" style="width:auto" ${lockActive()?'checked':''}> <b style="color:var(--tx)">Require login to unlock the EFB</b></label>
+   <div class="hint" id="lkonh" style="margin:0">${ST.lock?(lockActive()?'On: the EFB asks for your username and password when it opens and after auto-lock.':'Off: your login is saved but the EFB opens without asking for it.'):'Save a username and password below first, then switch this on.'}</div>
    <label>Username<input id="lku" class="sens" autocomplete="off" value="${esc(ST.lock?ST.lock.name:'')}"></label>
    <label>Login method<select id="lkm" class="sel"><option value="pw" ${!ST.lock||ST.lock.type=='pw'?'selected':''}>Password</option><option value="pat" ${ST.lock&&ST.lock.type=='pat'?'selected':''}>Pattern</option></select></label>
    <div id="lkpw"><label>Password<input id="lkp1" class="sens" type="password" autocomplete="new-password"></label><label>Confirm password<input id="lkp2" class="sens" type="password" autocomplete="new-password"></label></div>
    <div id="lkpt" hidden><div class="hint" id="lkph">Draw a pattern (min. 4 dots)</div><div class="patb" id="lkpb"></div></div>
    <label>Auto-lock<select id="lka" class="sel">${[[0,'Never'],[1,'1 minute'],[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes']].map(([v,n])=>`<option value="${v}" ${(ST.lockMin||0)==v?'selected':''}>${n}</option>`).join('')}</select></label>
-   <div class="bar2" style="margin:0"><button class="btn pri" id="lks">Save login</button>${ST.lock?'<button class="btn" id="lkn">Lock now</button><button class="btn dan" id="lkr">Remove login</button>':''}<span class="mu" id="lkmsg"></span></div>
+   <div class="bar2" style="margin:0"><button class="btn pri" id="lks">Save login</button>${lockActive()?'<button class="btn" id="lkn">Lock now</button><button class="btn dan" id="lkr">Remove login</button>':''}<span class="mu" id="lkmsg"></span></div>
    <div class="hint">This lock keeps casual users away from your EFB. It is not encryption: your data stays in this browser.</div></div></div>
   <div class="wc"><h3><span>Streamer mode</span></h3><div class="sb"><label class="mu" style="display:flex;flex-direction:row;gap:10px;align-items:flex-start"><input type="checkbox" id="stm" style="width:auto;margin-top:3px" ${ST.stream?'checked':''}> <span>Hide private data (IDs, codes, addresses, messages)</span></label></div></div>
   <div class="wc"><h3><span>Language</span></h3><div class="sb"><label>Interface language<select id="slang">${LANGS.map(l=>`<option value="${l[0]}" ${ST.lang==l[0]?'selected':''}>${l[1]}</option>`).join('')}</select></label><div class="hint">Language changes apply after the page reloads.</div></div></div>
   <div class="wc"><h3><span>Live weather network</span></h3><div class="sb"><label>Source for live METAR and ATIS<select id="snet"><option value="vatsim">VATSIM</option><option value="ivao">IVAO</option></select></label></div></div>
   <div class="wc"><h3><span>Data</span></h3><div class="sb"><div class="hint">Backups include checklists, folders, progress and settings. Uploaded PDFs are not included.</div><div class="bar2" style="margin:0"><button class="btn" id="sexp">Export backup</button><button class="btn" id="simp">Import backup</button><button class="btn dan" id="srst">Reset all data</button></div></div></div>
   ${nfSetup()}
-  <div class="wc" style="grid-column:1/-1"><h3><span>Log</span></h3><div class="sb"><div class="bar2" style="margin:0"><select id="lgf" class="sel"><option value="">All</option><option value="error">Errors</option><option value="notif">Notifications</option><option value="ofp">OFP</option><option value="acars">ACARS</option><option value="gsx">GSX</option></select><span style="flex:1"></span><button class="btn" id="lgr">Refresh</button><button class="btn" id="lgc">Copy</button><button class="btn" id="lgd">Download .txt</button><button class="btn dan" id="lgx">Clear</button></div><pre id="lgv" class="sens" style="white-space:pre-wrap;word-break:break-all;margin:0;max-height:320px;overflow:auto;user-select:text;font-size:12px"></pre></div></div></div>`}
+  ${repSetup()}
+  <div class="wc" style="grid-column:1/-1"><h3><span>Log</span></h3><div class="sb"><div class="bar2" style="margin:0"><select id="lgf" class="sel"><option value="">All</option><option value="error">Errors</option><option value="notif">Notifications</option><option value="ofp">OFP</option><option value="acars">ACARS</option><option value="gsx">GSX</option><option value="reports">Reports</option></select><span style="flex:1"></span><button class="btn" id="lgr">Refresh</button><button class="btn" id="lgc">Copy</button><button class="btn" id="lgd">Download .txt</button><button class="btn dan" id="lgx">Clear</button></div><pre id="lgv" class="sens" style="white-space:pre-wrap;word-break:break-all;margin:0;max-height:320px;overflow:auto;user-select:text;font-size:12px"></pre></div></div></div>`}
 const lgText=f=>'--- Diagnostics ---\n'+nfDiag()+'\n--- Log ---\n'+(LG.filter(x=>!f||x.c==f).map(x=>x.t+'  ['+x.c+']  '+x.m).join('\n')||'(empty)');
-function bindSet(){bindNfSetup();$('#snet').value=ST.net;
+function bindSet(){bindNfSetup();bindRepSetup();$('#snet').value=ST.net;
   const lgp=()=>{$('#lgv').textContent=lgText($('#lgf').value)};lgp();$('#lgf').onchange=lgp;$('#lgr').onclick=lgp;
   $('#lgc').onclick=()=>{try{navigator.clipboard.writeText(lgText($('#lgf').value));$('#lgc').textContent=t('Copied ✓')}catch(e){const r=document.createRange();r.selectNodeContents($('#lgv'));getSelection().removeAllRanges();getSelection().addRange(r)}};
   $('#lgd').onclick=()=>dl('EFB-log.txt',lgText(''),'text/plain;charset=utf-8');
@@ -1224,8 +1312,9 @@ function bindSet(){bindNfSetup();$('#snet').value=ST.net;
     if(ty=='pw'){const a=$('#lkp1').value;if(a.length<4)return m.textContent=t('Password too short (min. 4 characters)');if(a!==$('#lkp2').value)return m.textContent=t('Passwords do not match');sec=a}
     else{if(!pend||!pend.ok)return m.textContent=t('Draw a pattern (min. 4 dots)');sec=pend.q}
     const salt=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
-    ST.lock={name:$('#lku').value.trim(),u,type:ty,salt,hash:await lkHash(salt,u+'|'+sec)};saveS();alog('app','Login saved');lockBtn();$('#main').innerHTML=setView();bindSet();$('#lkmsg').textContent=t('Login saved ✓')};
+    ST.lock={name:$('#lku').value.trim(),u,type:ty,salt,hash:await lkHash(salt,u+'|'+sec)};ST.lockOn=true;saveS();alog('app','Login saved');lockBtn();$('#main').innerHTML=setView();bindSet();$('#lkmsg').textContent=t('Login saved ✓')};
   if($('#lkn'))$('#lkn').onclick=lockNow;
+  $('#lkon').onchange=e=>{if(e.target.checked&&!ST.lock){e.target.checked=false;$('#lkmsg').textContent=t('Save a username and password below first, then switch this on.');return}ST.lockOn=e.target.checked;saveS();lockBtn();lockBump();alog('app','Login lock '+(ST.lockOn?'on':'off'));$('#main').innerHTML=setView();bindSet()};
   if($('#lkr'))$('#lkr').onclick=()=>{if(confirm(t('Remove the login?'))){ST.lock=null;ST.lockMin=0;saveS();lockBtn();$('#main').innerHTML=setView();bindSet()}};
   $('#slang').onchange=e=>{ST.lang=e.target.value;saveS();location.reload()};
   $('#snet').onchange=e=>{ST.net=e.target.value;saveS();WC={};vd=null};
@@ -1420,9 +1509,117 @@ function bindCalc(){
     $('#tz_add').onclick=()=>{const z=$('#tz_a').value.trim();if(!tzOk(z))return alert(t('Unknown time zone.'));if(!CS.tz.includes(z))CS.tz.push(z);saveCs();$('#tz_a').value='';tzPaint()};
     now()}}
 
+
+/* ---------- Pilot reports → Discord webhook ---------- */
+ST.rep=Object.assign({hook:'',hooks:{},pilot:'',airline:'',mention:''},ST.rep);ST.rep.hooks=ST.rep.hooks||{};
+let RP={hist:[],draft:{}};try{Object.assign(RP,JSON.parse(localStorage.getItem('jrsim.reports')||'{}'))}catch(e){}if(!Array.isArray(RP.hist))RP.hist=[];
+const saveRp=()=>{RP.hist=RP.hist.slice(0,60);try{localStorage.setItem('jrsim.reports',JSON.stringify(RP))}catch(e){}};
+const HOOKRE=/^https:\/\/(?:ptb\.|canary\.)?(?:discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+/;
+const YN=['','Yes','No'],YNU=['','Yes','No','Unknown'],SEV=['','Low','Medium','High','Critical'];
+const SEVC={Low:0x43A047,Medium:0xFDD835,High:0xFB8C00,Critical:0xE53935};
+/* field: [key,label,type(t|n|a|s),options,required] */
+const RT=[
+ {k:'safety',n:'Safety report',i:'🛑',c:0xE53935,d:'Hazards, safety events and near misses',f:[['cat','Event','s',['','Runway incursion','Level bust','Unstable approach','TCAS RA','GPWS / TAWS warning','Loss of separation','Go-around','Rejected take-off','Hard landing','Tail strike','Wake turbulence','Windshear','Configuration warning','Other'],1],['sev','Severity','s',SEV,1],['atc','ATC informed','s',YN],['act','Action taken','a']]},
+ {k:'damage',n:'Damage report',i:'💥',c:0xFB8C00,d:'Damage to the aircraft found on the ground or in flight',f:[['loc','Location on aircraft','s',['','Nose / radome','Fuselage','Left wing','Right wing','Engine 1','Engine 2','Engine 3','Engine 4','Landing gear','Tail / empennage','Doors','Windows / windshield','Cabin','Other'],1],['cause','Cause','s',['','Ground handling','Bird strike','Lightning strike','FOD','Hail','Hard landing','Tail strike','Unknown','Other']],['found','Discovered','s',['','Walk-around','In flight','After landing','By ground staff','By maintenance']],['sev','Severity','s',SEV],['svc','Aircraft serviceable','s',YNU]]},
+ {k:'maint',n:'Maintenance report',i:'🔧',c:0x1E88E5,d:'Technical defect for the tech log',f:[['ata','System (ATA)','s',['','21 Air conditioning','22 Autoflight','23 Communications','24 Electrical power','25 Equipment / furnishings','26 Fire protection','27 Flight controls','28 Fuel','29 Hydraulics','30 Ice and rain protection','31 Indicating / recording','32 Landing gear','33 Lights','34 Navigation','35 Oxygen','36 Pneumatic','38 Water / waste','49 APU','52 Doors','56 Windows','71-80 Powerplant','Other'],1],['def','Defect','t','',1],['ecam','Warning / ECAM / EICAS message','t'],['mel','MEL reference','t'],['stat','Status','s',['','No-go','Go (MEL deferral)','Go (information only)']]]},
+ {k:'occ',n:'Incident report',i:'🚨',c:0xD81B60,d:'Occurrences, emergencies and diversions',f:[['cat','Occurrence','s',['','Engine failure','System failure','Fire / smoke / fumes','Medical emergency','Diversion','Rejected take-off','Runway excursion','Depressurisation','Fuel emergency','Other'],1],['emg','Emergency declared','s',['','No','PAN PAN','MAYDAY']],['div','Diversion airport','t'],['inj','Injuries','s',['','None','Minor','Serious','Fatal']],['sev','Severity','s',SEV]]},
+ {k:'bird',n:'Bird strike report',i:'🐦',c:0x8D6E63,d:'Bird or wildlife strikes',f:[['num','Number of birds','s',['','1','2-10','11-100','More than 100']],['size','Size','s',['','Small','Medium','Large']],['alt','Altitude (ft)','n'],['spd','Speed (kt)','n'],['part','Part struck','t'],['dmg','Damage','s',YNU],['eff','Effect on flight','s',['','None','Rejected take-off','Precautionary landing','Engine shutdown','Diversion','Other']]]},
+ {k:'turb',n:'Turbulence report',i:'🌪️',c:0x7E57C2,d:'Turbulence encounters',f:[['int','Intensity','s',['','Light','Moderate','Severe','Extreme'],1],['typ','Type','s',['','Clear air (CAT)','In cloud','Mountain wave','Wake turbulence','Convective']],['fl','Flight level','t'],['pos','Position / waypoint','t'],['dur','Duration (min)','n'],['inj','Injuries','s',['','None','Crew','Passengers','Crew and passengers']]]},
+ {k:'fuel',n:'Fuel report',i:'⛽',c:0x00897B,d:'Fuel discrepancies, minimum fuel and emergencies',f:[['typ','Report','s',['','Fuel discrepancy','Minimum fuel','Fuel emergency (MAYDAY FUEL)','Extra fuel uplift','Fuel imbalance','Suspected fuel leak'],1],['unit','Unit','s',['','KG','LBS']],['plan','Planned fuel','n'],['act','Actual fuel','n'],['arr','Fuel at arrival','n']]},
+ {k:'cabin',n:'Cabin report',i:'🧳',c:0x00ACC1,d:'Cabin events, medical and unruly passengers',f:[['ev','Event','s',['','Medical','Unruly passenger','Smoke / fumes in cabin','Cabin equipment failure','Injury','Turbulence injury','Other'],1],['seat','Seat / area','t'],['inj','Injuries','s',['','None','Minor','Serious']],['med','Medical assistance requested','s',YN]]},
+ {k:'sec',n:'Security report',i:'🛡️',c:0x546E7A,d:'Security threats, laser and drone sightings',f:[['ev','Event','s',['','Disruptive passenger','Suspicious item','Unauthorised access','Bomb threat','Laser strike','Drone sighting','Other'],1],['auth','Authorities informed','s',YN],['pos','Position / altitude','t']]},
+ {k:'ground',n:'Ground handling report',i:'🚚',c:0xF9A825,d:'Fuelling, catering, pushback, de-icing and delays',f:[['svc','Service','s',['','Fuelling','Catering','Baggage','Pushback','De-icing','Boarding','Stand / parking','Other'],1],['stand','Stand / gate','t'],['delay','Delay (min)','n']]},
+ {k:'atc',n:'ATC / airspace report',i:'📡',c:0x3949AB,d:'Clearances, communication and airspace events',f:[['unit','ATC unit / frequency','t'],['ev','Event','s',['','Clearance issue','Communication failure','Level bust','Airspace infringement','Separation issue','Wrong frequency','Other'],1]]},
+ {k:'fatigue',n:'Fatigue report',i:'😴',c:0x5E35B1,d:'Fatigue during duty',f:[['kss','Fatigue level (KSS 1-9)','s',['','1 Extremely alert','2','3 Alert','4','5 Neither alert nor sleepy','6','7 Sleepy, no effort to stay awake','8','9 Extremely sleepy'],1],['duty','Duty start (UTC)','t'],['sect','Sector number','n'],['awake','Hours awake','n'],['fac','Contributing factors','a']]},
+ {k:'pirep',n:'Weather report (PIREP)',i:'⛈️',c:0x039BE5,d:'Icing, windshear, thunderstorms and other weather',f:[['ph','Phenomenon','s',['','Icing','Windshear','Turbulence','Thunderstorm','Volcanic ash','Low visibility','Strong winds','Other'],1],['int','Intensity','s',['','Light','Moderate','Severe']],['fl','Flight level / altitude','t'],['pos','Position','t']]},
+ {k:'flight',n:'Flight report',i:'📝',c:0x43A047,d:'General voyage report and remarks after the flight',f:[['off','Block off (UTC)','t'],['to','Take-off (UTC)','t'],['ldg','Landing (UTC)','t'],['on','Block on (UTC)','t'],['fuel','Fuel used','t'],['pax','Passengers','n'],['land','Landing rate (fpm)','n']]}];
+const PHASES=['','Parked / pre-flight','Pushback / start','Taxi out','Take-off','Initial climb','Climb','Cruise','Descent','Approach','Landing','Taxi in','Post-flight'];
+let RPT=null,RPV='new';
+const rpNow=()=>new Date().toISOString().slice(0,16);
+const rpId=k=>(k.slice(0,3).toUpperCase())+'-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+function rpField(key,label,type,opts,req,val){const id='rp_'+key,cls=req?'req':'',v=val==null?'':val;
+  if(type=='s')return`<label class="${cls}">${label}<select id="${id}">${opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+  if(type=='a')return`<label class="full ${cls}">${label}<textarea id="${id}">${esc(v)}</textarea></label>`;
+  return`<label class="${cls}">${label}<input id="${id}" ${type=='n'?'inputmode="decimal"':''} ${type=='dt'?'type="datetime-local"':''} value="${esc(v)}" autocomplete="off"></label>`}
+function repView(){const tabs=`<div class="srcbar"><button class="btn srcb ${RPV=='new'?'on':''}" data-rv="new">New report</button><button class="btn srcb ${RPV=='hist'?'on':''}" data-rv="hist">Sent reports</button></div>`,
+  head=`<h1>Reports (SMS)</h1><div class="mu">Write a report and send it to your airline's Discord channel. Choose a report type to start.</div>${tabs}${HOOKRE.test(ST.rep.hook)||Object.values(ST.rep.hooks).some(x=>HOOKRE.test(x))?'':`<div class="hint" style="color:var(--rd)">${esc(t('Set a valid Discord webhook URL in Settings first.'))}</div>`}`;
+  if(RPV=='hist')return head+(RP.hist.length?`<div class="acl" style="max-height:none">${RP.hist.map((r,i)=>{const T=RT.find(x=>x.k==r.type)||RT[0];return`<div class="am" style="border-left-color:#${T.c.toString(16).padStart(6,'0')}"><div class="ah"><b>${T.i} ${esc(T.n)} · ${esc(r.id)}<span class="rpst ${r.ok?'ok':'bad'}">${r.ok?'Sent':'Failed'}</span></b><span>${esc(new Date(r.at).toLocaleString())}</span></div><pre>${esc((r.v.rp_fn||'')+' '+(r.v.rp_reg||'')+' '+(r.v.rp_dep||'')+(r.v.rp_arr?' → '+r.v.rp_arr:''))}\n${esc((r.v.rp_desc||'').slice(0,300))}</pre>${r.err?`<div class="hint" style="color:var(--rd);margin:4px 0 0">${esc(r.err)}</div>`:''}<div class="ar">${r.ok?'':`<button class="mini" data-rs="${i}">Send again</button>`}<button class="mini" data-rc="${i}">Copy</button><button class="mini" data-rx="${i}">✕</button></div></div>`}).join('')}</div>`:'<div class="empty">No reports yet.</div>');
+  if(!RPT)return head+`<div class="rpg">${RT.map(x=>`<div class="rpc" data-rt="${x.k}" style="--rc:#${x.c.toString(16).padStart(6,'0')}"><b>${x.i} ${esc(x.n)}</b><span>${esc(x.d)}</span></div>`).join('')}</div>`;
+  const T=RT.find(x=>x.k==RPT),D=RP.draft[RPT]||{},g=k=>D[k];
+  return head+`<div class="hc" style="margin-top:12px;border-left:4px solid #${T.c.toString(16).padStart(6,'0')}"><div class="hh"><h2>${T.i} ${esc(T.n)}</h2><div class="bar2" style="margin:0"><button class="btn" id="rpofp">Fill from OFP</button><button class="btn" id="rpclr">Clear form</button><button class="btn" id="rpback">Back</button></div></div>
+   <div class="rpf"><div class="rph">Flight details</div>
+   ${rpField('pilot','Pilot name / ID','t','',1,g('rp_pilot')??ST.rep.pilot)}${rpField('fn','Flight Number','t','',0,g('rp_fn'))}${rpField('cs','Callsign','t','',0,g('rp_cs'))}${rpField('ac','Aircraft Type','t','',0,g('rp_ac'))}${rpField('reg','Registration','t','',0,g('rp_reg'))}${rpField('dep','Departure','t','',0,g('rp_dep'))}${rpField('arr','Arrival','t','',0,g('rp_arr'))}${rpField('dt','Date/time (UTC)','dt','',0,g('rp_dt')||rpNow())}${rpField('ph','Phase of flight','s',PHASES,0,g('rp_ph'))}
+   <div class="rph">Report details</div>${T.f.map(f=>rpField('f_'+f[0],f[1],f[2],f[3],f[4],g('rp_f_'+f[0]))).join('')}
+   ${rpField('desc','Description','a','',1,g('rp_desc'))}
+   <label class="full">Photos (optional, max. 4)<input type="file" id="rpimg" accept="image/*" multiple></label><div class="rpth full" id="rpth"></div></div>
+   <div class="bar2"><button class="btn grn" id="rpsend">Send report</button><span class="mu" id="rpmsg"></span></div></div>`}
+function rpCollect(){const v={};document.querySelectorAll('.rpf [id^="rp_"]').forEach(e=>{v[e.id]=e.value.trim()});return v}
+function rpEmbed(r,img){const T=RT.find(x=>x.k==r.type)||RT[0],v=r.v,F=[];
+  const add=(n,x,inl=true)=>{x=String(x==null?'':x).trim();if(x)F.push({name:String(n).slice(0,256),value:x.slice(0,1024),inline:inl})};
+  add('Report ID',r.id);add('Pilot',v.rp_pilot);add('Flight',[v.rp_fn,v.rp_cs&&'('+v.rp_cs+')'].filter(Boolean).join(' '));add('Aircraft',[v.rp_ac,v.rp_reg].filter(Boolean).join(' · '));
+  add('Route',v.rp_dep||v.rp_arr?(v.rp_dep||'?')+' → '+(v.rp_arr||'?'):'');add('Date/time (UTC)',v.rp_dt?v.rp_dt.replace('T',' ')+'Z':'');add('Phase of flight',v.rp_ph);
+  T.f.forEach(f=>add(f[1],v['rp_f_'+f[0]],f[2]!='a'));
+  let desc=(v.rp_desc||'').slice(0,3500);const tot=()=>F.reduce((a,f)=>a+f.name.length+f.value.length,0)+desc.length+300;while(tot()>5900&&desc.length>100)desc=desc.slice(0,desc.length-200)+'…';
+  const e={title:(T.i+' '+T.n.toUpperCase()).slice(0,256),description:desc,color:SEVC[v.rp_f_sev]||T.c,fields:F.slice(0,25),footer:{text:'JR Sim Solutions · Flight Deck EFB'+(ST.rep.airline?' · '+ST.rep.airline:'')},timestamp:new Date(r.at).toISOString()};
+  if(ST.rep.airline)e.author={name:ST.rep.airline.slice(0,256)};if(img)e.image={url:'attachment://'+img};return e}
+async function rpPost(type,payload,files){const hook=((ST.rep.hooks||{})[type]||ST.rep.hook||'').trim();if(!HOOKRE.test(hook))throw new Error(t('Set a valid Discord webhook URL in Settings first.'));
+  const u=new URL(hook);u.searchParams.set('wait','true');const fd=new FormData();fd.append('payload_json',JSON.stringify(payload));(files||[]).forEach((f,i)=>fd.append('files['+i+']',f.blob,f.name));
+  const res=await fetch(u.toString(),{method:'POST',body:fd});if(!res.ok){let m='HTTP '+res.status;try{const j=await res.json();m+=' '+(j.message||'')}catch(e){}throw new Error(m)}}
+const rpPayload=(r,files)=>({username:((ST.rep.airline||'JR Sim')+' EFB Reports').slice(0,80),content:(ST.rep.mention||'').slice(0,500),embeds:[rpEmbed(r,files&&files[0]&&files[0].name)],allowed_mentions:{parse:['roles','users','everyone']}});
+async function rpSend(r,files){try{await rpPost(r.type,rpPayload(r,files),files);r.ok=1;delete r.err;alog('reports','Sent '+r.id)}catch(e){r.ok=0;r.err=e.message;alog('reports','Failed '+r.id+': '+e.message)}return r.ok}
+const rpImg=(file,i)=>new Promise(ok=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>ok(b?{blob:b,name:'photo'+(i+1)+'.jpg'}:null),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);ok(null)};im.src=u});
+const rpText=r=>{const T=RT.find(x=>x.k==r.type)||RT[0],v=r.v;return[T.n.toUpperCase()+' · '+r.id,'Pilot: '+(v.rp_pilot||''),'Flight: '+(v.rp_fn||'')+' '+(v.rp_cs||''),'Aircraft: '+(v.rp_ac||'')+' '+(v.rp_reg||''),'Route: '+(v.rp_dep||'')+' → '+(v.rp_arr||''),'Date/time (UTC): '+(v.rp_dt||'').replace('T',' '),'Phase: '+(v.rp_ph||''),...T.f.map(f=>v['rp_f_'+f[0]]?f[1]+': '+v['rp_f_'+f[0]]:'').filter(Boolean),'',v.rp_desc||''].join('\n')};
+function bindRep(){const re=()=>{$('#main').innerHTML=repView();bindRep()};
+  document.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{RPV=b.dataset.rv;re()});
+  document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{RPT=b.dataset.rt;re()});
+  document.querySelectorAll('[data-rs]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent=t('Sending…');const r=RP.hist[+b.dataset.rs];await rpSend(r);saveRp();re()});
+  document.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(rpText(RP.hist[+b.dataset.rc]));b.textContent=t('Copied ✓')}catch(e){}});
+  document.querySelectorAll('[data-rx]').forEach(b=>b.onclick=()=>{if(confirm(t('Delete this report from the list?'))){RP.hist.splice(+b.dataset.rx,1);saveRp();re()}});
+  if(!RPT||RPV!='new')return;
+  let imgs=[];const keep=()=>{RP.draft[RPT]=rpCollect();saveRp()};
+  document.querySelectorAll('.rpf [id^="rp_"]').forEach(e=>e.oninput=e.onchange=keep);
+  ['rp_ac','rp_reg','rp_dep','rp_arr','rp_fn','rp_cs'].forEach(i=>{const e=$('#'+i);if(e)e.addEventListener('blur',()=>{e.value=e.value.toUpperCase();keep()})});
+  $('#rpback').onclick=()=>{RPT=null;re()};
+  $('#rpclr').onclick=()=>{delete RP.draft[RPT];saveRp();re()};
+  $('#rpofp').onclick=()=>{const d=O.data;if(!d)return alert(t('No OFP loaded yet. Click “Refresh OFP” at the top.'));const g=d.general||{},s=(i,v)=>{const e=$('#'+i);if(e&&v)e.value=v};
+    s('rp_fn',(g.icao_airline||'')+(g.flight_number||''));s('rp_cs',(d.atc&&d.atc.callsign)||g.callsign);s('rp_ac',(d.aircraft||{}).icaocode);s('rp_reg',(d.aircraft||{}).reg);s('rp_dep',(d.origin||{}).icao_code);s('rp_arr',(d.destination||{}).icao_code);keep()};
+  $('#rpimg').onchange=async e=>{imgs=[];const fs=[...e.target.files].slice(0,4);for(let i=0;i<fs.length;i++){const x=await rpImg(fs[i],i);if(x)imgs.push(x)}
+    $('#rpth').innerHTML=imgs.map(x=>`<img src="${URL.createObjectURL(x.blob)}" alt="">`).join('')};
+  $('#rpsend').onclick=async()=>{const T=RT.find(x=>x.k==RPT),v=rpCollect(),m=$('#rpmsg'),b=$('#rpsend');
+    const miss=[['rp_pilot'],['rp_desc'],...T.f.filter(f=>f[4]).map(f=>['rp_f_'+f[0]])].filter(([k])=>!v[k]);
+    document.querySelectorAll('.rpf [id^="rp_"]').forEach(e=>e.style.borderColor=miss.some(([k])=>k==e.id)?'var(--rd)':'');
+    if(miss.length){m.style.color='var(--rd)';m.textContent=t('Fill in the required fields (*).');return}
+    if(v.rp_pilot&&!ST.rep.pilot){ST.rep.pilot=v.rp_pilot;saveS()}
+    const r={id:rpId(RPT),type:RPT,at:Date.now(),v,ok:0};b.disabled=true;m.style.color='';m.textContent=t('Sending…');
+    const ok=await rpSend(r,imgs);RP.hist.unshift(r);
+    if(ok){delete RP.draft[RPT];saveRp();RPT=null;re();const x=$('.srcbar');if(x)x.insertAdjacentHTML('afterend',`<div class="done">${esc(t('Report sent ✓'))} · ${esc(r.id)}</div>`)}
+    else{saveRp();b.disabled=false;m.style.color='var(--rd)';m.textContent=t('Sending failed: {0}. The report is saved under Sent reports so you can send it again.',r.err)}}}
+function repSetup(){const s=ST.rep;return`<div class="wc" style="grid-column:1/-1"><h3><span>Reports (Discord)</span></h3><div class="sb">
+   <label>Discord webhook URL<input id="rph" class="sens" type="password" autocomplete="off" value="${esc(s.hook)}" style="text-transform:none"></label>
+   <div class="hint">In Discord: channel settings → Integrations → Webhooks → New webhook → Copy webhook URL. Anyone with this URL can post in that channel, so only share it with your pilots.</div>
+   <div class="c2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%"><label>Pilot name / ID<input id="rpp" value="${esc(s.pilot)}"></label><label>Airline name (optional)<input id="rpa" value="${esc(s.airline)}"></label></div>
+   <label>Mention (optional, e.g. &lt;@&amp;role ID&gt; or @here)<input id="rpm" value="${esc(s.mention)}" style="text-transform:none"></label>
+   <details style="width:100%"><summary class="mu" style="cursor:pointer">Separate webhook per report type (optional)</summary><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:8px">${RT.map(x=>`<label>${x.i} ${esc(x.n)}<input data-rph="${x.k}" class="sens" type="password" autocomplete="off" value="${esc(s.hooks[x.k]||'')}" style="text-transform:none"></label>`).join('')}</div></details>
+   <div class="bar2" style="margin:0"><button class="btn pri" id="rps">Save</button><button class="btn" id="rpt">Send test</button><span class="mu" id="rpsm"></span></div></div></div>`}
+function bindRepSetup(){const s=ST.rep,m=()=>$('#rpsm');
+  const store=()=>{s.hook=$('#rph').value.trim();s.pilot=$('#rpp').value.trim();s.airline=$('#rpa').value.trim();s.mention=$('#rpm').value.trim();document.querySelectorAll('[data-rph]').forEach(e=>{const v=e.value.trim();if(v)s.hooks[e.dataset.rph]=v;else delete s.hooks[e.dataset.rph]});saveS()};
+  $('#rps').onclick=()=>{store();const bad=[s.hook,...Object.values(s.hooks)].filter(x=>x&&!HOOKRE.test(x)).length;m().style.color=bad?'var(--rd)':'';m().textContent=bad?t('Set a valid Discord webhook URL in Settings first.'):t('Saved ✓')};
+  $('#rpt').onclick=async()=>{store();m().style.color='';m().textContent=t('Sending…');
+    try{await rpPost('',{username:((s.airline||'JR Sim')+' EFB Reports').slice(0,80),embeds:[{title:'✅ Test from Flight Deck EFB',description:'The report webhook is working.'+(s.pilot?'\nPilot: '+s.pilot:''),color:0x43A047,footer:{text:'JR Sim Solutions · Flight Deck EFB'},timestamp:new Date().toISOString()}]});m().textContent=t('Test sent ✓')}
+    catch(e){m().style.color='var(--rd)';m().textContent=e.message}}}
+
+
+/* ---------- keep the screen on (Screen Wake Lock API) ---------- */
+let WL=null;
+async function wakeSet(){try{if(ST.wake&&'wakeLock' in navigator&&document.visibilityState=='visible'){if(!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null});alog('app','Screen wake lock on')}}
+  else if(WL){await WL.release();WL=null}}catch(e){alog('app','Wake lock: '+e.message)}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')wakeSet()});
+['click','touchend'].forEach(ev=>document.addEventListener(ev,()=>{if(ST.wake&&!WL)wakeSet()},{passive:true}));
+setTimeout(wakeSet,500);
+
 /* ---------- Home ---------- */
 let HT=0;
-const TILES=[['cl','☑','Checklists','Normal and special procedures'],['doc','▤','Documentation','FCOM, SOP, QRH and more'],['ofp','✈','OFP','Your SimBrief flight plan'],['wx','☁','Weather','METAR, ATIS, TAF and NOTAMs'],['ch','⌖','Charts','Chartfox, Navigraph and Lido'],['logbook','📖','Logbook','Your flown flights'],['notif','🔔','Notifications','vPilot messages, SELCAL and contact me'],['acars','✉','ACARS','Hoppie telex and CPDLC'],['gsx','⛽','GSX','Ground services remote'],['pad','✎','Scratchpad','Pen and keyboard notes'],['calc','±','Calculator','Calculator and aviation conversions'],['set','⚙','Settings','Language, network and backup']];
+const TILES=[['cl','☑','Checklists','Normal and special procedures'],['doc','▤','Documentation','FCOM, SOP, QRH and more'],['ofp','✈','OFP','Your SimBrief flight plan'],['wx','☁','Weather','METAR, ATIS, TAF and NOTAMs'],['ch','⌖','Charts','Chartfox, Navigraph and Lido'],['logbook','📖','Logbook','Your flown flights'],['rep','⚠','Reports (SMS)','Safety, damage and maintenance reports'],['notif','🔔','Communication','vPilot messages, SELCAL and contact me'],['acars','✉','ACARS','Hoppie telex and CPDLC'],['gsx','⛽','GSX','Ground services remote'],['pad','✎','Scratchpad','Pen and keyboard notes'],['calc','±','Calculator','Calculator and aviation conversions'],['set','⚙','Settings','Language, network and backup']];
 const clk=()=>{const d=new Date(),f=(o)=>d.toLocaleTimeString('en-GB',o);return[f({timeZone:'UTC',hour:'2-digit',minute:'2-digit'}),f({hour:'2-digit',minute:'2-digit'})]};
 function homeView(){const d=O&&O.data,[u,l]=clk();let fl;
   if(d){const g=d.general||{},o=d.origin||{},de=d.destination||{},a=d.aircraft||{},e=+((d.times||{}).est_time_enroute||0),un=d.params&&d.params.units&&/^K/i.test(d.params.units)?'KG':'LBS';
@@ -1530,35 +1727,145 @@ async function nfPoll(manual){const c=ST.nf;
 function nfList(){const el=$('#nfl');if(!el)return;
   el.innerHTML=NF.msgs.length?NF.msgs.map(m=>{const T=NFT[m.type]||NFT.pm;return`<div class="am" style="border-left-color:${T[1]}"><div class="ah"><b style="color:${T[1]}">${T[0]}</b><span>${esc(m.t)}</span></div><pre>${esc(m.text)}</pre></div>`}).join(''):'<div class="empty">No notifications yet.</div>'}
 const rndTopic=()=>'jrefb-'+Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
-function nfView(){const c=ST.nf;return`<h1>Notifications</h1><div class="mu">Get a sound and a message for vPilot “contact me”, private messages and SELCAL, even when you are away from your PC. Setup for the vPilot plugin is in Settings.</div>
-  <div class="bar2"><span class="mu" id="nfs">${c.topic?(NF.err?esc(t('Connection problem: {0}',NF.err)):esc(t('Listening · last check {0}',NF.at||'–'))):esc(t('Not set up yet. Set a topic in Settings.'))}</span><span style="flex:1"></span><button class="btn" id="nfu">Enable sound</button><button class="btn" id="nft">Test</button><button class="btn" id="nfc">Clear</button><button class="btn" id="nfst">Settings</button></div>
-  <div class="hc"><div id="nfl" class="acl sens"></div></div>`}
-function nfSetup(){const c=ST.nf;return`<div class="wc" style="grid-column:1/-1"><h3><span>Notifications (vPilot)</span></h3><div class="sb">
+function nfView(){return`<div class="cmw"><div class="rmp"><div class="rmu" id="cmv1"></div><div class="rmu" id="cmv2"></div>
+   <div class="rmu"><div class="rml">XPDR <button class="led" id="cmmc" style="flex:none;padding:3px 10px">ALT RPTG</button></div><div class="rmx"><input id="cmxp" maxlength="4" readonly inputmode="none" placeholder="----" autocomplete="off" title="Tap to set the squawk code" style="cursor:pointer"><button class="idn" id="cmid">IDENT</button></div></div>
+   <div class="rmu rmid"><div class="rml">FLT ID <span class="chip" id="cmst"></span></div><b class="sens" id="cmcs"></b><div class="bar2"><button class="btn" id="nfu" title="Enable sound">🔊</button><button class="btn" id="nft">Test</button><button class="btn" id="cmclr">Clear</button><button class="btn" id="nfst">⚙</button></div></div></div>
+  <div class="cmb"><div class="cmtabs" id="cmtabs"></div>
+   <div class="cmm"><div class="cmlog sens" id="cmlog"></div><div class="cmin"><span class="to" id="cmto"></span><input id="cmin" autocomplete="off" spellcheck="false"><button class="btn pri" id="cmsend">Send</button></div></div>
+   <div class="cmct"><h2>ATC nearby</h2><div id="cmctl"><span class="mu">…</span></div></div></div></div>`}
+function nfSetup(){const c=ST.nf;return`<div class="wc" style="grid-column:1/-1"><h3><span>Communication (vPilot)</span></h3><div class="sb">
    <label>Topic (keep it secret)<input id="nftp" class="sens" value="${esc(c.topic)}" style="text-transform:none"></label>
    <label>Server<input id="nfsv" class="sens" value="${esc(c.server)}" style="text-transform:none"></label>
-   <div class="bar2" style="margin:0 0 8px"><button class="btn pri" id="nfsave">Save</button><button class="btn" id="nfgen">Generate topic</button><button class="btn" id="nfcfg">Download Plugin + config</button></div>
+   <label>Bridge key (keep it secret)<input id="nfbk" class="sens" type="password" autocomplete="off" value="${esc(c.bkey||'')}" style="text-transform:none"></label>
+   <div class="hint">The bridge key signs every command from the EFB, so only your EFB can send messages or change your radios. It is written into EfbNotify.cfg when you download the plugin.</div>
+   <div class="bar2" style="margin:0 0 8px"><button class="btn pri" id="nfsave">Save</button><button class="btn" id="nfgen">Generate topic</button><button class="btn" id="nfbkg">Generate key</button><button class="btn" id="nfcfg">Download Plugin + config</button></div>
    <div class="hint">The plugin sends each message to this topic. Unzip the download and put EfbNotify.dll and EfbNotify.cfg together in your vPilot Plugins folder, then restart vPilot.</div>
    <h4 style="margin:14px 0 8px">Background notifications (phone/tablet)</h4>
    <div class="hint">Get alerts while the screen is off or the EFB is closed. They use the notification sound of your device. On iPhone/iPad, first add the EFB to your home screen (iOS 16.4 or later) and turn this on from there.</div>
    <div class="bar2" style="margin:0 0 8px"><button class="btn pri" id="nfpush">Enable background notifications</button><button class="btn" id="nfpoff" ${c.push?'':'hidden'}>Turn off</button><span class="mu" id="nfpm">${pushOK()?(c.push&&Notification.permission=='granted'?'Active on this device ✓':'Off on this device'):'Background notifications need the EFB opened over https (on iPhone/iPad: from the home screen).'}</span></div>
    <h4 style="margin:14px 0 8px">Alerts</h4>
+   <label class="mu" style="display:flex;flex-direction:row;gap:10px;align-items:center"><input type="checkbox" id="nfwk" style="width:auto" ${ST.wake?'checked':''}> <span>Keep the screen on while the EFB is open, so alert sounds keep playing</span></label>
    <label class="mu" style="display:flex;flex-direction:row;gap:10px;align-items:center"><input type="checkbox" id="nfon" style="width:auto" ${c.on?'checked':''}> <span>Notifications on</span></label>
    <label>Volume<input type="range" id="nfv" min="5" max="100" value="${Math.round(c.vol*100)}"></label>
    ${Object.entries(NFT).map(([k,[n]])=>`<div class="nfr"><label style="display:flex;flex-direction:row;gap:8px;align-items:center"><input type="checkbox" style="width:auto" data-nt="${k}" ${c.types[k]?'checked':''}> <b>${n}</b></label><select class="sel" data-ns="${k}">${Object.entries(NFS).map(([a,b])=>`<option value="${a}" ${c.snd[k]==a?'selected':''}>${b}</option>`).join('')}</select><button class="mini" data-nu="${k}">File…</button><button class="mini" data-np="${k}">▶</button></div>`).join('')}</div></div>`}
-function bindNf(){nfList();const c=ST.nf;
-  $('#nfu').onclick=()=>{unlock();nfPlay('pm')};
-  $('#nfst').onclick=()=>tab('set');
-  $('#nft').onclick=async()=>{unlock();const tp=c.topic,sv=(c.server||'https://ntfy.sh').replace(/\/+$/,'');
+function bindNf(){const c=ST.nf;CM.unr=CM.unr||{};
+  cmPaint(1);cmCtrl();
+  $('#nfu').onclick=()=>{unlock();nfPlay('pm')};$('#nfst').onclick=()=>tab('set');
+  $('#nft').onclick=async()=>{unlock();const tp=c.topic,sv=nsv();
     if(!tp){nfAdd({type:'contactme',title:'CONTACT ME',text:'TEST: EHAA_CTR: CONTACT ME',t:new Date().toLocaleTimeString('en-GB')},0);return}
     try{const r=await fetch(sv+'/'+encodeURIComponent(tp),{method:'POST',body:'TEST: EHAA_CTR: CONTACT ME',headers:{Title:'CONTACT ME',Tags:'contactme'}});if(!r.ok)throw new Error('HTTP '+r.status);nfLog('test message posted');nfPoll(true)}
-    catch(e){alert(t('Connection problem: {0}',e.message));nfAdd({type:'contactme',title:'CONTACT ME',text:'TEST (local only): EHAA_CTR: CONTACT ME',t:new Date().toLocaleTimeString('en-GB')},0)}};
-  $('#nfc').onclick=()=>{if(confirm(t('Clear all notifications?'))){NF.msgs=[];saveNf();nfList()}}}
+    catch(e){alert(t('Connection problem: {0}',e.message))}};
+  $('#cmclr').onclick=()=>{if(CM.tab=='alerts'){if(confirm(t('Clear all notifications?'))){NF.msgs=[];saveNf();cmPaint(1)}}else{CM.log=CM.log.filter(x=>x.ch!==CM.tab);saveCm();cmPaint(1)}};
+  $('#cmid').onclick=()=>cmGo('ident',{},'IDENT');
+  $('#cmmc').onclick=()=>{const on=!(CM.st&&CM.st.modec);cmGo('modec',{on},on?'MODE C ON':'MODE C OFF')};
+  $('#cmxp').onclick=()=>numPad('XPDR',(CM.st&&CM.st.xp)||'','xpdr',v=>cmGo('xpdr',{code:v},'SQUAWK '+v));
+  const send=()=>{const i=$('#cmin'),v=i.value.trim();if(!v)return;i.value='';cmCommand(v)};
+  $('#cmsend').onclick=send;$('#cmin').onkeydown=e=>{if(e.key=='Enter')send()};
+  $('.cmw').onclick=e=>{const g=a=>e.target.closest('['+a+']'),x=g('data-cf'),w=g('data-cw'),tx=g('data-ctx'),rx=g('data-crx'),tb=g('data-ctab'),cl=g('data-cclose'),fq=g('data-cfq');
+    if(cl){e.stopPropagation();const k=cl.dataset.cclose;CM.open=(CM.open||[]).filter(z=>z!==k);if(CM.tab==k)CM.tab='gen';saveCm();return cmPaint(1)}
+    if(tb){CM.tab=tb.dataset.ctab;CM.unr[CM.tab]=0;saveCm();if(CM.tab=='alerts'){NF.unread=0;nfBadge()}return cmPaint(1)}
+    if(x){const n=+x.dataset.cf,wh=x.dataset.w,cur=(x.querySelector('b')||x).textContent.trim();
+      return numPad('VHF '+n+(wh=='stby'?' STBY':' ACTIVE'),/\d/.test(cur)?cur:'','freq',v=>cmGo('com',{n,f:v,w:wh},'VHF'+n+(wh=='stby'?' STBY ':' ')+v))}
+    if(w)return cmGo('swap',{n:+w.dataset.cw},'COM'+w.dataset.cw+' SWAP');
+    if(tx)return cmGo('tx',{n:+tx.dataset.ctx},'TX COM'+tx.dataset.ctx);
+    if(rx){const n=+rx.dataset.crx,on=!(CM.st&&CM.st['c'+n+'r']);return cmGo('rx',{n,on},'RX COM'+n+(on?' ON':' OFF'))}
+    if(fq)return cmGo('com',{n:1,f:fq.dataset.cfq,w:'stby'},'VHF1 STBY '+fq.dataset.cfq+' ('+fq.dataset.ccs+')')};
+  const lg=$('#cmlog');if(lg)lg.scrollTop=lg.scrollHeight}
+
+/* ---------- pop-up numpad (frequency 118.000-136.990, squawk 0000-7777) ---------- */
+function numPad(title,cur,mode,done){const fq=mode=='freq',max=fq?6:4;let d='';
+  const keys=fq?['1','2','3','4','5','6','7','8','9','⌫','0','C']:['1','2','3','4','5','6','7','0','⌫','C'];
+  const el=document.createElement('div');el.className='fpw';
+  el.innerHTML=`<div class="fpc"><div class="nph"><b>${esc(title)}</b><span class="npv ph" id="fpv"></span></div><div class="npg">${keys.map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div><div class="npn"><button data-k="x">${esc(t('Cancel'))}</button><button data-k="ok" class="pri">OK</button></div><div class="fpe" id="fpe"></div></div>`;
+  document.body.append(el);const v=el.querySelector('#fpv'),er=el.querySelector('#fpe');
+  const show=()=>{if(!d){v.textContent=cur||(fq?'---.---':'----');v.classList.add('ph');return}v.classList.remove('ph');
+    if(fq){const s=d.padEnd(6,'_');v.textContent=s.slice(0,3)+'.'+s.slice(3)}else v.textContent=d.padEnd(4,'_')};
+  const close=()=>{document.removeEventListener('keydown',kb,true);el.remove()};
+  const ok=()=>{er.textContent='';
+    if(fq){if(d.length<3){er.textContent='118.000 – 136.990';return}const f=+(d.slice(0,3)+'.'+d.slice(3).padEnd(3,'0'));if(!(f>=118&&f<=136.99)){er.textContent='118.000 – 136.990';return}close();done(f.toFixed(3))}
+    else{if(!/^[0-7]{4}$/.test(d)){er.textContent='4 digits, 0 – 7';return}close();done(d)}};
+  const key=k=>{er.textContent='';if(k=='x')return close();if(k=='ok')return ok();if(k=='⌫')d=d.slice(0,-1);else if(k=='C')d='';
+    else if(/^\d$/.test(k)){if(!fq&&k>'7')return;if(fq&&!d&&k!='1')d='1';if(d.length<max)d+=k}show()};
+  const kb=e=>{const m=/^\d$/.test(e.key)?e.key:e.key=='Backspace'?'⌫':e.key=='Enter'?'ok':e.key=='Escape'?'x':e.key=='Delete'?'C':null;if(m){e.preventDefault();e.stopPropagation();key(m)}};
+  document.addEventListener('keydown',kb,true);
+  el.onclick=e=>{if(e.target===el)return close();const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)};show()}
+/* ---------- Communication: EFB ⇄ vPilot bridge (via ntfy, commands signed with HMAC-SHA256) ---------- */
+let CM={tab:'gen',log:[],last:'',open:[],unr:{},st:null,stAt:0,ctl:null};try{Object.assign(CM,JSON.parse(localStorage.getItem('jrsim.comm')||'{}'))}catch(e){}CM.st=null;CM.stAt=0;
+const saveCm=()=>{CM.log=CM.log.slice(-400);try{localStorage.setItem('jrsim.comm',JSON.stringify({tab:CM.tab,log:CM.log,last:CM.last,open:CM.open,unr:CM.unr}))}catch(e){}};
+const SHA_K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+function sha256(b){const l=b.length,n=((l+9+63)>>6)<<6,m=new Uint8Array(n);m.set(b);m[l]=0x80;const dv=new DataView(m.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l/0x20000000));
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];const w=new Uint32Array(64),r=(x,s)=>(x>>>s)|(x<<(32-s));
+  for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0}
+    let[a,bb,c,d,e,f,g,hh]=H;for(let i=0;i<64;i++){const t1=(hh+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+SHA_K[i]+w[i])>>>0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))>>>0;hh=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=bb;bb=a;a=(t1+t2)>>>0}
+    H=[a,bb,c,d,e,f,g,hh].map((x,i)=>(x+H[i])>>>0)}const out=new Uint8Array(32),ov=new DataView(out.buffer);H.forEach((x,i)=>ov.setUint32(i*4,x));return out}
+function hmacHex(k,msg){const E=new TextEncoder();let kb=E.encode(k);if(kb.length>64)kb=sha256(kb);const kp=new Uint8Array(64);kp.set(kb);const mb=E.encode(msg),a=new Uint8Array(64+mb.length);a.set(kp.map(x=>x^0x36));a.set(mb,64);
+  const b=new Uint8Array(96);b.set(kp.map(x=>x^0x5c));b.set(sha256(a),64);return Array.from(sha256(b),x=>x.toString(16).padStart(2,'0')).join('')}
+const rndKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+const cmOnline=()=>CM.stAt&&Date.now()-CM.stAt<45000;
+const cmCs=()=>((CM.st&&CM.st.cs)||acCall()||'').toUpperCase();
+const cmT=ms=>new Date(ms||Date.now()).toLocaleTimeString('en-GB',{timeZone:'UTC',hour:'2-digit',minute:'2-digit'})+'z';
+async function bridgeCmd(c,a){const k=ST.nf.bkey,tp=ST.nf.topic;if(!tp||!k)throw new Error(t('Set a topic and bridge key in Settings first.'));
+  const id=uid()+uid(),ts=Math.floor(Date.now()/1000),p=JSON.stringify(a||{}),sig=hmacHex(k,id+'|'+ts+'|'+c+'|'+p);
+  const r=await fetch(nsv()+'/'+encodeURIComponent(tp+'-cmd'),{method:'POST',body:JSON.stringify({id,ts,c,p,sig})});if(!r.ok)throw new Error('HTTP '+r.status);alog('notif','command '+c)}
+function cmAdd(m){const ch=m.k=='pm'?String(m.from||'').toUpperCase():m.k=='out'&&m.to?String(m.to).toUpperCase():'gen';
+  CM.log.push({k:m.k,from:m.from||'',to:m.to||'',msg:m.msg||'',t:m.t||Date.now(),ch});
+  if(ch!='gen'&&!(CM.open||[]).includes(ch))CM.open=[...(CM.open||[]),ch];
+  if(sec!='notif'||CM.tab!=ch)CM.unr[ch]=(CM.unr[ch]||0)+1;saveCm();if(sec=='notif')cmPaint()}
+const cmSys=(msg,ch)=>cmAdd({k:'sys',msg,to:ch&&ch!='gen'?ch:'',from:''});
+async function cmGo(c,a,label){try{await bridgeCmd(c,a);cmSys('→ '+label+(cmOnline()?'':' (bridge offline: queued for 2 minutes)'))}catch(e){cmSys(e.message)}}
+async function cmCommand(v){const cs=cmCs(),m=v.match(/^\.(\w+)\s*(.*)$/);
+  if(m){const cmd=m[1].toLowerCase(),arg=m[2].trim();
+    if(cmd=='msg'||cmd=='chat'){const mm=arg.match(/^(\S+)\s*(.*)$/);if(!mm)return cmSys('Use: .msg CALLSIGN text');const to=mm[1].toUpperCase();if(!(CM.open||[]).includes(to))CM.open=[...(CM.open||[]),to];CM.tab=to;saveCm();cmPaint(1);if(mm[2])return cmPm(to,mm[2]);return}
+    if(cmd=='wx'||cmd=='metar'){const ic=arg.toUpperCase();if(!/^[A-Z0-9]{4}$/.test(ic))return cmSys('Use: .wx ICAO');WC[ic]=null;const o=await getLive(ic);return cmSys(o.metar||t('No METAR available for {0}.',ic))}
+    if(cmd=='com1'||cmd=='com2'){const f=cn(arg);if(!(f>=118&&f<=136.99))return cmSys('Use: .'+cmd+' 122.800');return cmGo('com',{n:+cmd[3],f:f.toFixed(3),w:'act'},cmd.toUpperCase()+' '+f.toFixed(3))}
+    if(cmd=='x'||cmd=='xpdr'||cmd=='sq'){if(!/^[0-7]{4}$/.test(arg))return cmSys('Use: .x 7000');return cmGo('xpdr',{code:arg},'SQUAWK '+arg)}
+    if(cmd=='ident')return cmGo('ident',{},'IDENT');
+    if(cmd=='close'){if(CM.tab!='gen'&&CM.tab!='alerts'){CM.open=(CM.open||[]).filter(z=>z!==CM.tab);CM.tab='gen';saveCm();cmPaint(1)}return}
+    return cmSys('Commands: .msg CALLSIGN text · .wx ICAO · .com1 / .com2 FREQ · .x CODE · .ident · .close · .help')}
+  if(CM.tab!='gen'&&CM.tab!='alerts')return cmPm(CM.tab,v);
+  try{await bridgeCmd('radio',{msg:v});cmAdd({k:'out',from:cs,msg:v})}catch(e){cmSys(e.message)}}
+async function cmPm(to,v){try{await bridgeCmd('pm',{to,msg:v});cmAdd({k:'out',from:cmCs(),to,msg:v})}catch(e){cmSys(e.message,to)}}
+function cmPaint(full){if(sec!='notif'||!$('#cmv1'))return;const S=CM.st||{},on=cmOnline(),ft=v=>v||'---.---';
+  [1,2].forEach(n=>{$('#cmv'+n).innerHTML=`<div class="rml">VHF ${n}</div><div class="rmd"><div class="rma" data-cf="${n}" data-w="act"><small>ACTIVE</small><b>${esc(ft(S['c'+n]))}</b></div><button class="xfr" data-cw="${n}" title="Transfer">⇆</button><div class="rms" data-cf="${n}" data-w="stby"><small>STBY</small><b>${esc(ft(S['c'+n+'s']))}</b></div></div><div class="leds"><button class="led ${S['c'+n+'t']?'on':''}" data-ctx="${n}">SEL</button><button class="led ${S['c'+n+'r']?'on':''}" data-crx="${n}">RCV</button></div>`});
+  const xp=$('#cmxp');if(xp&&document.activeElement!==xp)xp.value=S.xp||'';$('#cmmc').classList.toggle('on',!!S.modec);
+  const st=$('#cmst');if(!ST.nf.topic){st.className='chip bad';st.textContent='SETUP';st.title=t('Not set up yet. Set a topic in Settings.')}else if(!on){st.className='chip bad';st.textContent='OFFLINE';st.title=t('Bridge offline: install plugin v2 (see Settings).')}else{st.className='chip '+(S.sim?'ok':'warn');st.textContent=S.conn?'ONLINE':'BRIDGE';st.title=(S.conn?'VATSIM connected':'vPilot bridge online')+(S.sim?'':' · sim not connected')}
+  $('#cmcs').textContent=cmCs()||'––––––';
+  const tabs=[['gen','📻 Frequency'],...(CM.open||[]).map(k=>[k,'✉ '+k]),['alerts','🔔 Alerts']],un=k=>k=='alerts'?NF.unread:(CM.unr[k]||0);
+  $('#cmtabs').innerHTML=tabs.map(([k,n])=>`<div class="cmtab ${CM.tab==k?'on':''}" data-ctab="${esc(k)}"><span class="n">${esc(n)}</span>${un(k)&&CM.tab!=k?`<span class="bdg">${un(k)}</span>`:''}${k!='gen'&&k!='alerts'?`<i data-cclose="${esc(k)}" title="Close">✕</i>`:''}</div>`).join('');
+  const inp=$('#cmin');$('.cmin').hidden=CM.tab=='alerts';$('#cmto').textContent=CM.tab=='gen'?'VHF1 '+(S.c1||'---.---'):CM.tab=='alerts'?'CMD':'PM '+CM.tab;inp.placeholder=CM.tab=='alerts'?'.msg CALLSIGN text · .help':'Type a message… (.help for commands)';
+  const lg=$('#cmlog'),atBot=lg.scrollHeight-lg.scrollTop-lg.clientHeight<40,me=cmCs();
+  if(CM.tab=='alerts')lg.innerHTML=`<div class="mu" id="nfs"></div><div id="nfl"></div>`,nfList();
+  else lg.innerHTML=CM.log.filter(x=>x.ch==CM.tab).map(x=>{const hl=x.k=='radio'&&me&&x.msg.toUpperCase().includes(me);return x.k=='sys'?`<div class="msg sys">${esc(x.msg)} · ${cmT(x.t)}</div>`:`<div class="msg ${x.k=='out'?'out':x.k=='pm'?'pm':''} ${hl?'me':''}"><small><b>${esc(x.from||'')}</b> · ${cmT(x.t)}</small>${esc(x.msg)}</div>`}).join('')||'<span class="mu" style="align-self:center">–</span>';
+  if(full||atBot)lg.scrollTop=lg.scrollHeight}
+let TCV=null;
+async function cmCtrl(){const box=$('#cmctl');if(!box)return;
+  try{const d=await netData(),cs=cmCs();let me=null,list=[];
+    if(ST.net=='ivao'){const p=((d.clients&&d.clients.pilots)||[]).find(x=>(x.callsign||'').toUpperCase()==cs);if(p&&p.lastTrack)me={lat:p.lastTrack.latitude,lon:p.lastTrack.longitude};
+      list=((d.clients&&d.clients.atcs)||[]).map(a=>({cs:a.callsign,f:a.atcSession&&a.atcSession.frequency?(+a.atcSession.frequency).toFixed(3):'',name:'',lat:a.lastTrack&&a.lastTrack.latitude,lon:a.lastTrack&&a.lastTrack.longitude,rng:150}))}
+    else{const p=(d.pilots||[]).find(x=>(x.callsign||'').toUpperCase()==cs);if(p)me={lat:p.latitude,lon:p.longitude};
+      if(!TCV||Date.now()-TCV.t>60000){try{TCV={t:Date.now(),d:await(await fetch('https://data.vatsim.net/v3/transceivers-data.json')).json()}}catch(e){TCV={t:Date.now(),d:[]}}}
+      const pos=k=>{const x=(TCV.d||[]).find(y=>y.callsign==k),tr=x&&x.transceivers&&x.transceivers[0];return tr?{lat:tr.latDeg,lon:tr.lonDeg}:{}};
+      list=[...(d.controllers||[]).filter(a=>a.facility>0),...(d.atis||[])].map(a=>({cs:a.callsign,f:a.frequency,name:a.name||'',rng:a.visual_range||50,...pos(a.callsign)}))}
+    const dist=(a,b)=>{const R=3440.065,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+    let rows,note='';
+    if(me){rows=list.filter(a=>a.lat!=null&&a.lon!=null).map(a=>({...a,d:dist(me,a)})).filter(a=>a.d<=a.rng).sort((a,b)=>a.d-b.d)}
+    else{const aps=(W&&W.aps?W.aps.map(a=>a.icao):[]).filter(Boolean);rows=list.filter(a=>aps.some(i=>a.cs.toUpperCase().startsWith(i+'_')||a.cs.toUpperCase().startsWith(i.slice(1)+'_')));note=aps.length?'Not online: showing ATC at '+aps.join(', '):'Not online and no OFP loaded.'}
+    box.innerHTML=(note?`<div class="hint" style="margin:0 0 6px">${esc(note)}</div>`:'')+(rows.length?rows.map(a=>`<div class="cmcr" data-cfq="${esc(a.f)}" data-ccs="${esc(a.cs)}" title="Tap to set VHF 1 standby"><b>${esc(a.cs)}</b><span>${esc(a.f)}</span><small>${esc(a.name||'')}</small><em>${a.d!=null?Math.round(a.d)+' NM':''}</em></div>`).join(''):'<span class="mu">–</span>')}
+  catch(e){box.innerHTML=`<span class="mu">${esc(t('{0} data could not be loaded.',NN()))}</span>`}}
+let cmTick=0;
+async function cmPoll(){const tp=ST.nf.topic;cmTick++;if(!tp)return;const sv=nsv(),act=sec=='notif';if(!act&&cmTick%3)return;
+  try{const r=await fetch(sv+'/'+encodeURIComponent(tp+'-chat')+'/json?poll=1&since='+(CM.last||'10m'));if(r.ok){(await r.text()).split('\n').filter(Boolean).forEach(l=>{let j;try{j=JSON.parse(l)}catch(e){return}if(j.event!=='message')return;CM.last=j.id;let m;try{m=JSON.parse(j.message)}catch(e){return}m.t=(j.time||Date.now()/1000)*1000;cmAdd(m)});saveCm()}}catch(e){}
+  if(act){try{const r=await fetch(sv+'/'+encodeURIComponent(tp+'-state')+'/json?poll=1&since=60s');if(r.ok){const ls=(await r.text()).split('\n').filter(Boolean);for(let i=ls.length-1;i>=0;i--){try{const j=JSON.parse(ls[i]);if(j.event=='message'){CM.st=JSON.parse(j.message);CM.stAt=j.time*1000;break}}catch(e){}}}}catch(e){}
+    cmPaint();if(cmTick%20==0)cmCtrl()}}
+setInterval(cmPoll,3000);
 function bindNfSetup(){const c=ST.nf;
-  $('#nfsave').onclick=()=>{c.topic=$('#nftp').value.trim();c.server=($('#nfsv').value.trim()||'https://ntfy.sh').replace(/\/+$/,'');saveS();NF.last='';NF.init=0;nfLog('saved: '+c.topic+' @ '+c.server);nfPoll(true);if(c.push)pushOn().catch(e=>nfLog('push: '+e.message));$('#nfsave').textContent=t('Saved ✓')};
+  $('#nfsave').onclick=()=>{c.bkey=$('#nfbk').value.trim();c.topic=$('#nftp').value.trim();c.server=($('#nfsv').value.trim()||'https://ntfy.sh').replace(/\/+$/,'');saveS();NF.last='';NF.init=0;nfLog('saved: '+c.topic+' @ '+c.server);nfPoll(true);if(c.push)pushOn().catch(e=>nfLog('push: '+e.message));$('#nfsave').textContent=t('Saved ✓')};
+  $('#nfbkg').onclick=()=>{$('#nfbk').value=rndKey();$('#nfbk').type='text';$('#nfsave').click()};
   $('#nfgen').onclick=()=>{$('#nftp').value=rndTopic();$('#nfsave').click()};
   $('#nftp').onchange=()=>$('#nfsave').click();
-  $('#nfcfg').onclick=()=>{const tp=$('#nftp').value.trim();if(!tp)return alert(t('Enter or generate a topic first.'));const cfg='topic='+tp+'\r\nserver='+($('#nfsv').value.trim()||'https://ntfy.sh')+'\r\n',F='vPilot Plugins JR Sim Solutions EFB/';dl('vPilot_Plugins_JR_Sim_Solutions_EFB.zip',mkZip([[F,null],[F+'EfbNotify.dll',b64bytes(PLUGIN_DLL)],[F+'EfbNotify.cfg',new TextEncoder().encode(cfg)]]),'application/zip');nfLog('plugin + config downloaded')};
-  $('#nfon').onchange=e=>{c.on=e.target.checked;saveS();pushPrefs()};$('#nfv').oninput=e=>{c.vol=e.target.value/100;saveS()};
+  $('#nfcfg').onclick=()=>{const tp=$('#nftp').value.trim();if(!tp)return alert(t('Enter or generate a topic first.'));const cfg='topic='+tp+'\r\nserver='+($('#nfsv').value.trim()||'https://ntfy.sh')+'\r\nkey='+$('#nfbk').value.trim()+'\r\n',F='vPilot Plugins JR Sim Solutions EFB/';dl('vPilot_Plugins_JR_Sim_Solutions_EFB.zip',mkZip([[F,null],[F+'EfbNotify.dll',b64bytes(PLUGIN_DLL)],[F+'EfbNotify.cfg',new TextEncoder().encode(cfg)]]),'application/zip');nfLog('plugin + config downloaded')};
+  $('#nfon').onchange=e=>{c.on=e.target.checked;saveS();pushPrefs()};
+  $('#nfwk').onchange=e=>{ST.wake=e.target.checked;saveS();wakeSet()};$('#nfv').oninput=e=>{c.vol=e.target.value/100;saveS()};
   document.querySelectorAll('[data-nt]').forEach(b=>b.onchange=()=>{c.types[b.dataset.nt]=b.checked?1:0;saveS();pushPrefs()});
   const pm=$('#nfpm'),pb=$('#nfpush'),po=$('#nfpoff');if(!pushOK())pb.disabled=true;
   pb.onclick=async()=>{pb.disabled=true;pm.textContent=t('Loading…');try{await pushOn();pm.textContent=t('Active on this device ✓');po.hidden=false}catch(e){pm.textContent=t('Background notifications failed: {0}',e.message);nfLog('push: '+e.message)}pb.disabled=false};
@@ -1620,6 +1927,7 @@ async function render(){
   if(sec=='set'){$('#main').innerHTML=setView();bindSet();return}
   if(sec=='ch'){$('#main').innerHTML=chView();bindCh();return}
   if(sec=='logbook'){LBE=null;LBT='log';$('#main').innerHTML=lbView();bindLb();return}
+  if(sec=='rep'){$('#main').innerHTML=repView();bindRep();return}
   if(sec=='notif'){NF.unread=0;nfBadge();$('#main').innerHTML=nfView();bindNf();return}
   if(sec=='acars'){$('#main').innerHTML=acView();bindAc();return}
   if(sec=='gsx'){$('#main').innerHTML=gsxView();bindGsx();return}
@@ -1691,10 +1999,10 @@ function patW(box,done){box.innerHTML='<svg width="240" height="240"><polyline f
   const end=()=>{if(!on)return;on=false;cur=null;draw();done(seq.join('-'),seq.length)};box.onpointerup=end;box.onpointercancel=end;
   return{reset(){if(on)return;seq=[];cur=null;draw()}}}
 let locked=false,lockT=0,lkFail=0;
-function lockBtn(){const b=$('#lockb');if(b)b.hidden=!ST.lock}
-function lockBump(){clearTimeout(lockT);if(ST.lock&&ST.lockMin&&!locked)lockT=setTimeout(lockNow,ST.lockMin*60000)}
+function lockBtn(){const b=$('#lockb');if(b)b.hidden=!lockActive()}
+function lockBump(){clearTimeout(lockT);if(lockActive()&&ST.lockMin&&!locked)lockT=setTimeout(lockNow,ST.lockMin*60000)}
 ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{if(!locked)lockBump()},{passive:true,capture:true}));
-function lockNow(){if(!ST.lock)return;locked=true;clearTimeout(lockT);if(sec!='home')tab('home');
+function lockNow(){if(!lockActive())return;locked=true;clearTimeout(lockT);if(sec!='home')tab('home');
   let el=$('#lock');if(!el){el=document.createElement('div');el.id='lock';document.body.append(el)}
   const L=ST.lock,pt=L.type=='pat';
   el.innerHTML=`<div class="lkc"><div class="lkb">JR Sim Solutions</div><div class="mu" style="margin-bottom:14px">Flight Deck EFB · ${esc(t('Locked'))}</div>
@@ -1713,10 +2021,10 @@ function setTheme(k){ST.theme=k;saveS();document.documentElement.dataset.theme=k
 function setStream(on){ST.stream=!!on;saveS();document.body.classList.toggle('stream',ST.stream);const b=$('#strm');if(b){b.classList.toggle('rec',ST.stream);b.textContent=ST.stream?t('STREAMER ON'):t('Streamer')}const c=$('#stm');if(c)c.checked=ST.stream;alog('app','Streamer mode '+(ST.stream?'on':'off'))}
 $('#strm').onclick=()=>setStream(!ST.stream);$('#lockb').onclick=lockNow;lockBtn();document.body.classList.toggle('stream',!!ST.stream);if(ST.stream){$('#strm').classList.add('rec');$('#strm').textContent=t('STREAMER ON')}
 tx('readwrite',o=>o.delete('bg')).catch(()=>{});$('#brand').onclick=()=>tab('home');$('#rfo').onclick=refreshOfp;$('#set').onclick=()=>tab('set');
-if(/[?&]notif=1/.test(location.search)){sec='notif';V={t:'notif',id:null};try{history.replaceState(null,'',location.pathname)}catch(e){}}
+{const q=new URLSearchParams(location.search),qt=q.get('tab')||(q.get('notif')?'notif':'');if(qt&&(NT.includes(qt)||qt=='cl'||qt=='doc')){sec=qt;V={t:NT.includes(qt)?qt:'folder',id:null};try{history.replaceState(null,'',location.pathname)}catch(e){}}}
 render();
 if(ST.lang!='en')xl(document.body);
-if(ST.lock)lockNow();
+if(lockActive())lockNow();
 </script>
 </body>
 </html>
