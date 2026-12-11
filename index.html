@@ -1,6 +1,6 @@
 <!--
   ==============================================================================
-  Flight Deck Document Hub (Version 0.9.36)
+  Flight Deck Document Hub (Version 0.9.37)
   Copyright (c) 2026 JR Solutions Group / JR Sim Solutions. All rights reserved.
 
   Legal Owner:         JR Solutions Group (Owner: Jeroen R.)
@@ -212,6 +212,17 @@ html.lk body>*:not(#lock){filter:blur(18px)}html.lk body{overflow:hidden}
 .cmct{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:10px;overflow:auto}.cmct h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--am);margin:0 0 8px}
 .cmcr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px;border-radius:var(--r);background:var(--p2);margin-bottom:6px;cursor:pointer;font-size:13px}.cmcr:hover{outline:1px solid var(--am)}
 .cmcr b{font-family:ui-monospace,Consolas,monospace}.cmcr span{color:var(--bl);font:700 13px ui-monospace,Consolas,monospace;text-align:right}.cmcr small{color:var(--mu);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmcr em{font-style:normal;color:var(--mu);font-size:11px;text-align:right}
+.cc{color:var(--cc)!important}:root[data-theme=light] .cc{color:color-mix(in srgb,var(--cc) 72%,#000)!important}
+.ti.tcat{box-shadow:inset 3px 0 0 var(--cc)}
+.card.catc{border-left:4px solid var(--cc);background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 14%,var(--p1)),var(--p1) 70%)}.card.catc b{color:var(--cc)}:root[data-theme=light] .card.catc b{color:color-mix(in srgb,var(--cc) 72%,#000)}
+.cblk{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--cc);margin-right:10px;vertical-align:middle;position:relative;top:-2px}
+.chnav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.chcr{font-size:13px;color:var(--mu)}.chcr a{cursor:pointer;color:var(--bl)}.chcr a:hover{text-decoration:underline}
+.chf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px}.chf input{flex:1;min-width:220px;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:7px 10px;color:var(--tx)}
+.imgv{background:#fff;border:1px solid var(--ln);border-radius:var(--r);overflow:auto;max-height:calc(100vh - 240px);padding:10px;text-align:center}.imgv img{max-width:100%;height:auto;cursor:zoom-in}.imgv.full img{max-width:none;cursor:zoom-out}
+.apf{width:min(460px,94vw)}.apf label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu);margin-bottom:10px}.apf input{width:100%;padding:8px 10px;background:var(--p2);border:1px solid var(--ln);border-radius:var(--r);color:var(--tx);font-size:14px}
+.apf .apv{color:var(--am);font-family:ui-monospace,Consolas,monospace}.cbx{position:relative}.cbl{position:absolute;left:0;right:0;top:100%;margin-top:2px;max-height:180px;overflow:auto;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.cbl[hidden]{display:none}.cbl div{padding:6px 10px;cursor:pointer;color:var(--tx);font-size:13px}.cbl div.on,.cbl div:hover{background:var(--on)}
+.gsst{font-weight:700;font-size:13px;color:var(--mu)}.gsst.ok{color:var(--gr)}.gsst.bad{color:var(--rd)}
 footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);background:var(--p1);border-top:1px solid var(--ln)}
 @media(max-width:800px){#app{flex-direction:column}aside{width:100%;max-height:38vh}.split{grid-template-columns:1fr}main{padding:16px}.brand small,.sim{display:none}textarea{height:300px}}
 @media print{header,aside,footer,.head .btn{display:none}body{background:#fff}}
@@ -224,7 +235,7 @@ footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);ba
   <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="lockb" hidden title="Lock">🔒</button><button class="btn" id="strm" title="Streamer mode: hide private data">Streamer</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
 </header>
 <div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
-<footer>By: JR Sim Solutions // Version 0.9.36</footer>
+<footer>By: JR Sim Solutions // Version 0.9.37</footer>
 <input type="file" id="file" hidden>
 <script>
 /* ---------- seed checklists (Markdown format, same as the editor) ---------- */
@@ -889,6 +900,39 @@ On: the EFB asks for your username and password when it opens and after auto-loc
 Off: your login is saved but the EFB opens without asking for it.¦Uit: je login is opgeslagen, maar de EFB opent zonder erom te vragen.¦Aus: Deine Anmeldung ist gespeichert, aber das EFB öffnet ohne Abfrage.¦Désactivé : votre connexion est enregistrée mais l’EFB s’ouvre sans la demander.¦Desactivado: tu acceso está guardado, pero el EFB se abre sin pedirlo.¦Desativado: seu login está salvo, mas o EFB abre sem pedir.
 Save a username and password below first, then switch this on.¦Sla hieronder eerst een gebruikersnaam en wachtwoord op en zet dit daarna aan.¦Speichere unten zuerst Benutzername und Passwort und schalte dies dann ein.¦Enregistrez d’abord un identifiant et un mot de passe ci-dessous, puis activez ceci.¦Guarda primero un usuario y contraseña abajo y luego activa esto.¦Salve primeiro um usuário e senha abaixo e depois ative isto.
 Keep the screen on while the EFB is open, so alert sounds keep playing¦Houd het scherm aan zolang de EFB open is, zodat meldingsgeluiden blijven klinken¦Bildschirm anlassen, solange das EFB geöffnet ist, damit Alarmtöne weiter abgespielt werden¦Garder l’écran allumé tant que l’EFB est ouvert, pour que les sons d’alerte continuent¦Mantener la pantalla encendida con el EFB abierto, para que los sonidos de alerta sigan sonando¦Manter a tela ligada com o EFB aberto, para que os sons de alerta continuem
+Online charts:¦Online kaarten:¦Online-Karten:¦Cartes en ligne :¦Cartas en línea:¦Cartas online:
+Your airport charts. Add an airport with “+ Folder”, then upload PDF or image charts into its categories.¦Je luchthavenkaarten. Voeg een luchthaven toe met “+ Map” en upload daarna PDF- of afbeeldingskaarten in de categorieën.¦Deine Flughafenkarten. Füge mit „+ Ordner“ einen Flughafen hinzu und lade dann PDF- oder Bildkarten in seine Kategorien hoch.¦Vos cartes d’aéroport. Ajoutez un aéroport avec « + Dossier », puis téléversez des cartes PDF ou image dans ses catégories.¦Tus cartas de aeropuerto. Añade un aeropuerto con «+ Carpeta» y sube cartas PDF o de imagen a sus categorías.¦Suas cartas de aeroporto. Adicione um aeroporto com “+ Pasta” e envie cartas em PDF ou imagem para as categorias.
+Search airport, ICAO, IATA or country…¦Zoek luchthaven, ICAO, IATA of land…¦Flughafen, ICAO, IATA oder Land suchen…¦Rechercher aéroport, OACI, IATA ou pays…¦Buscar aeropuerto, OACI, IATA o país…¦Pesquisar aeroporto, ICAO, IATA ou país…
+All countries ({0})¦Alle landen ({0})¦Alle Länder ({0})¦Tous les pays ({0})¦Todos los países ({0})¦Todos os países ({0})
+No country¦Geen land¦Kein Land¦Aucun pays¦Sin país¦Sem país
+{0} of {1} airports¦{0} van {1} luchthavens¦{0} von {1} Flughäfen¦{0} sur {1} aéroports¦{0} de {1} aeropuertos¦{0} de {1} aeroportos
+No airports yet. Click “+ Folder” to add your first airport.¦Nog geen luchthavens. Klik op “+ Map” om je eerste luchthaven toe te voegen.¦Noch keine Flughäfen. Klicke auf „+ Ordner“, um deinen ersten Flughafen hinzuzufügen.¦Aucun aéroport. Cliquez sur « + Dossier » pour ajouter votre premier aéroport.¦Aún no hay aeropuertos. Pulsa «+ Carpeta» para añadir tu primer aeropuerto.¦Ainda não há aeroportos. Clique em “+ Pasta” para adicionar o primeiro.
+No airports match your search.¦Geen luchthavens gevonden.¦Keine passenden Flughäfen gefunden.¦Aucun aéroport ne correspond à la recherche.¦Ningún aeropuerto coincide con la búsqueda.¦Nenhum aeroporto corresponde à pesquisa.
+← All airports¦← Alle luchthavens¦← Alle Flughäfen¦← Tous les aéroports¦← Todos los aeropuertos¦← Todos os aeroportos
+New airport¦Nieuwe luchthaven¦Neuer Flughafen¦Nouvel aéroport¦Nuevo aeropuerto¦Novo aeroporto
+Airport name *¦Naam luchthaven *¦Flughafenname *¦Nom de l’aéroport *¦Nombre del aeropuerto *¦Nome do aeroporto *
+Country¦Land¦Land¦Pays¦País¦País
+Folder name:¦Mapnaam:¦Ordnername:¦Nom du dossier :¦Nombre de carpeta:¦Nome da pasta:
+Create¦Aanmaken¦Erstellen¦Créer¦Crear¦Criar
+Enter the airport name.¦Vul de naam van de luchthaven in.¦Gib den Flughafennamen ein.¦Saisissez le nom de l’aéroport.¦Introduce el nombre del aeropuerto.¦Digite o nome do aeroporto.
+ICAO must be exactly 4 characters.¦ICAO moet precies 4 tekens zijn.¦ICAO muss genau 4 Zeichen haben.¦L’OACI doit comporter exactement 4 caractères.¦El OACI debe tener exactamente 4 caracteres.¦O ICAO deve ter exatamente 4 caracteres.
+IATA must be exactly 3 characters.¦IATA moet precies 3 tekens zijn.¦IATA muss genau 3 Zeichen haben.¦L’IATA doit comporter exactement 3 caractères.¦El IATA debe tener exactamente 3 caracteres.¦O IATA deve ter exatamente 3 caracteres.
+An airport with ICAO {0} already exists.¦Er bestaat al een luchthaven met ICAO {0}.¦Ein Flughafen mit ICAO {0} existiert bereits.¦Un aéroport avec l’OACI {0} existe déjà.¦Ya existe un aeropuerto con OACI {0}.¦Já existe um aeroporto com ICAO {0}.
+Select an airport or category folder first.¦Kies eerst een luchthaven- of categoriemap.¦Wähle zuerst einen Flughafen- oder Kategorieordner.¦Sélectionnez d’abord un dossier d’aéroport ou de catégorie.¦Selecciona primero una carpeta de aeropuerto o categoría.¦Selecione primeiro uma pasta de aeroporto ou categoria.
+{0} is not a PDF or image (PNG, JPG, WEBP).¦{0} is geen PDF of afbeelding (PNG, JPG, WEBP).¦{0} ist kein PDF oder Bild (PNG, JPG, WEBP).¦{0} n’est pas un PDF ou une image (PNG, JPG, WEBP).¦{0} no es un PDF ni una imagen (PNG, JPG, WEBP).¦{0} não é um PDF ou imagem (PNG, JPG, WEBP).
+Image¦Afbeelding¦Bild¦Image¦Imagen¦Imagem
+Upload PDF or image charts (PNG, JPG, WEBP) into a category.¦Upload PDF- of afbeeldingskaarten (PNG, JPG, WEBP) in een categorie.¦Lade PDF- oder Bildkarten (PNG, JPG, WEBP) in eine Kategorie hoch.¦Téléversez des cartes PDF ou image (PNG, JPG, WEBP) dans une catégorie.¦Sube cartas PDF o de imagen (PNG, JPG, WEBP) a una categoría.¦Envie cartas em PDF ou imagem (PNG, JPG, WEBP) para uma categoria.
+Airport charts and online sources¦Luchthavenkaarten en online bronnen¦Flughafenkarten und Online-Quellen¦Cartes d’aéroport et sources en ligne¦Cartas de aeropuerto y fuentes en línea¦Cartas de aeroporto e fontes online
+GSX web remote address¦GSX-webremote-adres¦GSX-Web-Remote-Adresse¦Adresse de la télécommande web GSX¦Dirección del control web de GSX¦Endereço do controle web do GSX
+On the simulator PC, enter only 8744. On a tablet or phone, enter the IP address of the PC from GSX → Settings → Network.¦Op de simulator-pc vul je alleen 8744 in. Op een tablet of telefoon vul je het IP-adres van de pc in uit GSX → Settings → Network.¦Auf dem Simulator-PC nur 8744 eingeben. Auf Tablet oder Handy die IP-Adresse des PCs aus GSX → Settings → Network eingeben.¦Sur le PC du simulateur, saisissez seulement 8744. Sur une tablette ou un téléphone, saisissez l’adresse IP du PC indiquée dans GSX → Settings → Network.¦En el PC del simulador, escribe solo 8744. En una tableta o móvil, escribe la IP del PC que aparece en GSX → Settings → Network.¦No PC do simulador, digite apenas 8744. Em tablet ou celular, digite o IP do PC mostrado em GSX → Settings → Network.
+Open GSX remote¦GSX-remote openen¦GSX-Remote öffnen¦Ouvrir la télécommande GSX¦Abrir control de GSX¦Abrir controle do GSX
+If the browser asks for access to your local network, choose Allow.¦Vraagt de browser om toegang tot je lokale netwerk, kies dan Allow.¦Fragt der Browser nach Zugriff auf dein lokales Netzwerk, wähle Zulassen.¦Si le navigateur demande l’accès à votre réseau local, choisissez Autoriser.¦Si el navegador pide acceso a tu red local, elige Permitir.¦Se o navegador pedir acesso à sua rede local, escolha Permitir.
+This EFB runs over https, so the browser cannot show the GSX remote (http on your local network) inside it. Open it in a separate window instead.¦Deze EFB draait via https, dus de browser kan de GSX-remote (http op je lokale netwerk) er niet in tonen. Open hem in een apart venster.¦Dieses EFB läuft über https, daher kann der Browser die GSX-Remote (http im lokalen Netzwerk) nicht darin anzeigen. Öffne sie in einem eigenen Fenster.¦Cet EFB fonctionne en https : le navigateur ne peut pas y afficher la télécommande GSX (http sur votre réseau local). Ouvrez-la dans une fenêtre séparée.¦Este EFB funciona por https, así que el navegador no puede mostrar dentro el control de GSX (http en tu red local). Ábrelo en una ventana aparte.¦Este EFB roda via https, então o navegador não pode mostrar o controle do GSX (http na rede local) dentro dele. Abra-o em uma janela separada.
+This address points to this device itself. On a tablet or phone, use the IP address of your PC from GSX → Settings → Network.¦Dit adres wijst naar dit apparaat zelf. Gebruik op een tablet of telefoon het IP-adres van je pc uit GSX → Settings → Network.¦Diese Adresse zeigt auf dieses Gerät selbst. Verwende auf Tablet oder Handy die IP-Adresse deines PCs aus GSX → Settings → Network.¦Cette adresse désigne cet appareil lui-même. Sur tablette ou téléphone, utilisez l’adresse IP de votre PC (GSX → Settings → Network).¦Esta dirección apunta a este mismo dispositivo. En tableta o móvil, usa la IP de tu PC de GSX → Settings → Network.¦Este endereço aponta para este próprio dispositivo. Em tablet ou celular, use o IP do PC em GSX → Settings → Network.
+No GSX address set yet. In GSX Pro (4.0.6 or later) the web remote runs on port 8744: see GSX → Settings → Network.¦Nog geen GSX-adres ingesteld. In GSX Pro (vanaf 4.0.6) draait de webremote op poort 8744: zie GSX → Settings → Network.¦Noch keine GSX-Adresse festgelegt. In GSX Pro (ab 4.0.6) läuft die Web-Remote auf Port 8744: siehe GSX → Settings → Network.¦Aucune adresse GSX définie. Dans GSX Pro (4.0.6 ou plus), la télécommande web utilise le port 8744 : voir GSX → Settings → Network.¦Aún no hay dirección de GSX. En GSX Pro (4.0.6 o superior) el control web usa el puerto 8744: ver GSX → Settings → Network.¦Nenhum endereço do GSX definido. No GSX Pro (4.0.6 ou superior) o controle web usa a porta 8744: veja GSX → Settings → Network.
+Checking GSX…¦GSX controleren…¦GSX wird geprüft…¦Vérification de GSX…¦Comprobando GSX…¦Verificando GSX…
+GSX connected¦GSX verbonden¦GSX verbunden¦GSX connecté¦GSX conectado¦GSX conectado
+GSX not reachable¦GSX niet bereikbaar¦GSX nicht erreichbar¦GSX injoignable¦GSX no accesible¦GSX inacessível
 Pen and keyboard notes¦Notities met pen en toetsenbord¦Notizen mit Stift und Tastatur¦Notes au stylet et au clavier¦Notas con lápiz y teclado¦Notas com caneta e teclado
 Language, network and backup¦Taal, netwerk en back-up¦Sprache, Netzwerk und Backup¦Langue, réseau et sauvegarde¦Idioma, red y copia de seguridad¦Idioma, rede e backup
 Skip this section? All open items will be marked as overridden.¦Deze sectie overslaan? Alle openstaande items worden als overschreven gemarkeerd.¦Diesen Abschnitt überspringen? Alle offenen Punkte werden als übersteuert markiert.¦Ignorer cette section ? Tous les points ouverts seront marqués comme contournés.¦¿Omitir esta sección? Todos los puntos abiertos se marcarán como omitidos.¦Pular esta seção? Todos os itens abertos serão marcados como ignorados.
@@ -951,11 +995,11 @@ if(MIGRATE_OLD&&!localStorage.getItem(SK('migrated-db')))(async()=>{try{const ol
 const tx=async(m,f)=>{const d=await db;return new Promise((res,rej)=>{const t=d.transaction('pdf',m),o=f(t.objectStore('pdf'));t.oncomplete=()=>res(o.result);t.onerror=()=>rej(t.error)})};
 
 /* ---------- state ---------- */
-let sec='home',sel=null,V={t:'home',id:null},url=null;const NT=['home','ofp','wx','set','ch','gsx','pad','acars','notif','logbook','calc','rep'];
+let sec='home',sel=null,V={t:'home',id:null},url=null;const NT=['home','ofp','wx','set','gsx','pad','acars','notif','logbook','calc','rep'];
 const get=id=>S.nodes.find(n=>n.id===id);
 const logoOf=n=>{for(let x=n,i=0;x&&i<12;x=get(x.parent),i++)if(x.logo)return{src:x.logo,own:x===n};return null};
 const lgi=n=>{const L=logoOf(n);return L?`<img class="lgi ${L.own?'':'inh'}" src="${L.src}" alt="">`:''};
-const kids=(s,p)=>S.nodes.filter(n=>n.sec===s&&n.parent===p).sort((a,b)=>(b.type=='folder')-(a.type=='folder')||a.name.localeCompare(b.name,'en'));
+const kids=(s,p)=>S.nodes.filter(n=>n.sec===s&&n.parent===p).sort((a,b)=>(b.type=='folder')-(a.type=='folder')||(a.ord!=null&&b.ord!=null?a.ord-b.ord:a.ord!=null?-1:b.ord!=null?1:a.name.localeCompare(b.name,'en')));
 const path=id=>{const n=get(id);return n?(n.parent?path(n.parent)+' / ':'')+n.name:''};
 const dl=(name,content,type)=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 const exportMd=(name,md)=>{if(!/^#\s/m.test(md))md='# '+name+'\n'+md;dl((name.replace(/[^\w.-]+/g,'_').replace(/^_+|_+$/g,'')||'checklist')+'.md',md,'text/markdown;charset=utf-8')};
@@ -976,26 +1020,28 @@ function secsHTML(T,c,mode,ed){return`<div class="secs">`+T.secs.filter(s=>mode=
 
 /* ---------- actions ---------- */
 function newFolder(){if(sec=='cl'&&!sel)return alert(t('Select General or Airline Specific first.'));
+  if(sec=='ch'){const s=get(sel);if(!s||isAp(s))return apForm()}
   const n=prompt(t('Folder name (e.g. aircraft, airline or topic):'));if(!n||!n.trim())return;
   S.nodes.push({id:uid(),sec,parent:sel,type:'folder',name:n.trim()});if(sel)S.open[sel]=1;save();render()}
 function upload(){if(sec=='cl'&&!sel)return alert(t('Select a folder (General or an airline) first to place the checklist in.'));
-  const f=$('#file');f.accept=sec=='cl'?'.md,.markdown,.txt':'application/pdf,.pdf';f.multiple=true;f.value='';f.onchange=async()=>{
+  if(sec=='ch'&&!sel)return alert(t('Select an airport or category folder first.'));
+  const f=$('#file');f.accept=sec=='cl'?'.md,.markdown,.txt':sec=='ch'?'application/pdf,.pdf,image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp':'application/pdf,.pdf';f.multiple=true;f.value='';f.onchange=async()=>{
     for(const x of f.files){const nm=x.name.replace(/\.[^.]+$/,'');
       if(sec=='cl'){const md=await x.text();S.nodes.push({id:uid(),sec,parent:sel,type:'file',name:title(md)==='Untitled checklist'?nm:sname(md),md})}
-      else{if(!/pdf$/i.test(x.name)){alert(t('{0} is not a PDF.',x.name));continue}const id=uid();await tx('readwrite',o=>o.put(x,id));S.nodes.push({id,sec,parent:sel,type:'file',name:nm})}}
+      else{const isImg=sec=='ch'&&(/^image\/(png|jpeg|webp)$/i.test(x.type)||/\.(png|jpe?g|webp)$/i.test(x.name)),isPdf=/pdf$/i.test(x.name)||x.type=='application/pdf';if(!isPdf&&!isImg){alert(t(sec=='ch'?'{0} is not a PDF or image (PNG, JPG, WEBP).':'{0} is not a PDF.',x.name));continue}const id=uid();await tx('readwrite',o=>o.put(x,id));S.nodes.push({id,sec,parent:sel,type:'file',name:nm,...(isImg?{img:1,ext:(x.name.match(/\.([^.]+)$/)||[,'png'])[1].toLowerCase()}:{})})}}
     if(sel)S.open[sel]=1;save();render()};f.click()}
 async function del(){const n=get(sel);if(!n||n.lock)return;
   if(!confirm(t('Delete "{0}" and everything inside it? This cannot be undone.',n.name)))return;
   const ids=[],walk=i=>{ids.push(i);S.nodes.filter(x=>x.parent===i).forEach(x=>walk(x.id))};walk(n.id);
-  for(const i of ids)if(sec=='doc'&&get(i).type=='file')await tx('readwrite',o=>o.delete(i));
+  for(const i of ids)if((sec=='doc'||sec=='ch')&&get(i).type=='file')await tx('readwrite',o=>o.delete(i));
   S.nodes=S.nodes.filter(x=>!ids.includes(x.id));ids.forEach(i=>delete S.checks[i]);
   sel=n.parent;V={t:'folder',id:sel};save();render()}
 function open(id){const n=get(id);if(n.type=='folder'){S.open[id]=!S.open[id]||V.id!==id?1:0;sel=id;V={t:'folder',id};save()}
-  else{sel=n.parent;V={t:n.sec=='cl'?'cl':'pdf',id,tab:0};S.recent=[id,...(S.recent||[]).filter(x=>x!==id)].slice(0,3);save()}render()}
+  else{sel=n.parent;V={t:n.sec=='cl'?'cl':n.img?'img':'pdf',id,tab:0};S.recent=[id,...(S.recent||[]).filter(x=>x!==id)].slice(0,3);save()}render()}
 function tab(s){sec=s;sel=null;V={t:NT.includes(s)?s:'folder',id:null};render()}
 
 /* ---------- folder & checklist views ---------- */
-function folderView(){const kk=kids(sec,sel),n=get(sel);
+function folderView(){if(sec=='ch')return chFolderView();const kk=kids(sec,sel),n=get(sel);
   let h=`<div class="crumb">${sel?esc(path(sel)):sec=='cl'?'Checklists':'Documentation'}</div><div class="fh">${n?`<button class="lgbox ${logoOf(n)?'has':''}" id="fl" aria-label="Logo">${logoOf(n)?`<img class="${logoOf(n).own?'':'inh'}" src="${logoOf(n).src}" alt="">`:'+ Logo'}</button>`:''}<h1>${n?esc(n.name):sec=='cl'?'Checklists':'Documentation'}</h1></div>
   <div class="mu">${sec=='cl'?'Select a checklist to tick off its items, or create your own in the editor.':'Create folders per aircraft and per document type (FCOM, SOP, QRH…) and upload your PDF files.'}</div>`;
   if(!kk.length)h+=sec=='cl'&&!sel?'':`<div class="empty">This folder is empty. Use “+ Folder” to create a subfolder or “Upload” to add a file.</div>`;
@@ -1020,9 +1066,9 @@ function loadPdfJs(){return pdfjsP||(pdfjsP=(async()=>{
   pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([w],{type:'text/javascript'}));return pdfjsLib})().catch(e=>{pdfjsP=null;throw e}))}
 async function pdfView(){const n=get(V.id);let b;try{b=await tx('readonly',o=>o.get(n.id))}catch(e){}
   if(url)URL.revokeObjectURL(url);cur=null;
-  if(!b)return`<h1>${esc(n.name)}</h1><div class="empty">This file is no longer in browser storage. Please upload it again.</div>`;
+  if(!b)return`${n.sec=='ch'?chNav(n.parent):''}<h1>${esc(n.name)}</h1><div class="empty">This file is no longer in browser storage. Please upload it again.</div>`;
   url=URL.createObjectURL(b);cur={id:n.id,b};
-  return`<div class="crumb">${esc(path(n.parent))}</div><div class="head"><h1>${logoOf(n)?`<img class="lgh" src="${logoOf(n).src}" alt="">`:''}${esc(n.name)}</h1><div class="sp"></div><a class="btn" href="${url}" target="_blank" rel="noopener">Open in new tab</a><a class="btn" href="${url}" download="${esc(n.name)}.pdf">Download</a></div><div class="pt" id="pt"></div><div class="pdfc" id="pdfc"></div>`}
+  return`${n.sec=='ch'?chNav(n.parent):`<div class="crumb">${esc(path(n.parent))}</div>`}<div class="head"><h1>${logoOf(n)?`<img class="lgh" src="${logoOf(n).src}" alt="">`:''}${esc(n.name)}</h1><div class="sp"></div><a class="btn" href="${url}" target="_blank" rel="noopener">Open in new tab</a><a class="btn" href="${url}" download="${esc(n.name)}.pdf">Download</a></div><div class="pt" id="pt"></div><div class="pdfc" id="pdfc"></div>`}
 async function bindPdf(){const box=$('#pdfc');if(!box||!cur||cur.id!==V.id)return;const id=cur.id,pt=$('#pt'),root=$('#main');
   box.innerHTML='<div class="mu" style="padding:20px">Loading PDF…</div>';
   try{const lib=await loadPdfJs(),doc=await lib.getDocument({data:await cur.b.arrayBuffer()}).promise;if(V.id!==id)return;
@@ -1277,7 +1323,7 @@ function wxLoad(){const ic=WX.ap,tk=++WX.tk,I=info(ic),live=()=>tk===WX.tk&&sec=
 function setView(){return`<h1>Settings</h1><div class="mu">Preferences are stored in this browser.</div>
   <div class="sg"><div class="wc"><h3><span>SimBrief</span></h3><div class="sb"><label>SimBrief Pilot ID or username<input id="sid" class="sens" value="${esc(O.id)}"></label><button class="btn pri" id="ssave">Save ID</button></div></div>
   <div class="wc"><h3><span>Hoppie ACARS</span></h3><div class="sb"><label>Hoppie logon code<input id="hcode" class="sens" type="password" autocomplete="off" value="${esc(ST.hop.code)}"></label><label>Callsign (empty = from your OFP)<input id="hcall" maxlength="10" value="${esc(ST.hop.call)}"></label><button class="btn pri" id="hsave">Save</button><div class="hint">Your logon code is stored only in this browser.</div></div></div>
-  <div class="wc"><h3><span>GSX</span></h3><div class="sb"><label>GSX remote port<input id="gsxu" class="sens" inputmode="numeric" value="${esc((ST.gsx||'').replace(/^http:\/\/localhost:(\d+)\/?$/i,'$1'))}"></label><div class="hint" id="gsxh"></div><button class="btn pri" id="gsxs">Save</button></div></div>
+  <div class="wc"><h3><span>GSX</span></h3><div class="sb"><label>GSX web remote address<input id="gsxu" class="sens" inputmode="url" placeholder="8744" autocomplete="off" style="text-transform:none" value="${esc(gsxShow(ST.gsx))}"></label><div class="hint" style="margin:0">On the simulator PC, enter only 8744. On a tablet or phone, enter the IP address of the PC from GSX → Settings → Network.</div><div class="hint" id="gsxh" style="margin:0"></div><button class="btn pri" id="gsxs">Save</button></div></div>
   <div class="wc"><h3><span>Appearance</span></h3><div class="sb"><div class="hint">Theme</div><div class="srcbar" style="margin:0;padding:0;border:0;background:none">${[['dark','Dark'],['light','Light'],['black','Black']].map(([k,n])=>`<button class="btn srcb ${(ST.theme||'dark')==k?'on':''}" data-th="${k}">${n}</button>`).join('')}</div></div></div>
   <div class="wc"><h3><span>Login</span></h3><div class="sb">
    <label class="mu" style="display:flex;flex-direction:row;gap:10px;align-items:center"><input type="checkbox" id="lkon" style="width:auto" ${lockActive()?'checked':''}> <b style="color:var(--tx)">Require login to unlock the EFB</b></label>
@@ -1304,8 +1350,8 @@ function bindSet(){bindNfSetup();bindRepSetup();$('#snet').value=ST.net;
   $('#lgx').onclick=()=>{if(confirm(t('Clear the log?'))){LG.length=0;try{localStorage.removeItem(SK('log'))}catch(e){}lgp()}};
   $('#hsave').onclick=()=>{ST.hop.code=$('#hcode').value.trim();ST.hop.call=$('#hcall').value.trim().toUpperCase();saveS();$('#hsave').textContent=t('Saved ✓')};
   $('#ssave').onclick=()=>{O.id=$('#sid').value.trim();saveO();$('#ssave').textContent='✓'};
-  const gAddr=v=>{v=(v||'').trim();return /^\d+$/.test(v)?'http://localhost:'+v:normU(v)},gH=()=>{const a=gAddr($('#gsxu').value);$('#gsxh').textContent=a?t('Address used: {0}',a+'/'):t('Enter the port of your GSX remote page, for example 8744.')};gH();$('#gsxu').oninput=gH;
-  $('#gsxs').onclick=()=>{ST.gsx=gAddr($('#gsxu').value);const m=ST.gsx.match(/^http:\/\/localhost:(\d+)$/i);$('#gsxu').value=m?m[1]:ST.gsx;saveS();gH();$('#gsxs').textContent='✓'};
+  const gAddr=gsxNorm,gH=()=>{const a=gAddr($('#gsxu').value);$('#gsxh').textContent=a?t('Address used: {0}',a+'/'):t('Enter the port of your GSX remote page, for example 8744.')};gH();$('#gsxu').oninput=gH;
+  $('#gsxs').onclick=()=>{ST.gsx=gAddr($('#gsxu').value);$('#gsxu').value=gsxShow(ST.gsx);saveS();gH();$('#gsxs').textContent='✓'};
   $('#stm').onchange=e=>setStream(e.target.checked);
   document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);$('#main').innerHTML=setView();bindSet()});
   let pend=null;const lkm=()=>{const pt=$('#lkm').value=='pat';$('#lkpw').hidden=pt;$('#lkpt').hidden=!pt};lkm();$('#lkm').onchange=lkm;
@@ -1339,24 +1385,104 @@ function pickLogo(n){if(!n)return;const f=$('#file');f.accept='image/*';f.multip
 /* ---------- Charts ---------- */
 const CHSRC=[['chartfox','Chartfox'],['navweb','Navigraph Charts (web)'],['lido','MSFS Lido']];
 let CHP=null;const docPdfs=()=>S.nodes.filter(n=>n.sec=='doc'&&n.type=='file');
-function chView(){const as=wxAps(),ic=WX.ap&&as.includes(WX.ap)?WX.ap:as[0]||null;if(ic)WX.ap=ic;const src=CHSRC.some(x=>x[0]==ST.src)?ST.src:'chartfox',u=k=>(ST.ch[k]||'').replace(/\{ICAO\}/gi,ic||''),url=u(src);let body;
-  if(false){}
-  else body=`<div class="empty" style="text-align:center"><b style="display:block;font-size:16px;margin-bottom:6px">${CHSRC.find(x=>x[0]==src)[1]}</b>Opens in a new tab.<div style="margin-top:14px"><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">Open ${CHSRC.find(x=>x[0]==src)[1].replace(/ Charts \(web\)/,'')} (External)</a></div></div>`;
-  return`<h1>Charts</h1><div class="mu">Pick a chart source. All sources open externally in a new tab.</div>
-  <div class="srcbar">${CHSRC.map(([k,n])=>`<button class="btn srcb ${src==k?'on':''}" data-src="${k}">${n}</button>`).join('')}${url?`<span style="flex:1"></span><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open in new tab</a>`:''}</div>
-  ${body}`}
-function bindCh(){const re=()=>{$('#main').innerHTML=chView();bindCh()};
-  document.querySelectorAll('.srcb[data-src]').forEach(b=>b.onclick=()=>{ST.src=b.dataset.src;saveS();re()});
-}
+/* ---------- Charts library (folders per airport, categories, PDF and image charts) ---------- */
+const CATS=['STAR','APP','TAXI','SID','REF','Specials'],CATC={STAR:'#7CBF63',APP:'#EC9446',TAXI:'#5F9FD6',SID:'#E57FA8',REF:'#A587D9',Specials:'#E5BF3F'};
+let CHQ={q:'',c:''};
+const catOf=n=>{for(let x=n,i=0;x&&i<12;x=get(x.parent),i++)if(x.cat&&CATC[x.cat])return x.cat;return null};
+const isAp=n=>!!(n&&n.sec=='ch'&&n.type=='folder'&&!n.parent);
+const apCountry=n=>(n&&n.ap&&n.ap.country)||'';
+const chMatch=n=>{if(!isAp(n))return true;const q=CHQ.q.trim().toLowerCase(),c=apCountry(n);if(CHQ.c&&(CHQ.c=='__none'?c:c!==CHQ.c))return false;return !q||n.name.toLowerCase().includes(q)||c.toLowerCase().includes(q)};
+const ISO='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW';
+let CTRY=null;
+const countries=()=>CTRY||(CTRY=(()=>{let dn=null;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}return[...new Set(ISO.split(' ').map(c=>{try{return dn?dn.of(c):c}catch(e){return c}}))].sort((a,b)=>a.localeCompare(b,'en'))})());
+function chOnline(){const as=wxAps(),ic=WX.ap&&as.includes(WX.ap)?WX.ap:as[0]||'';
+  return`<div class="srcbar"><span class="mu">Online charts:</span>${CHSRC.map(([k,nm])=>{const u=(ST.ch[k]||'').replace(/\{ICAO\}/gi,ic);return u?`<a class="btn srcb ext" href="${esc(u)}" target="_blank" rel="noopener">${esc(nm)} ↗</a>`:''}).join('')}</div>`}
+function chNav(id){const segs=[];for(let x=get(id),i=0;x&&i<12;x=get(x.parent),i++)segs.unshift(x);
+  return`<div class="chnav"><button class="btn" data-chback>← All airports</button><div class="chcr"><a data-chgo="">Charts</a>${segs.map(x=>` / <a data-chgo="${x.id}" ${x.cat&&CATC[x.cat]?`class="cc" style="--cc:${CATC[x.cat]}"`:''}>${esc(x.name)}</a>`).join('')}</div></div>`}
+function chFolderView(){const n=get(sel);
+  if(!n){const aps=kids('ch',null).filter(isAp),cnt={};aps.forEach(a=>{const c=apCountry(a)||'__none';cnt[c]=(cnt[c]||0)+1});
+    const opts=Object.keys(cnt).filter(c=>c!='__none').sort((a,b)=>a.localeCompare(b,'en'));
+    return`<h1>Charts</h1><div class="mu">Your airport charts. Add an airport with “+ Folder”, then upload PDF or image charts into its categories.</div>${chOnline()}
+    <div class="chf"><input id="chq" placeholder="Search airport, ICAO, IATA or country…" value="${esc(CHQ.q)}" autocomplete="off"><select id="chc" class="sel"><option value="">${esc(t('All countries ({0})',aps.length))}</option>${opts.map(c=>`<option value="${esc(c)}" ${CHQ.c==c?'selected':''}>${esc(c)} (${cnt[c]})</option>`).join('')}${cnt.__none?`<option value="__none" ${CHQ.c=='__none'?'selected':''}>${esc(t('No country'))} (${cnt.__none})</option>`:''}</select><span class="mu" id="chn"></span></div><div id="chl"></div>`}
+  const cc=n.cat&&CATC[n.cat],kk=kids('ch',sel);
+  let h=chNav(sel)+`<div class="fh"><button class="lgbox ${logoOf(n)?'has':''}" id="fl" aria-label="Logo">${logoOf(n)?`<img class="${logoOf(n).own?'':'inh'}" src="${logoOf(n).src}" alt="">`:'+ Logo'}</button><h1>${cc?`<span class="cblk" style="--cc:${cc}"></span>`:''}<span class="${cc?'cc':''}" ${cc?`style="--cc:${cc}"`:''}>${esc(n.name)}</span></h1></div>
+  <div class="mu">${n.ap?esc([n.ap.country,n.ap.icao+(n.ap.iata?' / '+n.ap.iata:'')].filter(Boolean).join(' · ')):''}</div><div class="hint" style="margin:6px 0 0">Upload PDF or image charts (PNG, JPG, WEBP) into a category.</div>`;
+  if(!kk.length)return h+`<div class="empty">This folder is empty. Use “+ Folder” to create a subfolder or “Upload” to add a file.</div>`;
+  return h+`<div class="grid">`+kk.map(k=>{const f=k.type=='folder',kc=f?CATC[k.cat]:CATC[catOf(k)];
+    return f?`<div class="card ${CATC[k.cat]?'catc':''}" data-id="${k.id}" style="${kc?'--cc:'+kc:''}"><b>${lgi(k)}▸ ${esc(k.name)}</b><span>${t('{0} items',kids('ch',k.id).length)}</span></div>`
+    :`<div class="card" data-id="${k.id}" style="${kc?'--cc:'+kc:''}"><b><span class="${kc?'cc':''}">${k.img?'🖼':'▤'}</span> ${esc(k.name)}</b><span>${k.img?t('Image'):t('PDF document')}</span></div>`}).join('')+`</div>`}
+function chList(){const l=$('#chl');if(!l)return;const aps=kids('ch',null).filter(isAp),vis=aps.filter(chMatch);
+  $('#chn').textContent=t('{0} of {1} airports',vis.length,aps.length);
+  l.innerHTML=!aps.length?`<div class="empty">${esc(t('No airports yet. Click “+ Folder” to add your first airport.'))}</div>`:!vis.length?`<div class="empty">${esc(t('No airports match your search.'))}</div>`
+    :`<div class="grid">${vis.map(k=>`<div class="card" data-id="${k.id}"><b>${lgi(k)}▸ ${esc(k.name)}</b><span>${apCountry(k)?esc(apCountry(k))+' · ':''}${t('{0} items',kids('ch',k.id).length)}</span></div>`).join('')}</div>`;
+  const tr=$('#tree');if(tr)tr.innerHTML=treeHTML('ch',null,0)||'<div class="mu" style="padding:12px">No folders yet. Click “+ Folder”.</div>'}
+function chHome(){sel=null;V={t:'folder',id:null};render()}
+function bindChView(){document.querySelectorAll('#main [data-chback]').forEach(b=>b.onclick=chHome);
+  document.querySelectorAll('#main [data-chgo]').forEach(a=>a.onclick=()=>{const id=a.dataset.chgo;if(!id)return chHome();sel=id;V={t:'folder',id};S.open[id]=1;save();render()});
+  const q=$('#chq'),c=$('#chc');if(q){q.oninput=()=>{CHQ.q=q.value;chList()};c.onchange=()=>{CHQ.c=c.value;chList()};chList()}
+  const iv=$('.imgv');if(iv)iv.onclick=()=>iv.classList.toggle('full')}
+async function imgView(){const n=get(V.id);let b;try{b=await tx('readonly',o=>o.get(n.id))}catch(e){}
+  if(url)URL.revokeObjectURL(url);cur=null;const nav=n.sec=='ch'?chNav(n.parent):`<div class="crumb">${esc(path(n.parent))}</div>`;
+  if(!b)return nav+`<h1>${esc(n.name)}</h1><div class="empty">This file is no longer in browser storage. Please upload it again.</div>`;
+  url=URL.createObjectURL(b);const cc=CATC[catOf(n)];
+  return nav+`<div class="head"><h1>${cc?`<span class="cblk" style="--cc:${cc}"></span>`:''}${esc(n.name)}</h1><div class="sp"></div><a class="btn" href="${url}" target="_blank" rel="noopener">Open in new tab</a><a class="btn" href="${url}" download="${esc(n.name)}.${esc(n.ext||'png')}">Download</a></div><div class="imgv"><img src="${url}" alt="${esc(n.name)}"></div>`}
+/* new airport form (in-app dialog, searchable country list) */
+function apForm(){const el=document.createElement('div');el.className='fpw';
+  el.innerHTML=`<div class="fpc apf" role="dialog" aria-modal="true"><div class="nph"><b>New airport</b></div>
+   <label>Airport name *<input id="apn" autocomplete="off" placeholder="Frankfurt Main"></label>
+   <div class="c2"><label>ICAO *<input id="api" maxlength="4" autocomplete="off" placeholder="EDDF"></label><label>IATA<input id="apa" maxlength="3" autocomplete="off" placeholder="FRA"></label></div>
+   <label>Country<div class="cbx"><input id="apc" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Germany"><div class="cbl" id="apcl" role="listbox" hidden></div></div></label>
+   <div class="hint" style="margin:2px 0 0"><span>Folder name:</span> <b id="apv" class="apv">–</b></div><div class="fpe" id="ape"></div>
+   <div class="npn"><button data-k="x">${esc(t('Cancel'))}</button><button data-k="ok" class="pri">${esc(t('Create'))}</button></div></div>`;
+  document.body.append(el);const g=id=>el.querySelector('#'+id),E=g('ape'),L=g('apcl'),C=g('apc');let hi=-1,items=[];
+  const vals=()=>{const name=g('apn').value.trim(),icao=g('api').value.trim(),iata=g('apa').value.trim();let country=C.value.trim();const m=countries().find(x=>x.toLowerCase()==country.toLowerCase());if(m)country=m;return{name,icao,iata,country}};
+  const fname=v=>v.name+' | '+v.icao+(v.iata?'/'+v.iata:'');
+  const check=v=>!v.name?'Enter the airport name.':!/^[A-Z0-9]{4}$/.test(v.icao)?'ICAO must be exactly 4 characters.':v.iata&&!/^[A-Z0-9]{3}$/.test(v.iata)?'IATA must be exactly 3 characters.':S.nodes.some(n=>n.sec=='ch'&&n.ap&&n.ap.icao==v.icao)?'An airport with ICAO {0} already exists.':'';
+  const prev=()=>{const v=vals();g('apv').textContent=v.name||v.icao?fname(v):'–';E.textContent=''};
+  const show=()=>{L.innerHTML=items.slice(0,250).map((x,i)=>`<div data-ci="${i}" role="option" class="${i==hi?'on':''}">${esc(x)}</div>`).join('');L.hidden=!items.length;C.setAttribute('aria-expanded',String(!L.hidden))};
+  const list=()=>{const q=C.value.trim().toLowerCase(),all=countries();items=q?[...all.filter(x=>x.toLowerCase().startsWith(q)),...all.filter(x=>!x.toLowerCase().startsWith(q)&&x.toLowerCase().includes(q))]:all;hi=items.length?0:-1;show()};
+  const mark=()=>{L.querySelectorAll('[data-ci]').forEach(d=>d.classList.toggle('on',+d.dataset.ci==hi));const a=L.querySelector('.on');if(a)a.scrollIntoView({block:'nearest'})};
+  const pick=i=>{if(items[i]!=null)C.value=items[i];L.hidden=true;C.setAttribute('aria-expanded','false');prev()};
+  C.oninput=()=>{if(C.value.trim())list();else{L.hidden=true}prev()};C.onfocus=()=>{if(C.value.trim())list()};C.onblur=()=>setTimeout(()=>{L.hidden=true},150);
+  C.onkeydown=e=>{const n=Math.min(items.length,250);
+    if(e.key=='ArrowDown'){e.preventDefault();if(L.hidden)list();else{hi=Math.min(hi+1,n-1);mark()}}
+    else if(e.key=='ArrowUp'){e.preventDefault();if(!L.hidden){hi=Math.max(hi-1,0);mark()}}
+    else if(e.key=='Enter'&&!L.hidden&&hi>=0){e.preventDefault();e.stopPropagation();pick(hi)}
+    else if(e.key=='Escape'&&!L.hidden){e.preventDefault();e.stopPropagation();L.hidden=true}};
+  L.onmousedown=e=>{const d=e.target.closest('[data-ci]');if(d){e.preventDefault();pick(+d.dataset.ci)}};
+  ['api','apa'].forEach(i=>g(i).oninput=()=>{const x=g(i);x.value=x.value.toUpperCase().replace(/[^A-Z0-9]/g,'');prev()});g('apn').oninput=prev;
+  const close=()=>{document.removeEventListener('keydown',kb);el.remove()};
+  const ok=()=>{const v=vals(),er=check(v);if(er){E.textContent=t(er,v.icao);return}
+    const id=uid();S.nodes.push({id,sec:'ch',parent:null,type:'folder',name:fname(v),ap:v});CATS.forEach((c,i)=>S.nodes.push({id:uid(),sec:'ch',parent:id,type:'folder',name:c,cat:c,ord:i}));
+    S.open[id]=1;sel=id;V={t:'folder',id};save();close();alog('app','Airport added '+v.icao);render()};
+  const kb=e=>{if(e.key=='Escape'){e.preventDefault();close()}else if(e.key=='Enter'&&e.target.tagName=='INPUT'){e.preventDefault();ok()}};
+  document.addEventListener('keydown',kb);
+  el.onclick=e=>{if(e.target===el)return close();const b=e.target.closest('[data-k]');if(b){b.dataset.k=='ok'?ok():close()}};
+  if(ST.lang!='en')xl(el);setTimeout(()=>g('apn').focus(),30)}
 
 /* ---------- GSX ---------- */
-function gsxView(){const u=ST.gsx,loc=/\/\/(localhost|127\.|\[::1\])/i.test(u),mixed=u&&!loc&&/^http:/i.test(u)&&location.protocol=='https:';
-  if(!u)return`<h1>GSX</h1><div class="empty">No GSX address set yet. Enter it in Settings.</div>`;
-  return`<h1>GSX</h1><div class="bar2"><a class="btn grn" href="${esc(u)}" target="_blank" rel="noopener">Open GSX</a><button class="btn" id="gr">Reload</button><button class="btn" id="gst">Settings</button></div>
-  ${loc?'<div class="hint" style="border-color:var(--or)">This address points to the device you are on. On a tablet, use the IP address of your PC instead, for example http://192.168.1.20:8080/</div>':''}
-  ${mixed?'<div class="hint"></div>':'<div class="hint">If the page stays blank, use the “Open GSX” button.</div>'}
-  ${mixed?`<div class="empty">GSX opens in a new tab: your browser does not allow showing an http page inside this https page.<br><br><a class="btn grn" href="${esc(u)}" target="_blank" rel="noopener">Open GSX</a></div>`:`<iframe id="gf" class="gf" src="${esc(u)}" title="GSX"></iframe>`}`}
-function bindGsx(){if(ST.gsx)alog('gsx','Showing GSX'+(location.protocol=='https:'&&/^http:/i.test(ST.gsx)&&!/\/\/(localhost|127\.|\[::1\])/i.test(ST.gsx)?' (https page + http address: browser may block)':''));if($('#gr'))$('#gr').onclick=()=>{$('#gf').src=ST.gsx};if($('#gst'))$('#gst').onclick=()=>tab('set')}
+function gsxNorm(v){v=String(v||'').trim();if(!v)return'';if(/^\d{2,5}$/.test(v))return'http://localhost:'+v;if(!/^https?:\/\//i.test(v))v='http://'+v;
+  try{const u=new URL(v);if(!u.port)u.port='8744';return(u.protocol+'//'+u.host+(u.pathname=='/'?'':u.pathname)).replace(/\/+$/,'')}catch(e){return v.replace(/\/+$/,'')}}
+const gsxShow=a=>{a=a||'';const m=a.match(/^http:\/\/localhost:(\d+)$/i);return m?m[1]:a.replace(/^http:\/\//i,'')};
+const gsxLoc=u=>{try{return /^(localhost|127\.|\[::1\])/i.test(new URL(u).hostname)}catch(e){return false}};
+ST.gsx=gsxNorm(ST.gsx);
+function gsxView(){const u=ST.gsx;
+  if(!u)return`<h1>GSX</h1><div class="empty"><span>No GSX address set yet. In GSX Pro (4.0.6 or later) the web remote runs on port 8744: see GSX → Settings → Network.</span><br><br><button class="btn pri" id="gst">Settings</button></div>`;
+  const loc=gsxLoc(u),https=location.protocol=='https:',embed=loc||!https,touch=matchMedia('(pointer:coarse)').matches;
+  return`<div class="head" style="align-items:center;margin-bottom:6px"><h1>GSX</h1><div class="sp"></div><span class="gsst" id="gsxst"></span></div>
+  <div class="bar2"><button class="btn grn" id="gso">Open GSX remote</button>${embed?'<button class="btn" id="gr">Reload</button>':''}<button class="btn" id="gst">Settings</button><span class="mu sens" style="align-self:center">${esc(u)}</span></div>
+  ${loc&&touch?'<div class="hint" style="color:var(--or)">This address points to this device itself. On a tablet or phone, use the IP address of your PC from GSX → Settings → Network.</div>':''}
+  ${embed?`<div class="hint">If the browser asks for access to your local network, choose Allow.</div><iframe id="gf" class="gf" src="${esc(u)}" title="GSX" allow="local-network-access; local-network; loopback-network; fullscreen"></iframe>`
+  :`<div class="empty"><span>This EFB runs over https, so the browser cannot show the GSX remote (http on your local network) inside it. Open it in a separate window instead.</span><br><br><button class="btn grn" id="gso2">Open GSX remote</button> <a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Open in new tab</a></div>`}`}
+function gsxOpen(){const u=ST.gsx;if(!u)return;let w=null;try{w=window.open(u,'gsx-remote','popup,width=540,height=900')}catch(e){}if(!w)location.href=u}
+function gsxCheck(){const st=$('#gsxst'),u=ST.gsx;if(!st||!u)return;if(location.protocol=='https:'&&!gsxLoc(u)){st.textContent='';return}
+  st.className='gsst';st.textContent='● '+t('Checking GSX…');let done=0,ws=null;
+  const fin=ok=>{if(done)return;done=1;try{ws&&ws.close()}catch(e){}const s=$('#gsxst');if(!s)return;s.className='gsst '+(ok?'ok':'bad');s.textContent='● '+t(ok?'GSX connected':'GSX not reachable');alog('gsx',ok?'GSX connected':'GSX not reachable ('+u+')')};
+  try{ws=new WebSocket(u.replace(/^http/i,'ws')+'/');ws.onopen=()=>fin(1);ws.onerror=()=>fin(0);ws.onclose=()=>fin(0)}catch(e){fin(0)}setTimeout(()=>fin(0),4000)}
+function bindGsx(){if($('#gst'))$('#gst').onclick=()=>tab('set');if(!ST.gsx)return;
+  ['#gso','#gso2'].forEach(i=>{const b=$(i);if(b)b.onclick=gsxOpen});
+  if($('#gr'))$('#gr').onclick=()=>{const f=$('#gf');if(f)f.src=ST.gsx;gsxCheck()};
+  gsxCheck()}
 
 /* ---------- Scratchpad ---------- */
 const PAD={tool:'pen',color:'#ffffff',w:4,undo:[]};
@@ -1625,7 +1751,7 @@ setTimeout(wakeSet,500);
 
 /* ---------- Home ---------- */
 let HT=0;
-const TILES=[['cl','☑','Checklists','Normal and special procedures'],['doc','▤','Documentation','FCOM, SOP, QRH and more'],['ofp','✈','OFP','Your SimBrief flight plan'],['wx','☁','Weather','METAR, ATIS, TAF and NOTAMs'],['ch','⌖','Charts','Chartfox, Navigraph and Lido'],['logbook','📖','Logbook','Your flown flights'],['rep','⚠','Reports (SMS)','Safety, damage and maintenance reports'],['notif','🔔','Communication','vPilot messages, SELCAL and contact me'],['acars','✉','ACARS','Hoppie telex and CPDLC'],['gsx','⛽','GSX','Ground services remote'],['pad','✎','Scratchpad','Pen and keyboard notes'],['calc','±','Calculator','Calculator and aviation conversions'],['set','⚙','Settings','Language, network and backup']];
+const TILES=[['cl','☑','Checklists','Normal and special procedures'],['doc','▤','Documentation','FCOM, SOP, QRH and more'],['ofp','✈','OFP','Your SimBrief flight plan'],['wx','☁','Weather','METAR, ATIS, TAF and NOTAMs'],['ch','⌖','Charts','Airport charts and online sources'],['logbook','📖','Logbook','Your flown flights'],['rep','⚠','Reports (SMS)','Safety, damage and maintenance reports'],['notif','🔔','Communication','vPilot messages, SELCAL and contact me'],['acars','✉','ACARS','Hoppie telex and CPDLC'],['gsx','⛽','GSX','Ground services remote'],['pad','✎','Scratchpad','Pen and keyboard notes'],['calc','±','Calculator','Calculator and aviation conversions'],['set','⚙','Settings','Language, network and backup']];
 const clk=()=>{const d=new Date(),f=(o)=>d.toLocaleTimeString('en-GB',o);return[f({timeZone:'UTC',hour:'2-digit',minute:'2-digit'}),f({hour:'2-digit',minute:'2-digit'})]};
 function homeView(){const d=O&&O.data,[u,l]=clk();let fl;
   if(d){const g=d.general||{},o=d.origin||{},de=d.destination||{},a=d.aircraft||{},e=+((d.times||{}).est_time_enroute||0),un=d.params&&d.params.units&&/^K/i.test(d.params.units)?'KG':'LBS';
@@ -1911,8 +2037,8 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
 setInterval(()=>nfPoll(),5000);setTimeout(()=>nfPoll(),800);setTimeout(nfBadge,0);alog('app','Started ('+location.protocol+'//'+(location.host||'file')+')');
 
 /* ---------- render ---------- */
-const treeHTML=(s,p,d)=>kids(s,p).map(n=>{const f=n.type=='folder',o=S.open[n.id];
-  return`<div class="ti ${f?'f':''} ${V.id==n.id&&V.t!='folder'?'on':''} ${sel==n.id?'sel':''}" style="padding-left:${10+d*16}px" data-id="${n.id}" tabindex="0"><span class="ic">${f?(o?'▾':'▸'):sec=='cl'?'☑':'▤'}</span>${lgi(n)}<span>${esc(n.name)}</span></div>`+(f&&o?treeHTML(s,n.id,d+1):'')}).join('');
+const treeHTML=(s,p,d)=>kids(s,p).filter(n=>s!='ch'||p!==null||chMatch(n)).map(n=>{const f=n.type=='folder',o=S.open[n.id],ct=f&&CATC[n.cat],cc=s=='ch'?(ct||(!f&&CATC[catOf(n)])):'';
+  return`<div class="ti ${f?'f':''} ${ct?'tcat':''} ${V.id==n.id&&V.t!='folder'?'on':''} ${sel==n.id?'sel':''}" style="padding-left:${10+d*16}px;${cc?'--cc:'+cc:''}" data-id="${n.id}" tabindex="0"><span class="ic ${cc?'cc':''}">${f?(o?'▾':'▸'):sec=='cl'?'☑':n.img?'🖼':'▤'}</span>${lgi(n)}<span class="${ct?'cc':''}">${esc(n.name)}</span></div>`+(f&&o?treeHTML(s,n.id,d+1):'')}).join('');
 async function render(){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.sec==sec));
   $('#set').classList.toggle('on',sec=='set');
@@ -1920,7 +2046,6 @@ async function render(){
   clearInterval(HT);clearInterval(AT);
   if(sec=='home'){$('#main').innerHTML=homeView();bindHome();return}
   if(sec=='set'){$('#main').innerHTML=setView();bindSet();return}
-  if(sec=='ch'){$('#main').innerHTML=chView();bindCh();return}
   if(sec=='logbook'){LBE=null;LBT='log';$('#main').innerHTML=lbView();bindLb();return}
   if(sec=='rep'){$('#main').innerHTML=repView();bindRep();return}
   if(sec=='notif'){NF.unread=0;nfBadge();$('#main').innerHTML=nfView();bindNf();return}
@@ -1935,9 +2060,10 @@ async function render(){
   $('#tree').innerHTML=treeHTML(sec,null,0)||'<div class="mu" style="padding:12px">No folders yet. Click “+ Folder”.</div>';
   $('#bf').onclick=newFolder;$('#bu').onclick=upload;$('#bd').onclick=del;$('#blg').onclick=()=>pickLogo(n);if($('#bxl'))$('#bxl').onclick=()=>{n.logo=null;save();render()};if(sec=='cl')$('#be').onclick=()=>{V={t:'edit',id:null};render()};
   const m=$('#main');
-  if(V.t=='folder'){m.innerHTML=folderView();if($('#fl'))$('#fl').onclick=()=>pickLogo(get(sel))}
+  if(V.t=='folder'){m.innerHTML=folderView();if($('#fl'))$('#fl').onclick=()=>pickLogo(get(sel));if(sec=='ch')bindChView()}
   else if(V.t=='cl')paintCl();
-  else if(V.t=='pdf'){m.innerHTML=await pdfView();bindPdf()}
+  else if(V.t=='pdf'){m.innerHTML=await pdfView();bindPdf();if(sec=='ch')bindChView()}
+  else if(V.t=='img'){m.innerHTML=await imgView();bindChView()}
   else{m.innerHTML=editView();bindEdit()}}
 
 /* ---------- events ---------- */
@@ -1951,7 +2077,7 @@ function dgTarget(x,y){document.querySelectorAll('.drop').forEach(e=>e.classList
   const el=document.elementFromPoint(x,y);if(!el)return null;const t=el.closest('.ti[data-id],.card[data-id]');
   if(t){if(okTarget(DG.n,t.dataset.id)){t.classList.add('drop');return t.dataset.id}return null}
   if(DG.n.parent&&el.closest('aside')){$('#tree').classList.add('drop');return 'root'}return null}
-document.addEventListener('pointerdown',e=>{if(e.button>0||!['cl','doc'].includes(sec))return;const el=e.target.closest('.ti[data-id],.card[data-id]');if(!el)return;const n=get(el.dataset.id);if(!n||n.lock)return;
+document.addEventListener('pointerdown',e=>{if(e.button>0||!['cl','doc','ch'].includes(sec))return;const el=e.target.closest('.ti[data-id],.card[data-id]');if(!el)return;const n=get(el.dataset.id);if(!n||n.lock)return;
   dgClear();DG={n,x:e.clientX,y:e.clientY,on:0,touch:e.pointerType!='mouse',tgt:null};if(DG.touch)DG.timer=setTimeout(dgStart,400)});
 document.addEventListener('pointermove',e=>{if(!DG)return;const d=Math.hypot(e.clientX-DG.x,e.clientY-DG.y);
   if(!DG.on){if(!DG.touch&&d>6)dgStart();else if(DG.touch&&d>10){dgClear();return}else return}
@@ -2016,7 +2142,7 @@ function setTheme(k){ST.theme=k;saveS();document.documentElement.dataset.theme=k
 function setStream(on){ST.stream=!!on;saveS();document.body.classList.toggle('stream',ST.stream);const b=$('#strm');if(b){b.classList.toggle('rec',ST.stream);b.textContent=ST.stream?t('STREAMER ON'):t('Streamer')}const c=$('#stm');if(c)c.checked=ST.stream;alog('app','Streamer mode '+(ST.stream?'on':'off'))}
 $('#strm').onclick=()=>setStream(!ST.stream);$('#lockb').onclick=lockNow;lockBtn();document.body.classList.toggle('stream',!!ST.stream);if(ST.stream){$('#strm').classList.add('rec');$('#strm').textContent=t('STREAMER ON')}
 tx('readwrite',o=>o.delete('bg')).catch(()=>{});$('#brand').onclick=()=>tab('home');$('#rfo').onclick=refreshOfp;$('#set').onclick=()=>tab('set');
-{const q=new URLSearchParams(location.search),qt=q.get('tab')||(q.get('notif')?'notif':'');if(qt&&(NT.includes(qt)||qt=='cl'||qt=='doc')){sec=qt;V={t:NT.includes(qt)?qt:'folder',id:null};try{history.replaceState(null,'',location.pathname)}catch(e){}}}
+{const q=new URLSearchParams(location.search),qt=q.get('tab')||(q.get('notif')?'notif':'');if(qt&&(NT.includes(qt)||qt=='cl'||qt=='doc'||qt=='ch')){sec=qt;V={t:NT.includes(qt)?qt:'folder',id:null};try{history.replaceState(null,'',location.pathname)}catch(e){}}}
 render();
 if(ST.lang!='en')xl(document.body);
 if(lockActive())lockNow();
