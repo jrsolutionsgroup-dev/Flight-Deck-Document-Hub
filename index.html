@@ -1,6 +1,6 @@
 <!--
   ==============================================================================
-  Flight Deck Document Hub (Version 0.9.44)
+  Flight Deck Document Hub (Version 0.9.45)
   Copyright (c) 2026 JR Solutions Group / JR Sim Solutions. All rights reserved.
 
   Legal Owner:         JR Solutions Group (Owner: Jeroen R.)
@@ -108,6 +108,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-block}
 .ck4 b{font:700 30px/1.1 ui-monospace,Consolas,"SF Mono",monospace;color:var(--tx);font-style:normal}.ck4 b i{font-style:normal}.ck4s{font-size:15px;color:var(--mu);font-weight:600}
 .ck4d{font-size:12px;color:var(--mu)}
 @media (max-width:820px){.ck4w{grid-template-columns:repeat(2,minmax(0,1fr))}.ck4 b{font-size:24px}}
+.sppa{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--p1);border:1px solid var(--ln);border-left:4px solid var(--bl);border-radius:var(--r);padding:10px 14px;margin:0 0 14px}.sppa div{display:flex;flex-direction:column;gap:2px}.sppa b{font-size:14px}.sppa span{font-size:12px;color:var(--mu)}.sppa em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--am);text-transform:uppercase}
 .spw{margin-top:12px}.spf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
 .spf label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu)}.spf input{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:7px 10px;color:var(--tx)}
 .spg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}.spg label{display:flex;gap:6px;align-items:center;font-size:13px;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px;cursor:pointer}
@@ -268,7 +269,7 @@ footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);ba
   <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="lockb" hidden title="Lock">🔒</button><button class="btn" id="strm" title="Streamer mode: hide private data">Streamer</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
 </header>
 <div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
-<footer>By: JR Sim Solutions // Version 0.9.44</footer>
+<footer>By: JR Sim Solutions // Version 0.9.45</footer>
 <input type="file" id="file" hidden>
 <script>
 /* ---------- seed checklists (Markdown format, same as the editor) ---------- */
@@ -1026,6 +1027,9 @@ Departure time, local ({0})¦Vertrektijd, lokaal ({0})¦Abflugzeit, lokal ({0})�
 Arrival time, local ({0})¦Aankomsttijd, lokaal ({0})¦Ankunftszeit, lokal ({0})¦Heure d’arrivée, locale ({0})¦Hora de llegada, local ({0})¦Hora de chegada, local ({0})
 From OFP: departure {0} local ({1}) · arrival {2} local ({3}). Change the times above to override them.¦Uit OFP: vertrek {0} lokaal ({1}) · aankomst {2} lokaal ({3}). Pas de tijden hierboven aan om ze te overschrijven.¦Aus OFP: Abflug {0} lokal ({1}) · Ankunft {2} lokal ({3}). Ändere die Zeiten oben, um sie zu überschreiben.¦Depuis l’OFP : départ {0} local ({1}) · arrivée {2} local ({3}). Modifiez les heures ci-dessus pour les remplacer.¦Del OFP: salida {0} local ({1}) · llegada {2} local ({3}). Cambia las horas de arriba para sustituirlas.¦Do OFP: partida {0} local ({1}) · chegada {2} local ({3}). Altere os horários acima para substituí-los.
 no time zone in OFP, UTC used¦geen tijdzone in OFP, UTC gebruikt¦keine Zeitzone im OFP, UTC verwendet¦pas de fuseau dans l’OFP, UTC utilisé¦sin zona horaria en el OFP, se usa UTC¦sem fuso no OFP, UTC usado
+Speak these announcements through the cabin speakers with your own microphone (MSFS add-on).¦Spreek deze announcements via de cabinespeakers om met je eigen microfoon (MSFS-add-on).¦Sprich diese Ansagen mit deinem eigenen Mikrofon über die Kabinenlautsprecher (MSFS-Add-on).¦Diffusez ces annonces dans les haut-parleurs de la cabine avec votre propre micro (add-on MSFS).¦Haz estos anuncios por los altavoces de cabina con tu propio micrófono (add-on de MSFS).¦Faça estes anúncios pelos alto-falantes da cabine com seu próprio microfone (add-on MSFS).
+Only for the Fenix A320 series¦Alleen voor de Fenix A320-serie¦Nur für die Fenix-A320-Serie¦Uniquement pour la série Fenix A320¦Solo para la serie Fenix A320¦Apenas para a série Fenix A320
+Open on flightsim.to ↗¦Openen op flightsim.to ↗¦Auf flightsim.to öffnen ↗¦Ouvrir sur flightsim.to ↗¦Abrir en flightsim.to ↗¦Abrir no flightsim.to ↗
 Pen and keyboard notes¦Notities met pen en toetsenbord¦Notizen mit Stift und Tastatur¦Notes au stylet et au clavier¦Notas con lápiz y teclado¦Notas com caneta e teclado
 Language, network and backup¦Taal, netwerk en back-up¦Sprache, Netzwerk und Backup¦Langue, réseau et sauvegarde¦Idioma, red y copia de seguridad¦Idioma, rede e backup
 Skip this section? All open items will be marked as overridden.¦Deze sectie overslaan? Alle openstaande items worden als overschreven gemarkeerd.¦Diesen Abschnitt überspringen? Alle offenen Punkte werden als übersteuert markiert.¦Ignorer cette section ? Tous les points ouverts seront marqués comme contournés.¦¿Omitir esta sección? Todos los puntos abiertos se marcarán como omitidos.¦Pular esta seção? Todos os itens abertos serão marcados como ignorados.
@@ -1395,7 +1399,7 @@ function spText(L,v,type){const i={en:0,nl:1,de:2,fr:3}[L],P=n=>n,h=dt=>dt?dt.ge
   return S[type][L].replace(/\n\n\s*\n\n/g,'\n\n').replace(/^\s+|\s+$/g,'').replace(/\n\n /g,'\n\n')}
 function spkView(d){const s=spSet(),v=spData(d),g=d.general||{},ic=(g.icao_airline||'').toUpperCase(),Ls=spLangs(ic),known=!!SPA[ic]||(s.air[ic]&&s.air[ic].l!=null);
   const tb=(k,l)=>`<button class="btn srcb ${SPK.type==k?'on':''}" data-spt="${k}">${l}</button>`;
-  return`<div class="spw">${clkHTML()}<div class="mu">Captain announcements generated from your OFP and the destination weather. English is always included; Dutch, German and French depend on the airline.</div>
+  return`<div class="spw">${clkHTML()}<div class="sppa"><div><b>Cabin PA for the Fenix A320</b><span>Speak these announcements through the cabin speakers with your own microphone (MSFS add-on).</span><em>Only for the Fenix A320 series</em></div><a class="btn ext" href="https://flightsim.to/addon/120310/cabin-pa-for-the-fenix-a320" target="_blank" rel="noopener">Open on flightsim.to ↗</a></div><div class="mu">Captain announcements generated from your OFP and the destination weather. English is always included; Dutch, German and French depend on the airline.</div>
   <div class="spf"><label>Captain name<input id="spcpt" value="${esc(v.cpt)}" placeholder="${esc(tcase((d.crew||{}).cpt||''))}"></label><label>Airline name<input id="spair" value="${esc(v.air)}"></label>
   <label>${esc(t('Departure name ({0})',v.oi))}<input id="spo" value="${esc(v.orig)}"></label><label>${esc(t('Destination name ({0})',v.di))}<input id="spd" value="${esc(v.dest)}"></label>
   <label>${esc(t('Departure time, local ({0})',v.oi))}<input type="time" data-spo="depT" value="${esc(SPK.o.depT||(v.dep0?spHM(v.dep0):''))}"></label><label>${esc(t('Arrival time, local ({0})',v.di))}<input type="time" data-spo="arrT" value="${esc(SPK.o.arrT||(v.arr0?spHM(v.arr0):''))}"></label></div>
