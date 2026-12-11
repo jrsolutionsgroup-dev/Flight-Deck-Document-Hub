@@ -1,6 +1,6 @@
 <!--
   ==============================================================================
-  Flight Deck Document Hub (Version 0.9.38)
+  Flight Deck Document Hub (Version 0.9.44)
   Copyright (c) 2026 JR Solutions Group / JR Sim Solutions. All rights reserved.
 
   Legal Owner:         JR Solutions Group (Owner: Jeroen R.)
@@ -101,6 +101,23 @@ a.btn{text-decoration:none;color:inherit;display:inline-block}
 .kp{display:grid;gap:12px;margin-top:12px}.kp.c6{grid-template-columns:repeat(6,1fr)}.kp.c7{grid-template-columns:repeat(7,1fr)}.kp .card b{font-size:15px;overflow-wrap:anywhere}
 @media(max-width:1100px){.kp.c6,.kp.c7{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.kp.c6,.kp.c7{grid-template-columns:repeat(2,1fr)}}
 .sec.sp{border:2px solid #ff9a3c}.sec.sp h3{background:var(--spbg);color:var(--spx)}.sec.sp.ok h3{background:var(--okbg);color:var(--gr)}
+.ck4w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.ck4{background:var(--p1);border:1px solid var(--ln);border-top:3px solid var(--am);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ck4[data-ck=utc]{border-top-color:var(--bl)}.ck4[data-ck=loc]{border-top-color:var(--am)}.ck4[data-ck=dep]{border-top-color:var(--gr)}.ck4[data-ck=arr]{border-top-color:#e57fa8}
+.ck4l{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ck4l em{font-style:normal;color:var(--tx)}
+.ck4 b{font:700 30px/1.1 ui-monospace,Consolas,"SF Mono",monospace;color:var(--tx);font-style:normal}.ck4 b i{font-style:normal}.ck4s{font-size:15px;color:var(--mu);font-weight:600}
+.ck4d{font-size:12px;color:var(--mu)}
+@media (max-width:820px){.ck4w{grid-template-columns:repeat(2,minmax(0,1fr))}.ck4 b{font-size:24px}}
+.spw{margin-top:12px}.spf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.spf label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu)}.spf input{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:7px 10px;color:var(--tx)}
+.spg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}.spg label{display:flex;gap:6px;align-items:center;font-size:13px;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px;cursor:pointer}
+.spg label.dis{opacity:.6;cursor:default}
+.spc{background:var(--p1);border:1px solid var(--ln);border-left:4px solid var(--am);border-radius:var(--r);margin:0 0 12px;overflow:hidden}
+.spc h3{margin:0;padding:8px 12px;background:var(--p2);font-size:13px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--ln)}.spc h3 .sp{flex:1}
+.spt{margin:0;padding:12px 14px;white-space:pre-wrap;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx)}
+.spf select{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:7px 10px;color:var(--tx)}.spck span:last-child{display:flex;gap:8px;align-items:center;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:7px 10px;color:var(--tx);font-size:13px;cursor:pointer}
+.spe{border-top:1px dashed var(--ln);background:var(--p2)}.spe>.spl{display:block;padding:8px 14px 0;font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--mu);text-transform:uppercase}.spe .spt{padding-top:6px;color:var(--mu)}
+.spx{font:12px/1.4 ui-monospace,Consolas,monospace;color:var(--mu);margin:0 0 10px;white-space:pre-wrap}
 .clx{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
 .clnav{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;max-height:calc(100vh - 190px);overflow:auto;padding-right:2px}
 .clb{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:var(--p1);border:1px solid var(--ln);border-left:4px solid var(--ln);border-radius:var(--r);padding:10px 10px 12px;cursor:pointer;color:var(--tx);font:700 12px/1.25 ui-monospace,Consolas,"SF Mono",monospace;letter-spacing:.3px;overflow:hidden}
@@ -251,7 +268,7 @@ footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);ba
   <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="lockb" hidden title="Lock">🔒</button><button class="btn" id="strm" title="Streamer mode: hide private data">Streamer</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
 </header>
 <div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
-<footer>By: JR Sim Solutions // Version 0.9.38</footer>
+<footer>By: JR Sim Solutions // Version 0.9.44</footer>
 <input type="file" id="file" hidden>
 <script>
 /* ---------- seed checklists (Markdown format, same as the editor) ---------- */
@@ -949,6 +966,66 @@ No GSX address set yet. In GSX Pro (4.0.6 or later) the web remote runs on port 
 Checking GSX…¦GSX controleren…¦GSX wird geprüft…¦Vérification de GSX…¦Comprobando GSX…¦Verificando GSX…
 GSX connected¦GSX verbonden¦GSX verbunden¦GSX connecté¦GSX conectado¦GSX conectado
 GSX not reachable¦GSX niet bereikbaar¦GSX nicht erreichbar¦GSX injoignable¦GSX no accesible¦GSX inacessível
+Pilot speech¦Pilot speech¦Pilotenansage¦Annonce pilote¦Anuncio del piloto¦Anúncio do piloto
+Captain announcements generated from your OFP and the destination weather. English is always included; Dutch, German and French depend on the airline.¦Omroepen van de gezagvoerder, gegenereerd uit je OFP en het weer op de bestemming. Engels staat er altijd bij; Nederlands, Duits en Frans hangen af van de maatschappij.¦Kapitänsansagen aus deinem OFP und dem Wetter am Zielort. Englisch ist immer dabei; Niederländisch, Deutsch und Französisch hängen von der Airline ab.¦Annonces du commandant générées à partir de votre OFP et de la météo à destination. L’anglais est toujours inclus ; néerlandais, allemand et français dépendent de la compagnie.¦Anuncios del comandante generados a partir de tu OFP y el tiempo en destino. El inglés siempre se incluye; neerlandés, alemán y francés dependen de la aerolínea.¦Anúncios do comandante gerados a partir do seu OFP e do tempo no destino. O inglês está sempre incluído; holandês, alemão e francês dependem da companhia.
+Captain name¦Naam gezagvoerder¦Name des Kapitäns¦Nom du commandant¦Nombre del comandante¦Nome do comandante
+Airline name¦Naam maatschappij¦Name der Airline¦Nom de la compagnie¦Nombre de la aerolínea¦Nome da companhia
+Departure name ({0})¦Naam vertrek ({0})¦Name Abflug ({0})¦Nom du départ ({0})¦Nombre de salida ({0})¦Nome da partida ({0})
+Destination name ({0})¦Naam bestemming ({0})¦Name Ziel ({0})¦Nom de la destination ({0})¦Nombre del destino ({0})¦Nome do destino ({0})
+Languages by airline¦Talen volgens maatschappij¦Sprachen nach Airline¦Langues selon la compagnie¦Idiomas según la aerolínea¦Idiomas pela companhia
+Airline {0} is not in the list: only English. Untick “Languages by airline” to choose yourself.¦Maatschappij {0} staat niet in de lijst: alleen Engels. Vink “Talen volgens maatschappij” uit om zelf te kiezen.¦Airline {0} ist nicht in der Liste: nur Englisch. Deaktiviere „Sprachen nach Airline“, um selbst zu wählen.¦La compagnie {0} n’est pas dans la liste : anglais uniquement. Décochez « Langues selon la compagnie » pour choisir vous-même.¦La aerolínea {0} no está en la lista: solo inglés. Desmarca «Idiomas según la aerolínea» para elegir tú.¦A companhia {0} não está na lista: só inglês. Desmarque “Idiomas pela companhia” para escolher.
+Welcome (boarding)¦Welkom (boarding)¦Begrüßung (Boarding)¦Bienvenue (embarquement)¦Bienvenida (embarque)¦Boas-vindas (embarque)
+Top of descent¦Begin daling¦Beginn des Sinkflugs¦Début de descente¦Inicio del descenso¦Início da descida
+After landing¦Na de landing¦Nach der Landung¦Après l’atterrissage¦Tras el aterrizaje¦Após o pouso
+Refresh weather¦Weer verversen¦Wetter aktualisieren¦Actualiser la météo¦Actualizar tiempo¦Atualizar tempo
+🔊 Read aloud¦🔊 Voorlezen¦🔊 Vorlesen¦🔊 Lire à voix haute¦🔊 Leer en voz alta¦🔊 Ler em voz alta
+Read aloud is not supported in this browser.¦Voorlezen wordt niet ondersteund in deze browser.¦Vorlesen wird von diesem Browser nicht unterstützt.¦La lecture à voix haute n’est pas prise en charge par ce navigateur.¦Este navegador no admite la lectura en voz alta.¦Este navegador não suporta leitura em voz alta.
+No METAR for {0} yet. The speech is generated without weather.¦Nog geen METAR voor {0}. De speech wordt zonder weer gemaakt.¦Noch kein METAR für {0}. Die Ansage wird ohne Wetter erstellt.¦Pas encore de METAR pour {0}. L’annonce est générée sans météo.¦Aún no hay METAR para {0}. El anuncio se genera sin tiempo.¦Ainda sem METAR para {0}. O anúncio é gerado sem tempo.
+{0} unavailable¦{0} niet beschikbaar¦{0} nicht verfügbar¦{0} indisponible¦{0} no disponible¦{0} indisponível
+Boarding¦Boarding¦Boarding¦Embarquement¦Embarque¦Embarque
+Mid cruise¦Halverwege kruisvlucht¦Reiseflug¦Mi-croisière¦Mitad del crucero¦Meio do cruzeiro
+Descent¦Daling¦Sinkflug¦Descente¦Descenso¦Descida
+Changes (weather)¦Wijzigingen (weer)¦Änderungen (Wetter)¦Changements (météo)¦Cambios (tiempo)¦Mudanças (tempo)
+Deboarding¦Uitstappen¦Aussteigen¦Débarquement¦Desembarque¦Desembarque
+Copy + English¦Kopieer + Engels¦Kopieren + Englisch¦Copier + anglais¦Copiar + inglés¦Copiar + inglês
+Weather change detected: {0} → {1}¦Weerswijziging gevonden: {0} → {1}¦Wetteränderung erkannt: {0} → {1}¦Changement météo détecté : {0} → {1}¦Cambio de tiempo detectado: {0} → {1}¦Mudança de tempo detectada: {0} → {1}
+No weather change compared with the OFP yet. Use “Refresh weather” to check again.¦Nog geen weerswijziging ten opzichte van de OFP. Klik op “Refresh weather” om opnieuw te kijken.¦Noch keine Wetteränderung gegenüber dem OFP. Mit „Refresh weather“ erneut prüfen.¦Pas encore de changement météo par rapport à l’OFP. Utilisez « Refresh weather » pour revérifier.¦Aún no hay cambio de tiempo respecto al OFP. Usa «Refresh weather» para comprobarlo.¦Ainda sem mudança de tempo em relação ao OFP. Use “Refresh weather” para verificar.
+No newer weather than the OFP yet. Use “Refresh weather” to fetch the live METAR.¦Nog geen nieuwer weer dan de OFP. Klik op “Refresh weather” om de live METAR op te halen.¦Noch kein neueres Wetter als im OFP. Mit „Refresh weather“ das Live-METAR laden.¦Pas de météo plus récente que l’OFP. Utilisez « Refresh weather » pour charger le METAR en direct.¦Aún no hay tiempo más reciente que el OFP. Usa «Refresh weather» para cargar el METAR en vivo.¦Ainda sem tempo mais recente que o OFP. Use “Refresh weather” para carregar o METAR ao vivo.
+Departure delay¦Vertraging vertrek¦Abflugverspätung¦Retard au départ¦Retraso de salida¦Atraso na partida
+Taxi¦Taxiën¦Rollen¦Roulage¦Rodaje¦Táxi
+Go-around¦Doorstart¦Durchstarten¦Remise des gaz¦Motor y al aire¦Arremetida
+De-icing¦De-icing¦Enteisung¦Dégivrage¦Deshielo¦Degelo
+Announce de-icing¦De-icing aankondigen¦Enteisung ankündigen¦Annoncer le dégivrage¦Anunciar deshielo¦Anunciar degelo
+De-icing time (min)¦Duur de-icing (min)¦Dauer Enteisung (Min.)¦Durée du dégivrage (min)¦Duración del deshielo (min)¦Duração do degelo (min)
+Taxi time (min)¦Taxitijd (min)¦Rollzeit (Min.)¦Temps de roulage (min)¦Tiempo de rodaje (min)¦Tempo de táxi (min)
+Number for departure¦Nummer voor vertrek¦Nummer für den Start¦Numéro au décollage¦Número para despegar¦Número para decolagem
+Reason¦Reden¦Grund¦Raison¦Motivo¦Motivo
+Delay (min)¦Vertraging (min)¦Verspätung (Min.)¦Retard (min)¦Retraso (min)¦Atraso (min)
+Time to landing (min)¦Tijd tot landing (min)¦Zeit bis zur Landung (Min.)¦Temps avant atterrissage (min)¦Tiempo hasta el aterrizaje (min)¦Tempo até o pouso (min)
+De-icing may be needed at {0}: {1}°C, {2}.¦Mogelijk is de-icing nodig op {0}: {1}°C, {2}.¦Enteisung in {0} eventuell nötig: {1}°C, {2}.¦Dégivrage peut-être nécessaire à {0} : {1}°C, {2}.¦Puede ser necesario deshielo en {0}: {1}°C, {2}.¦Pode ser necessário degelo em {0}: {1}°C, {2}.
+Hot weather¦Warm weer¦Hitze¦Forte chaleur¦Calor¦Calor
+Cold weather¦Koud weer¦Kälte¦Grand froid¦Frío¦Frio
+Moment¦Moment¦Zeitpunkt¦Moment¦Momento¦Momento
+It is not particularly hot there right now.¦Het is daar nu niet bijzonder warm.¦Dort ist es gerade nicht besonders heiß.¦Il ne fait pas particulièrement chaud là-bas en ce moment.¦Ahora mismo no hace especialmente calor allí.¦No momento não está especialmente quente lá.
+It is not particularly cold there right now.¦Het is daar nu niet bijzonder koud.¦Dort ist es gerade nicht besonders kalt.¦Il ne fait pas particulièrement froid là-bas en ce moment.¦Ahora mismo no hace especialmente frío allí.¦No momento não está especialmente frio lá.
+Local (your time)¦Lokaal (jouw tijd)¦Lokal (deine Zeit)¦Local (votre heure)¦Local (tu hora)¦Local (sua hora)
+Local time at departure¦Lokale tijd vertrek¦Ortszeit Abflug¦Heure locale au départ¦Hora local de salida¦Hora local de partida
+Local time at arrival¦Lokale tijd aankomst¦Ortszeit Ankunft¦Heure locale à l’arrivée¦Hora local de llegada¦Hora local de chegada
+Load an OFP first¦Laad eerst een OFP¦Zuerst ein OFP laden¦Chargez d’abord un OFP¦Carga primero un OFP¦Carregue um OFP primeiro
+Missed slot¦Slot gemist¦Slot verpasst¦Créneau manqué¦Slot perdido¦Slot perdido
+Hot weather (departure)¦Warm weer (vertrek)¦Hitze (Abflug)¦Forte chaleur (départ)¦Calor (salida)¦Calor (partida)
+Cold weather (departure)¦Koud weer (vertrek)¦Kälte (Abflug)¦Grand froid (départ)¦Frío (salida)¦Frio (partida)
+Hot weather (arrival)¦Warm weer (aankomst)¦Hitze (Ankunft)¦Forte chaleur (arrivée)¦Calor (llegada)¦Calor (chegada)
+Cold weather (arrival)¦Koud weer (aankomst)¦Kälte (Ankunft)¦Grand froid (arrivée)¦Frío (llegada)¦Frio (chegada)
+Hot at {0}: tick “Hot weather”.¦Warm op {0}: vink “Hot weather” aan.¦Heiß in {0}: „Hot weather“ ankreuzen.¦Chaud à {0} : cochez « Hot weather ».¦Calor en {0}: marca «Hot weather».¦Quente em {0}: marque “Hot weather”.
+Cold at {0}: tick “Cold weather”.¦Koud op {0}: vink “Cold weather” aan.¦Kalt in {0}: „Cold weather“ ankreuzen.¦Froid à {0} : cochez « Cold weather ».¦Frío en {0}: marca «Cold weather».¦Frio em {0}: marque “Cold weather”.
+New slot time¦Nieuwe slottijd¦Neue Slotzeit¦Nouveau créneau¦Nueva hora de slot¦Novo horário de slot
+Slot time entered in¦Slottijd ingevoerd in¦Slotzeit eingegeben in¦Créneau saisi en¦Hora de slot en¦Horário do slot em
+Reason (optional)¦Reden (optioneel)¦Grund (optional)¦Raison (facultatif)¦Motivo (opcional)¦Motivo (opcional)
+Departure time, local ({0})¦Vertrektijd, lokaal ({0})¦Abflugzeit, lokal ({0})¦Heure de départ, locale ({0})¦Hora de salida, local ({0})¦Hora de partida, local ({0})
+Arrival time, local ({0})¦Aankomsttijd, lokaal ({0})¦Ankunftszeit, lokal ({0})¦Heure d’arrivée, locale ({0})¦Hora de llegada, local ({0})¦Hora de chegada, local ({0})
+From OFP: departure {0} local ({1}) · arrival {2} local ({3}). Change the times above to override them.¦Uit OFP: vertrek {0} lokaal ({1}) · aankomst {2} lokaal ({3}). Pas de tijden hierboven aan om ze te overschrijven.¦Aus OFP: Abflug {0} lokal ({1}) · Ankunft {2} lokal ({3}). Ändere die Zeiten oben, um sie zu überschreiben.¦Depuis l’OFP : départ {0} local ({1}) · arrivée {2} local ({3}). Modifiez les heures ci-dessus pour les remplacer.¦Del OFP: salida {0} local ({1}) · llegada {2} local ({3}). Cambia las horas de arriba para sustituirlas.¦Do OFP: partida {0} local ({1}) · chegada {2} local ({3}). Altere os horários acima para substituí-los.
+no time zone in OFP, UTC used¦geen tijdzone in OFP, UTC gebruikt¦keine Zeitzone im OFP, UTC verwendet¦pas de fuseau dans l’OFP, UTC utilisé¦sin zona horaria en el OFP, se usa UTC¦sem fuso no OFP, UTC usado
 Pen and keyboard notes¦Notities met pen en toetsenbord¦Notizen mit Stift und Tastatur¦Notes au stylet et au clavier¦Notas con lápiz y teclado¦Notas com caneta e teclado
 Language, network and backup¦Taal, netwerk en back-up¦Sprache, Netzwerk und Backup¦Langue, réseau et sauvegarde¦Idioma, red y copia de seguridad¦Idioma, rede e backup
 Skip this section? All open items will be marked as overridden.¦Deze sectie overslaan? Alle openstaande items worden als overschreven gemarkeerd.¦Diesen Abschnitt überspringen? Alle offenen Punkte werden als übersteuert markiert.¦Ignorer cette section ? Tous les points ouverts seront marqués comme contournés.¦¿Omitir esta sección? Todos los puntos abiertos se marcarán como omitidos.¦Pular esta seção? Todos os itens abertos serão marcados como ignorados.
@@ -994,7 +1071,7 @@ Type notes here…¦Typ hier notities…¦Notizen hier eingeben…¦Saisissez vo
 Clear the whole scratchpad?¦Het hele kladblok wissen?¦Den gesamten Notizblock löschen?¦Effacer tout le bloc-notes ?¦¿Borrar todo el bloc de notas?¦Limpar todo o bloco de notas?
 `.split('\n').forEach(l=>{const p=l.split('¦');D[p[0]]=p.slice(1)});
 const t=(k,...a)=>{let v=(ST.lang!='en'&&D[k]&&D[k][LI[ST.lang]])||k;a.forEach((x,i)=>v=v.split('{'+i+'}').join(x));return v};
-const SKIP='.row,.sec,.ti,pre,textarea,.chips,.mt,.card b,.note,.tr,option,.unit';
+const SKIP='.row,.sec,.ti,pre,textarea,.chips,.mt,.card b,.note,.tr,option,.unit,.spt,.spl';
 function xt(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;const v=n.nodeValue.trim();if(v&&D[v]&&D[v][LI[ST.lang]])n.nodeValue=n.nodeValue.replace(v,D[v][LI[ST.lang]])}
 function xl(r){if(ST.lang=='en')return;if(!(r.closest&&r.closest(SKIP))){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(xt)}
   [r,...r.querySelectorAll('[placeholder],[title],[aria-label]')].forEach(e=>['placeholder','title','aria-label'].forEach(at=>{const v=e.getAttribute&&e.getAttribute(at);if(v&&D[v]&&D[v][LI[ST.lang]])e.setAttribute(at,D[v][LI[ST.lang]])}))}
@@ -1146,9 +1223,10 @@ function ofpView(msg,err){const d=O.data,un=d&&d.params&&d.params.units?(/^K/i.t
   let h=`<h1>OFP</h1><div class="mu">Shows your latest generated SimBrief plan. Set your SimBrief ID in Settings.</div>
   <div class="bar2"><button class="btn pri" id="ofetch">Fetch</button><a class="btn" href="https://dispatch.simbrief.com/" target="_blank" rel="noopener">Create new OFP</a><div class="unit" title="Weight unit of this OFP">${un}</div></div>
   <div class="hint" id="omsg" ${err?'style="color:var(--rd)"':''}>${msg?esc(msg):O.at?esc(t('Last fetched: {0}',O.at)):''}</div>`;
-  const tg=d?`<div class="srcbar"><button class="btn srcb ${OV=='plan'?'on':''}" data-ov="plan">Flight plan</button><button class="btn srcb ${OV=='fuel'?'on':''}" data-ov="fuel">Fuel check</button></div>`:'';
+  const tg=d?`<div class="srcbar"><button class="btn srcb ${OV=='plan'?'on':''}" data-ov="plan">Flight plan</button><button class="btn srcb ${OV=='fuel'?'on':''}" data-ov="fuel">Fuel check</button><button class="btn srcb ${OV=='spk'?'on':''}" data-ov="spk">Pilot speech</button></div>`:'';
   if(!d)return h+'<div class="empty">No OFP loaded yet. Generate a flight plan in SimBrief first, then click Fetch.</div>';
   if(OV=='fuel')return h+tg+fuelView(d,un);
+  if(OV=='spk')return h+tg+spkView(d);
   h+=tg;
   const g=d.general||{},o=d.origin||{},de=d.destination||{},a=d.aircraft||{},w=d.weights||{},e=+((d.times||{}).est_time_enroute||0),
   num=(v,x)=>v===undefined||v===null||v===''||isNaN(+v)?'':(+v).toLocaleString('en-GB')+(x||''),sg=v=>v===undefined||v===null||v===''||isNaN(+v)?'':(+v>=0?'+':'')+(+v),
@@ -1176,13 +1254,203 @@ function bindOfp(){const d=O.data;
   const go=async()=>{const id=(O.id||'').trim();if(!id){$('#omsg').style.color='var(--rd)';$('#omsg').textContent=t('Enter your SimBrief ID in Settings first.');return}$('#omsg').textContent=t('Fetching…');
     try{await loadOfp(id);$('#main').innerHTML=ofpView();bindOfp()}
     catch(x){$('#main').innerHTML=ofpView(t('Fetch failed: {0}. Check your ID and that you have generated an OFP.',x.message)+' '+(O.data?t('Your last saved OFP remains visible.'):''),1);bindOfp()}};
-  $('#ofetch').onclick=go;if(d&&OV=='fuel')bindFuel(d)}
+  $('#ofetch').onclick=go;if(d&&OV=='fuel')bindFuel(d);if(d&&OV=='spk')bindSpk(d)}
 
+
+/* ---------- Pilot speech (generated from OFP + weather) ---------- */
+const SPA={KLM:['KLM Royal Dutch Airlines','KL','nl'],KLC:['KLM Cityhopper','WA','nl'],TRA:['Transavia','HV','nl'],MPH:['Martinair','MP','nl'],CND:['Corendon Dutch Airlines','CD','nl'],TFL:['TUI','OR','nl'],
+ JAF:['TUI fly','TB','nl fr'],BEL:['Brussels Airlines','SN','nl fr'],ABB:['Air Belgium','KF','nl fr'],
+ DLH:['Lufthansa','LH','de'],CLH:['Lufthansa CityLine','CL','de'],EWG:['Eurowings','EW','de'],CFG:['Condor','DE','de'],TUI:['TUIfly','X3','de'],SXS:['SunExpress','XQ','de'],GEC:['Lufthansa Cargo','LH','de'],BOX:['AeroLogic','3S','de'],DCS:['DC Aviation','','de'],
+ AUA:['Austrian Airlines','OS','de'],SWR:['Swiss','LX','de fr'],EDW:['Edelweiss','WK','de fr'],EZS:['easyJet','DS','de fr'],LGL:['Luxair','LG','fr de'],
+ AFR:['Air France','AF','fr'],HOP:['Air France','A5','fr'],TVF:['Transavia France','TO','fr'],CRL:['Corsair','SS','fr'],FBU:['French bee','BF','fr'],AIB:['Air Caraïbes','TX','fr'],REU:['Air Austral','UU','fr'],
+ ACA:['Air Canada','AC','fr'],ROU:['Air Canada Rouge','RV','fr'],TSC:['Air Transat','TS','fr'],JZA:['Air Canada Express','QK','fr']};
+const SPL={en:'English',nl:'Nederlands',de:'Deutsch',fr:'Français'},SPV={en:'en-GB',nl:'nl-NL',de:'de-DE',fr:'fr-FR'};
+const SPWX={clr:['clear skies','een heldere lucht','klares Wetter','un ciel dégagé'],few:['a few clouds','enkele wolken','leichte Bewölkung','quelques nuages'],
+ sct:['partly cloudy skies','half bewolkt weer','wechselnde Bewölkung','un ciel partiellement nuageux'],bkn:['mostly cloudy skies','zwaar bewolkt weer','überwiegend bewölktes Wetter','un ciel très nuageux'],
+ ovc:['overcast skies','een betrokken lucht','bedeckter Himmel','un ciel couvert'],dz:['drizzle','motregen','Nieselregen','de la bruine'],ltra:['light rain','lichte regen','leichter Regen','une pluie faible'],
+ ra:['rain','regen','Regen','de la pluie'],sh:['showers','buien','Schauerwetter','des averses'],sn:['snow','sneeuw','Schneefall','de la neige'],br:['mist','nevel','Dunst','de la brume'],
+ fg:['fog','mist','Nebel','du brouillard'],ts:['thunderstorms','onweer','Gewitter','des orages']};
+let SPK={type:'wel',wx:null,o:{deice:false,dm:15,tm:'',q:'',dr:'atc',dmin:30,gr:'wx',gmin:15,hotD:false,coldD:false,hotA:false,coldA:false,slot:'',su:'utc',sr:'',depT:'',arrT:''}};
+const spSet=()=>{ST.spk=ST.spk||{};const s=ST.spk;s.n=s.n||{};s.air=s.air||{};s.lang=s.lang||{};if(s.auto===undefined)s.auto=true;return s};
+const tcase=s=>{s=String(s||'').trim();return s&&s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s\-\/'(])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()):s};
+function spMetar(m){if(!m)return null;const r={},x=' '+m.toUpperCase()+' ';
+  const tt=x.match(/\s(M?\d{2})\/(M?\d{2})?\s/);if(tt)r.t=+tt[1].replace('M','-');
+  const w=x.match(/\s(\d{3}|VRB)(\d{2,3})(G(\d{2,3}))?(KT|MPS)\s/);if(w){const f=w[5]=='MPS'?1.944:1;r.w=Math.round(+w[2]*f);r.g=w[4]?Math.round(+w[4]*f):0}
+  if(/\sTS|TS\s|VCTS/.test(x))r.c='ts';else if(/\s[-+]?(SH)?SN\s|\sSHSN/.test(x))r.c='sn';else if(/\s[-+]?SH(RA|GR|GS)?\s/.test(x))r.c='sh';
+  else if(/\s-RA\s/.test(x))r.c='ltra';else if(/\s\+?RA\s/.test(x))r.c='ra';else if(/\s[-+]?DZ\s/.test(x))r.c='dz';else if(/\s(MI|BC|FZ|PR)?FG\s/.test(x))r.c='fg';
+  else{const cl=[...x.matchAll(/\s(FEW|SCT|BKN|OVC|VV)\d{3}/g)].map(a=>a[1]);r.c=cl.includes('OVC')||cl.includes('VV')?'ovc':cl.includes('BKN')?'bkn':cl.includes('SCT')?'sct':cl.includes('FEW')?'few':/\sBR\s/.test(x)?'br':'clr';
+    if(r.c=='clr'&&/\sBR\s/.test(x))r.c='br'}
+  return r}
+const spChanged=v=>{const a=v.wx0,b=v.wx;if(!a||!b)return false;const wc=x=>(x.w>=20||x.g>=30)?1:0;return a.c!==b.c||(a.t!=null&&b.t!=null&&Math.abs(a.t-b.t)>=3)||wc(a)!==wc(b)};
+function spLangs(icao){const s=spSet(),a=SPA[icao],cust=s.air[icao]||{};if(!s.auto)return['en',...['nl','de','fr'].filter(l=>s.lang[l])];
+  const auto=(cust.l!=null?cust.l:a?a[2]:'').split(/\s+/).filter(Boolean);return['en',...['nl','de','fr'].filter(l=>auto.includes(l))]}
+function spData(d){const s=spSet(),g=d.general||{},o=d.origin||{},de=d.destination||{},tm=d.times||{},cr=d.crew||{},ic=(g.icao_airline||'').toUpperCase(),a=SPA[ic],cu=s.air[ic]||{};
+  const tzv=(...a)=>{for(const x of a){const n=parseFloat(x);if(!isNaN(n))return n}return null},oo=tzv(tm.orig_timezone,o.timezone),ao=tzv(tm.dest_timezone,de.timezone);
+  const loc=(ep,tz)=>ep?new Date((+ep+(tz||0)*3600)*1000):null,ovr=(dt,hm)=>{const m=/^(\d{1,2}):(\d{2})/.exec(hm||'');if(!m)return dt;const b=dt||new Date(),r=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate(),+m[1],+m[2]));return r};
+  const dep0=loc(tm.sched_out||tm.est_out,oo),arr0=loc(tm.est_in||tm.sched_in,ao),dep=ovr(dep0,SPK.o.depT),arr=ovr(arr0,SPK.o.arrT);
+  const metar0=info(de.icao_code).metar||de.metar||'',metar=SPK.wx&&SPK.wx.icao==de.icao_code?SPK.wx.metar:metar0;
+  return{air:cu.name||(a?a[0]:ic),flt:((a&&a[1])||ic)+' '+(g.flight_number||''),cpt:s.cpt!=null&&s.cpt!==''?s.cpt:tcase(cr.cpt||''),
+    orig:s.n[o.icao_code]||tcase(o.name||o.icao_code||''),dest:s.n[de.icao_code]||tcase(de.name||de.icao_code||''),oi:o.icao_code||'',di:de.icao_code||'',
+    dur:+(tm.est_time_enroute||0),alt:+(g.initial_altitude||0),dep,arr,dep0,arr0,oo,ao,metar,wx:spMetar(metar),metar0,wx0:metar0&&metar0!==metar?spMetar(metar0):null,wxo:spMetar(info(o.icao_code).metar||o.metar||'')}}
+function spText(L,v,type){const i={en:0,nl:1,de:2,fr:3}[L],P=n=>n,h=dt=>dt?dt.getUTCHours():12,
+  gr=hh=>[['Good morning','Good afternoon','Good evening'],['Goedemorgen','Goedemiddag','Goedenavond'],['Guten Morgen','Guten Tag','Guten Abend'],['Bonjour','Bonjour','Bonsoir']][i][hh<12?0:hh<18?1:2],
+  hm=dt=>dt?(L=='fr'?dt.getUTCHours()+'h'+String(dt.getUTCMinutes()).padStart(2,'0'):String(dt.getUTCHours()).padStart(2,'0')+':'+String(dt.getUTCMinutes()).padStart(2,'0')):'',
+  num=n=>{const s=String(Math.round(n/1000)*1000).replace(/\B(?=(\d{3})+(?!\d))/g,L=='en'?',':L=='fr'?' ':'.');return s},
+  dur=sec=>{const H=Math.floor(sec/3600),M=Math.round(sec%3600/60),u=[['hour','hours','minute','minutes','and'],['uur','uur','minuut','minuten','en'],['Stunde','Stunden','Minute','Minuten','und'],['heure','heures','minute','minutes','et']][i],
+    a=H?H+' '+(H==1?u[0]:u[1]):'',b=M?M+' '+(M==1?u[2]:u[3]):'';return a&&b?a+' '+u[4]+' '+b:a||b},
+  w=v.wx,cond=w&&SPWX[w.c]?SPWX[w.c][i]:'',T=w&&w.t!=null?w.t:null,wind=w&&(w.w>=20||w.g>=30)?Math.max(w.w,w.g||0):0,
+  tF=T!=null?Math.round(T*9/5+32):null,cpt=v.cpt;
+  const wxs=()=>{if(!w||(!cond&&T==null))return'';const c={
+    en:`In ${v.dest} we can expect ${cond}${T!=null?` and a temperature of ${T} degrees Celsius, that is ${tF} degrees Fahrenheit`:''}.`+(wind?` It is quite windy there, with winds of around ${wind} knots.`:''),
+    nl:`In ${v.dest} verwachten we ${cond}${T!=null?` en een temperatuur van ${T} graden Celsius`:''}.`+(wind?` Er staat een flinke wind van ongeveer ${wind} knopen.`:''),
+    de:`In ${v.dest} erwartet uns ${cond}${T!=null?` bei ${T} Grad Celsius`:''}.`+(wind?` Es weht ein kräftiger Wind mit etwa ${wind} Knoten.`:''),
+    fr:`À ${v.dest}, nous attendons ${cond}${T!=null?` et une température de ${T} degrés Celsius`:''}.`+(wind?` Le vent y souffle assez fort, à environ ${wind} nœuds.`:'')};return c[L]};
+  const g1=gr(h(v.dep)),g3=gr(h(v.arr)),A=v.arr?hm(v.arr):'',D=v.dur?dur(v.dur):'',ALT=v.alt?num(v.alt):'';
+  const D2=v.dur?dur(Math.max(300,Math.round(v.dur/2/300)*300)):'',w0=v.wx0,ch=spChanged(v),c0=w0&&SPWX[w0.c]?SPWX[w0.c][i]:'',T0=w0&&w0.t!=null?w0.t:null,
+    sev=w&&(['ts','sn','fg'].includes(w.c)||w.w>=30||w.g>=40),bump=wind||sev;
+  const C={
+   cru:{en:`Ladies and gentlemen, this is your captain speaking once again. We are now cruising${ALT?` at ${ALT} feet`:''}${D2?`, with approximately ${D2} of flying still ahead of us`:''}.${A?` We expect to arrive in ${v.dest} at around ${A} local time.`:''}\n\n${wxs()}\n\nThe seatbelt sign has been switched off, but we recommend that you keep your seatbelt loosely fastened whenever you are seated. Enjoy the rest of the flight.`,
+    nl:`Dames en heren, hier spreekt nogmaals uw gezagvoerder. We vliegen nu${ALT?` op ${ALT} voet`:''}${D2?` en hebben nog ongeveer ${D2} voor de boeg`:''}.${A?` We verwachten rond ${A} lokale tijd in ${v.dest} te landen.`:''}\n\n${wxs()}\n\nHet gordelteken is uit, maar we raden u aan uw gordel losjes vast te houden zolang u zit. Geniet van de rest van de vlucht.`,
+    de:`Meine Damen und Herren, hier spricht noch einmal Ihr Kapitän. Wir befinden uns nun im Reiseflug${ALT?` in ${ALT} Fuß`:''}${D2?` und haben noch etwa ${D2} Flugzeit vor uns`:''}.${A?` Wir erwarten, gegen ${A} Uhr Ortszeit in ${v.dest} zu landen.`:''}\n\n${wxs()}\n\nDie Anschnallzeichen sind erloschen, wir empfehlen Ihnen jedoch, Ihren Gurt am Platz locker geschlossen zu halten. Genießen Sie den restlichen Flug.`,
+    fr:`Mesdames et messieurs, ici à nouveau votre commandant de bord. Nous sommes maintenant en croisière${ALT?` à ${ALT} pieds`:''}${D2?` et il nous reste environ ${D2} de vol`:''}.${A?` Nous prévoyons d'arriver à ${v.dest} vers ${A}, heure locale.`:''}\n\n${wxs()}\n\nLe signal des ceintures est éteint, mais nous vous recommandons de garder votre ceinture attachée lorsque vous êtes assis. Bonne fin de vol.`},
+   chg:{en:`Ladies and gentlemen, this is your captain with a short update on the weather in ${v.dest}.`+(ch&&c0?` When we departed, the forecast was ${c0}${T0!=null?` and ${T0} degrees`:''}.`:'')+(cond?` We now expect ${cond}${T!=null?` with a temperature of ${T} degrees Celsius`:''}.`:' We do not have updated weather information yet.')+(wind?` The wind has picked up to around ${wind} knots, so the approach may be a little bumpy.`:'')+(sev?` Because of the weather there may be a short delay before landing. We will keep you informed.`:'')+(bump?` Please keep your seatbelt fastened.`:'')+` Thank you.`,
+    nl:`Dames en heren, hier spreekt uw gezagvoerder met een korte update over het weer in ${v.dest}.`+(ch&&c0?` Bij vertrek verwachtten we nog ${c0}${T0!=null?` en ${T0} graden`:''}.`:'')+(cond?` Inmiddels verwachten we ${cond}${T!=null?` met een temperatuur van ${T} graden Celsius`:''}.`:' We hebben nog geen actuele weersinformatie.')+(wind?` De wind is aangetrokken tot ongeveer ${wind} knopen, dus de nadering kan wat onrustig zijn.`:'')+(sev?` Door het weer kan er een korte vertraging ontstaan voor de landing. We houden u op de hoogte.`:'')+(bump?` Wilt u uw gordel vastgemaakt houden.`:'')+` Dank u wel.`,
+    de:`Meine Damen und Herren, hier spricht Ihr Kapitän mit einem kurzen Wetter-Update für ${v.dest}.`+(ch&&c0?` Bei unserem Abflug war noch ${c0}${T0!=null?` bei ${T0} Grad`:''} vorhergesagt.`:'')+(cond?` Inzwischen erwartet uns ${cond}${T!=null?` bei ${T} Grad Celsius`:''}.`:' Aktuelle Wetterinformationen liegen uns noch nicht vor.')+(wind?` Der Wind hat auf etwa ${wind} Knoten aufgefrischt, daher kann der Anflug etwas unruhig werden.`:'')+(sev?` Aufgrund des Wetters kann es vor der Landung zu einer kurzen Verzögerung kommen. Wir halten Sie auf dem Laufenden.`:'')+(bump?` Bitte lassen Sie Ihren Sicherheitsgurt geschlossen.`:'')+` Vielen Dank.`,
+    fr:`Mesdames et messieurs, ici votre commandant de bord avec un point météo sur ${v.dest}.`+(ch&&c0?` Au départ, nous attendions ${c0}${T0!=null?` et ${T0} degrés`:''}.`:'')+(cond?` Nous attendons désormais ${cond}${T!=null?` avec une température de ${T} degrés Celsius`:''}.`:' Nous ne disposons pas encore de météo actualisée.')+(wind?` Le vent s'est renforcé à environ ${wind} nœuds ; l'approche pourrait donc être un peu agitée.`:'')+(sev?` En raison de la météo, un léger retard avant l'atterrissage est possible. Nous vous tiendrons informés.`:'')+(bump?` Nous vous demandons de garder votre ceinture attachée.`:'')+` Merci.`}};
+  const O=SPK.o||{},hmAdd=(dt,min)=>dt?hm(new Date(dt.getTime()+min*60000)):'',TM=+O.tm||0,Q=+O.q||0,DM=+O.dm||0,DL=+O.dmin||0,GM=+O.gmin||0;
+  const DR={atc:['This is due to an air traffic control restriction: because of busy airspace we have been given a later departure slot.','Dit komt door een beperking van de luchtverkeersleiding: vanwege drukte in het luchtruim hebben we een later vertrekslot gekregen.','Grund dafür ist eine Beschränkung der Flugsicherung: Wegen des hohen Verkehrsaufkommens haben wir einen späteren Startslot erhalten.',"Cela est dû à une restriction du contrôle aérien : en raison d'un espace aérien chargé, un créneau de départ plus tardif nous a été attribué."],
+   wx:['This is due to the current weather conditions.','Dit komt door de huidige weersomstandigheden.','Grund dafür sind die aktuellen Wetterbedingungen.','Cela est dû aux conditions météorologiques actuelles.'],
+   tech:['Our engineers are resolving a small technical issue. Your safety is always our highest priority.','Onze technici lossen een klein technisch probleem op. Uw veiligheid heeft altijd de hoogste prioriteit.','Unsere Techniker beheben gerade ein kleines technisches Problem. Ihre Sicherheit hat für uns oberste Priorität.','Nos techniciens règlent actuellement un petit problème technique. Votre sécurité est notre priorité absolue.'],
+   late:['This is due to the late arrival of our incoming aircraft.','Dit komt doordat ons toestel later is aangekomen.','Grund dafür ist die verspätete Ankunft unseres Flugzeugs.',"Cela est dû à l'arrivée tardive de notre avion."],
+   bag:['We are still waiting for the last baggage to be loaded.','We wachten nog tot de laatste bagage is ingeladen.','Wir warten noch darauf, dass das restliche Gepäck verladen wird.','Nous attendons la fin du chargement des derniers bagages.'],
+   pax:['We are waiting for a few connecting passengers.','We wachten nog op enkele overstappende passagiers.','Wir warten noch auf einige Umsteigepassagiere.','Nous attendons quelques passagers en correspondance.'],
+   deice:['The aircraft needs to be de-iced before departure.','Het toestel moet voor vertrek worden ontdooid.','Unser Flugzeug muss vor dem Abflug enteist werden.',"L'avion doit être dégivré avant le départ."],
+   fuel:['We are waiting for refuelling to be completed.','We wachten nog tot het tanken is afgerond.','Wir warten noch auf den Abschluss der Betankung.',"Nous attendons la fin de l'avitaillement en carburant."],
+   gnd:['This is due to a delay in ground handling.','Dit komt door een vertraging bij de grondafhandeling.','Grund dafür ist eine Verzögerung bei der Bodenabfertigung.',"Cela est dû à un retard de l'assistance au sol."]};
+  const GR={wx:['We did not have the required visibility to land safely.','Het zicht was niet voldoende om veilig te kunnen landen.','Die Sicht reichte für eine sichere Landung nicht aus.',"La visibilité n'était pas suffisante pour atterrir en toute sécurité."],
+   wind:['The wind conditions near the runway were not within our limits for a safe landing.','De wind bij de baan was niet binnen onze limieten voor een veilige landing.','Die Windverhältnisse an der Landebahn lagen nicht innerhalb unserer Grenzwerte für eine sichere Landung.',"Les conditions de vent près de la piste n'étaient pas dans nos limites pour un atterrissage en toute sécurité."],
+   rwy:['The runway was not yet clear when we were about to land.','De baan was nog niet vrij toen we wilden landen.','Die Landebahn war noch nicht frei, als wir landen wollten.',"La piste n'était pas encore dégagée au moment où nous devions atterrir."],
+   atc:['Air traffic control instructed us to go around to keep a safe distance from other traffic.','De luchtverkeersleiding gaf ons opdracht door te starten om voldoende afstand tot ander verkeer te houden.','Die Flugsicherung hat uns angewiesen durchzustarten, um ausreichend Abstand zu anderem Verkehr zu halten.',"Le contrôle aérien nous a demandé de remettre les gaz afin de maintenir une distance de sécurité avec un autre appareil."],
+   unst:['The approach did not meet our strict stability criteria, so we decided to go around.','De nadering voldeed niet aan onze strikte stabiliteitscriteria, daarom hebben we besloten door te starten.','Der Anflug entsprach nicht unseren strengen Stabilitätskriterien, deshalb haben wir uns zum Durchstarten entschieden.',"L'approche ne répondait pas à nos critères de stabilité stricts ; nous avons donc décidé de remettre les gaz."]};
+  const dr=(DR[O.dr]||DR.atc)[i],grs=(GR[O.gr]||GR.wx)[i],nd=DL?hmAdd(v.dep,DL):'';
+  const X={
+   tax:{en:`Ladies and gentlemen, this is your captain speaking. We are now taxiing to the runway${TM?`, which will take approximately ${dur(TM*60)}`:''}.${Q?` We are number ${Q} for departure.`:''}`+(O.deice?`\n\nDue to the current weather conditions, the aircraft needs to be de-iced before departure. We will shortly taxi to the de-icing area, where the aircraft will be sprayed with de-icing fluid. You may notice a smell and some noise during this procedure; this is completely normal.${DM?` The de-icing will take approximately ${dur(DM*60)}.`:''}`:'')+`\n\nCabin crew, please prepare the cabin for departure.`,
+    nl:`Dames en heren, hier spreekt uw gezagvoerder. We taxiën nu naar de startbaan${TM?`; dit duurt ongeveer ${dur(TM*60)}`:''}.${Q?` We zijn nummer ${Q} om te vertrekken.`:''}`+(O.deice?`\n\nVanwege de huidige weersomstandigheden moet het toestel voor vertrek worden ontdooid. We taxiën zo naar het de-icingplatform, waar het toestel wordt besproeid met ontdooiingsvloeistof. U kunt daarbij een geur ruiken en wat geluid horen; dat is volkomen normaal.${DM?` Het ontdooien duurt ongeveer ${dur(DM*60)}.`:''}`:'')+`\n\nCabinepersoneel, wilt u de cabine gereedmaken voor vertrek.`,
+    de:`Meine Damen und Herren, hier spricht Ihr Kapitän. Wir rollen nun zur Startbahn${TM?`; das wird etwa ${dur(TM*60)} dauern`:''}.${Q?` Wir sind Nummer ${Q} für den Start.`:''}`+(O.deice?`\n\nAufgrund der aktuellen Wetterbedingungen muss unser Flugzeug vor dem Abflug enteist werden. Wir rollen gleich zur Enteisungsfläche, wo das Flugzeug mit Enteisungsflüssigkeit besprüht wird. Dabei können Sie einen Geruch wahrnehmen und Geräusche hören; das ist völlig normal.${DM?` Die Enteisung dauert etwa ${dur(DM*60)}.`:''}`:'')+`\n\nKabinenbesatzung, bitte bereiten Sie die Kabine für den Start vor.`,
+    fr:`Mesdames et messieurs, ici votre commandant de bord. Nous roulons maintenant vers la piste${TM?`, ce qui prendra environ ${dur(TM*60)}`:''}.${Q?` Nous sommes numéro ${Q} au décollage.`:''}`+(O.deice?`\n\nEn raison des conditions météorologiques actuelles, l'avion doit être dégivré avant le départ. Nous allons rouler vers l'aire de dégivrage, où l'avion sera aspergé de liquide de dégivrage. Vous pourriez percevoir une odeur et quelques bruits ; c'est tout à fait normal.${DM?` Le dégivrage prendra environ ${dur(DM*60)}.`:''}`:'')+`\n\nPersonnel de cabine, veuillez préparer la cabine pour le décollage.`},
+   dly:{en:`Ladies and gentlemen, this is your captain speaking. Unfortunately our departure will be delayed${DL?` by approximately ${dur(DL*60)}`:''}. ${dr}${nd?` We now expect to depart at around ${nd} local time.`:''}\n\nWe apologise for the inconvenience and thank you for your patience. We will keep you informed as soon as we have more information.`,
+    nl:`Dames en heren, hier spreekt uw gezagvoerder. Helaas zal ons vertrek vertraagd zijn${DL?` met ongeveer ${dur(DL*60)}`:''}. ${dr}${nd?` We verwachten nu rond ${nd} lokale tijd te vertrekken.`:''}\n\nOnze excuses voor het ongemak en dank voor uw geduld. We houden u op de hoogte zodra we meer weten.`,
+    de:`Meine Damen und Herren, hier spricht Ihr Kapitän. Leider verzögert sich unser Abflug${DL?` um etwa ${dur(DL*60)}`:''}. ${dr}${nd?` Wir erwarten nun, gegen ${nd} Uhr Ortszeit abzufliegen.`:''}\n\nWir entschuldigen uns für die Unannehmlichkeiten und danken Ihnen für Ihre Geduld. Wir informieren Sie, sobald wir mehr wissen.`,
+    fr:`Mesdames et messieurs, ici votre commandant de bord. Notre départ sera malheureusement retardé${DL?` d'environ ${dur(DL*60)}`:''}. ${dr}${nd?` Nous prévoyons désormais de partir vers ${nd}, heure locale.`:''}\n\nNous vous prions de nous excuser pour ce désagrément et vous remercions de votre patience. Nous vous tiendrons informés dès que nous en saurons plus.`},
+   ga:{en:`Ladies and gentlemen, this is your captain speaking. As you may have noticed, we have just discontinued our approach and made a go-around. This is a normal and safe procedure. ${grs}\n\nWe will now position for another approach${GM?`, and we expect to land in approximately ${dur(GM*60)}`:''}. Please remain seated with your seatbelt fastened. Thank you for your understanding.`,
+    nl:`Dames en heren, hier spreekt uw gezagvoerder. Zoals u wellicht heeft gemerkt, hebben we zojuist de nadering afgebroken en een doorstart gemaakt. Dit is een normale en veilige procedure. ${grs}\n\nWe maken nu een nieuwe nadering${GM?` en verwachten over ongeveer ${dur(GM*60)} te landen`:''}. Wilt u blijven zitten met uw gordel vast. Dank u voor uw begrip.`,
+    de:`Meine Damen und Herren, hier spricht Ihr Kapitän. Wie Sie vielleicht bemerkt haben, haben wir soeben den Anflug abgebrochen und sind durchgestartet. Dies ist ein normales und sicheres Verfahren. ${grs}\n\nWir bereiten nun einen neuen Anflug vor${GM?` und erwarten, in etwa ${dur(GM*60)} zu landen`:''}. Bitte bleiben Sie mit geschlossenem Sicherheitsgurt sitzen. Vielen Dank für Ihr Verständnis.`,
+    fr:`Mesdames et messieurs, ici votre commandant de bord. Comme vous l'avez peut-être remarqué, nous venons d'interrompre notre approche et d'effectuer une remise des gaz. Il s'agit d'une procédure normale et sûre. ${grs}\n\nNous nous préparons maintenant pour une nouvelle approche${GM?` et prévoyons d'atterrir dans environ ${dur(GM*60)}`:''}. Nous vous prions de rester assis, ceinture attachée. Merci de votre compréhension.`}};
+  const oT=v.wxo&&v.wxo.t!=null?v.wxo.t:null,ice2=oT==null||oT<=3,wetc=w&&['sn','ra','ltra','dz','sh','fg','br','ts'].includes(w.c)?SPWX[w.c][i]:'';
+  const HD={hot:[`It is very warm today${oT!=null?` here in ${v.orig}, with an outside temperature of ${oT} degrees Celsius`:''}. While we are on the ground, the air conditioning needs some time to cool the cabin down; it will become more comfortable once the engines are running, and especially after take-off. To help keep the cabin cool, we kindly ask passengers seated at a window to close the window blinds. Please make sure you drink enough water; our cabin crew will be happy to bring you a glass of water.`,
+     `Het is vandaag erg warm${oT!=null?` hier in ${v.orig}, met een buitentemperatuur van ${oT} graden Celsius`:''}. Zolang we aan de grond staan, heeft de airconditioning even tijd nodig om de cabine af te koelen; het wordt aangenamer zodra de motoren draaien en zeker na de start. Om de cabine koel te houden, vragen we passagiers bij het raam vriendelijk om de zonneschermen te sluiten. Zorg ervoor dat u voldoende water drinkt; ons cabinepersoneel brengt u graag een glas water.`,
+     `Es ist heute sehr warm${oT!=null?` hier in ${v.orig}, bei einer Außentemperatur von ${oT} Grad Celsius`:''}. Solange wir am Boden sind, braucht die Klimaanlage etwas Zeit, um die Kabine abzukühlen; es wird angenehmer, sobald die Triebwerke laufen und vor allem nach dem Start. Damit die Kabine kühl bleibt, bitten wir die Fluggäste an den Fensterplätzen, die Sonnenblenden zu schließen. Bitte trinken Sie ausreichend Wasser; unsere Kabinenbesatzung bringt Ihnen gerne ein Glas Wasser.`,
+     `Il fait très chaud aujourd'hui${oT!=null?` à ${v.orig}, avec une température extérieure de ${oT} degrés Celsius`:''}. Tant que nous sommes au sol, la climatisation a besoin d'un peu de temps pour rafraîchir la cabine ; il fera plus agréable une fois les moteurs démarrés, et surtout après le décollage. Afin de garder la cabine au frais, nous demandons aux passagers assis près d'un hublot de baisser les volets. Pensez à bien vous hydrater ; notre équipage de cabine vous apportera volontiers un verre d'eau.`][i],
+   cold:[`It is very cold outside today${oT!=null?`, with a temperature of ${oT} degrees Celsius here in ${v.orig}`:''}. While the doors are open, the cabin may feel a bit chilly; it will warm up once the doors are closed and the engines are running. Blankets are available on request from our cabin crew.${ice2&&!O.deice?` Because of the low temperatures, the aircraft may need to be de-iced before departure; we will keep you informed.`:''}`,
+     `Het is vandaag erg koud buiten${oT!=null?`, met een temperatuur van ${oT} graden Celsius hier in ${v.orig}`:''}. Zolang de deuren open zijn, kan het in de cabine wat fris aanvoelen; het wordt warmer zodra de deuren dicht zijn en de motoren draaien. Ons cabinepersoneel heeft op verzoek dekens voor u.${ice2&&!O.deice?` Vanwege de lage temperatuur moet het toestel mogelijk worden ontdooid voor vertrek; we houden u daarvan op de hoogte.`:''}`,
+     `Draußen ist es heute sehr kalt${oT!=null?`, bei einer Temperatur von ${oT} Grad Celsius hier in ${v.orig}`:''}. Solange die Türen geöffnet sind, kann es in der Kabine etwas kühl sein; es wird wärmer, sobald die Türen geschlossen sind und die Triebwerke laufen. Decken erhalten Sie auf Wunsch bei unserer Kabinenbesatzung.${ice2&&!O.deice?` Aufgrund der niedrigen Temperaturen muss unser Flugzeug vor dem Abflug möglicherweise enteist werden; wir halten Sie auf dem Laufenden.`:''}`,
+     `Il fait très froid dehors aujourd'hui${oT!=null?`, avec une température de ${oT} degrés Celsius à ${v.orig}`:''}. Tant que les portes sont ouvertes, la cabine peut sembler un peu fraîche ; elle se réchauffera une fois les portes fermées et les moteurs démarrés. Des couvertures sont disponibles sur demande auprès de notre équipage de cabine.${ice2&&!O.deice?` En raison des basses températures, l'avion devra peut-être être dégivré avant le départ ; nous vous tiendrons informés.`:''}`][i]};
+  const HA={hot:[`As it is very warm in ${v.dest}, please protect yourself against the sun, drink plenty of water and take extra care of children and elderly passengers.`,
+     `Omdat het in ${v.dest} erg warm is, raden we u aan uzelf tegen de zon te beschermen, voldoende water te drinken en extra goed op kinderen en oudere passagiers te letten.`,
+     `Da es in ${v.dest} sehr warm ist, schützen Sie sich bitte vor der Sonne, trinken Sie ausreichend Wasser und achten Sie besonders auf Kinder und ältere Fluggäste.`,
+     `Comme il fait très chaud à ${v.dest}, protégez-vous du soleil, buvez suffisamment d'eau et soyez particulièrement attentifs aux enfants et aux personnes âgées.`][i],
+   cold:[`As it is cold in ${v.dest}, please dress warmly before leaving the aircraft. The stairs and the apron may be slippery, so please use the handrail and watch your step when disembarking.`,
+     `Omdat het in ${v.dest} koud is, raden we u aan zich warm aan te kleden voordat u het toestel verlaat. De trap en het platform kunnen glad zijn; gebruik daarom de leuning en let goed op waar u loopt.`,
+     `Da es in ${v.dest} kalt ist, ziehen Sie sich bitte warm an, bevor Sie das Flugzeug verlassen. Treppe und Vorfeld können glatt sein; bitte benutzen Sie den Handlauf und achten Sie beim Aussteigen auf Ihre Schritte.`,
+     `Comme il fait froid à ${v.dest}, pensez à bien vous couvrir avant de quitter l'avion. L'escalier et le tarmac peuvent être glissants ; tenez la rampe et faites attention en descendant.`][i]};
+  const HBs=(O.hotD?'\n\n'+HD.hot:'')+(O.coldD?'\n\n'+HD.cold:''),HAs=(O.hotA?'\n\n'+HA.hot:'')+(O.coldA?'\n\n'+HA.cold:'');
+  const pm=/^(\d{1,2}):(\d{2})$/.exec(O.slot||''),SR={boarding:['because boarding took longer than expected','omdat het boarden langer duurde dan verwacht','weil das Boarding länger gedauert hat als erwartet',"car l'embarquement a pris plus de temps que prévu"],
+    pax:['because we had to wait for some passengers','omdat we op enkele passagiers moesten wachten','weil wir auf einige Fluggäste warten mussten','car nous avons dû attendre quelques passagers'],
+    bag:['because loading the baggage took longer than planned','omdat het laden van de bagage langer duurde dan gepland','weil das Verladen des Gepäcks länger gedauert hat als geplant','car le chargement des bagages a pris plus de temps que prévu'],
+    gnd:['because of a delay in ground handling','door een vertraging bij de grondafhandeling','wegen einer Verzögerung bei der Bodenabfertigung',"en raison d'un retard de l'assistance au sol"],
+    tech:['because of a small technical issue','door een klein technisch probleem','wegen eines kleinen technischen Problems',"en raison d'un petit problème technique"],
+    atc:['because of air traffic control restrictions','door beperkingen van de luchtverkeersleiding','wegen Beschränkungen der Flugsicherung',"en raison de restrictions du contrôle aérien"]};
+  let NT='',NA='',SD=0;if(pm){let mn=+pm[1]*60+ +pm[2];if(O.su=='utc')mn+=Math.round((v.oo||0)*60);const b=v.dep||new Date();let nd=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate())+mn*60000);
+    if(v.dep&&nd-v.dep<-6*3600000)nd=new Date(nd.getTime()+86400000);NT=hm(nd);if(v.dep){SD=Math.round((nd-v.dep)/60000);if(v.arr)NA=hm(new Date(v.arr.getTime()+SD*60000))}}
+  const sr=SR[O.sr]?(i?', ':' ')+SR[O.sr][i]:'',SDs=SD>0?dur(SD*60):'';
+  const Z={slot:{en:`Ladies and gentlemen, this is your captain speaking. Unfortunately we have missed our original departure slot${sr}.`+(NT?` Air traffic control has given us a new departure slot at ${NT} local time${SDs?`, a delay of approximately ${SDs}`:''}.${NA?` We now expect to arrive in ${v.dest} at around ${NA} local time.`:''}`:` We are waiting for a new departure slot from air traffic control and will inform you as soon as we have it.`)+`\n\nWe apologise for the inconvenience and will do our best to make up some time en route. Thank you for your patience.`,
+    nl:`Dames en heren, hier spreekt uw gezagvoerder. Helaas hebben we ons oorspronkelijke vertrekslot gemist${sr}.`+(NT?` De luchtverkeersleiding heeft ons een nieuw vertrekslot gegeven om ${NT} lokale tijd${SDs?`; dat is een vertraging van ongeveer ${SDs}`:''}.${NA?` We verwachten nu rond ${NA} lokale tijd in ${v.dest} te landen.`:''}`:` We wachten op een nieuw vertrekslot van de luchtverkeersleiding en laten u weten zodra we dat hebben.`)+`\n\nOnze excuses voor het ongemak; we doen ons best om onderweg wat tijd in te halen. Dank u voor uw geduld.`,
+    de:`Meine Damen und Herren, hier spricht Ihr Kapitän. Leider haben wir unseren ursprünglichen Startslot verpasst${sr}.`+(NT?` Die Flugsicherung hat uns einen neuen Startslot um ${NT} Uhr Ortszeit zugeteilt${SDs?`; das bedeutet eine Verspätung von etwa ${SDs}`:''}.${NA?` Wir erwarten nun, gegen ${NA} Uhr Ortszeit in ${v.dest} zu landen.`:''}`:` Wir warten auf einen neuen Startslot der Flugsicherung und informieren Sie, sobald wir ihn haben.`)+`\n\nWir entschuldigen uns für die Unannehmlichkeiten und versuchen, unterwegs etwas Zeit aufzuholen. Vielen Dank für Ihre Geduld.`,
+    fr:`Mesdames et messieurs, ici votre commandant de bord. Nous avons malheureusement manqué notre créneau de départ initial${sr}.`+(NT?` Le contrôle aérien nous a attribué un nouveau créneau à ${NT}, heure locale${SDs?`, soit un retard d'environ ${SDs}`:''}.${NA?` Nous prévoyons désormais d'arriver à ${v.dest} vers ${NA}, heure locale.`:''}`:` Nous attendons un nouveau créneau de départ du contrôle aérien et vous informerons dès que nous l'aurons.`)+`\n\nNous vous prions de nous excuser pour ce désagrément et ferons de notre mieux pour rattraper du temps en vol. Merci de votre patience.`}};
+  const S={...C,...X,...Z,wel:{
+   en:`${g1} ladies and gentlemen, this is your captain${cpt?', '+cpt+',':''} speaking. On behalf of ${v.air} and the entire crew, welcome aboard flight ${v.flt} from ${v.orig} to ${v.dest}.${D?` Our flight time today will be approximately ${D}`:''}${D&&ALT?', and':ALT?' We':''}${ALT?` we will be cruising at an altitude of ${ALT} feet`:''}${D||ALT?'.':''}\n\n${wxs()}${A?` We expect to arrive at around ${A} local time.`:''}${HBs}\n\nPlease keep your seatbelt fastened whenever you are seated. Sit back, relax and enjoy the flight.`,
+   nl:`${g1} dames en heren, hier spreekt uw gezagvoerder${cpt?', '+cpt:''}. Namens ${v.air} en de hele bemanning heet ik u van harte welkom aan boord van vlucht ${v.flt} van ${v.orig} naar ${v.dest}.${D?` Onze vliegtijd bedraagt vandaag ongeveer ${D}`:''}${D&&ALT?' en':ALT?' We':''}${ALT?` we vliegen op een kruishoogte van ${ALT} voet`:''}${D||ALT?'.':''}\n\n${wxs()}${A?` We verwachten rond ${A} lokale tijd te landen.`:''}${HBs}\n\nWilt u uw veiligheidsgordel vastgemaakt houden zolang u zit. Leun achterover, ontspan en geniet van de vlucht.`,
+   de:`${g1}, meine Damen und Herren, hier spricht Ihr Kapitän${cpt?' '+cpt:''}. Im Namen von ${v.air} und der gesamten Crew begrüße ich Sie herzlich an Bord von Flug ${v.flt} von ${v.orig} nach ${v.dest}.${D?` Unsere Flugzeit beträgt heute etwa ${D}`:''}${D&&ALT?', und':ALT?' Wir':''}${ALT?` wir werden in einer Reiseflughöhe von ${ALT} Fuß fliegen`:''}${D||ALT?'.':''}\n\n${wxs()}${A?` Wir erwarten, gegen ${A} Uhr Ortszeit zu landen.`:''}${HBs}\n\nBitte lassen Sie Ihren Sicherheitsgurt geschlossen, solange Sie sitzen. Lehnen Sie sich zurück, entspannen Sie sich und genießen Sie den Flug.`,
+   fr:`${g1} mesdames et messieurs, ici votre commandant de bord${cpt?', '+cpt:''}. Au nom de ${v.air} et de tout l'équipage, je vous souhaite la bienvenue à bord du vol ${v.flt} de ${v.orig} à destination de ${v.dest}.${D?` Notre temps de vol sera aujourd'hui d'environ ${D}`:''}${D&&ALT?', et':ALT?' Nous':''}${ALT?` nous volerons à une altitude de croisière de ${ALT} pieds`:''}${D||ALT?'.':''}\n\n${wxs()}${A?` Nous prévoyons d'arriver vers ${A}, heure locale.`:''}${HBs}\n\nNous vous demandons de garder votre ceinture attachée lorsque vous êtes assis. Installez-vous confortablement et profitez du vol.`},
+  des:{
+   en:`Ladies and gentlemen, this is your captain speaking. We have just started our descent towards ${v.dest}${A?`, where we expect to land at around ${A} local time`:''}.\n\n${wxs()}${HAs}\n\nThe cabin crew will now prepare the cabin for landing. Please return to your seat, fasten your seatbelt, bring your seat back to the upright position and stow your tray table. Thank you.`,
+   nl:`Dames en heren, hier spreekt uw gezagvoerder. Wij zijn zojuist begonnen aan onze daling naar ${v.dest}${A?`, waar we rond ${A} lokale tijd verwachten te landen`:''}.\n\n${wxs()}${HAs}\n\nHet cabinepersoneel maakt de cabine nu gereed voor de landing. Wilt u terugkeren naar uw stoel, uw veiligheidsgordel vastmaken, de rugleuning rechtop zetten en het tafeltje inklappen. Dank u wel.`,
+   de:`Meine Damen und Herren, hier spricht Ihr Kapitän. Wir haben soeben mit dem Sinkflug nach ${v.dest} begonnen${A?` und werden voraussichtlich gegen ${A} Uhr Ortszeit landen`:''}.\n\n${wxs()}${HAs}\n\nDie Kabinenbesatzung bereitet nun die Kabine für die Landung vor. Bitte kehren Sie zu Ihrem Platz zurück, schließen Sie Ihren Sicherheitsgurt, stellen Sie die Rückenlehne senkrecht und klappen Sie den Tisch hoch. Vielen Dank.`,
+   fr:`Mesdames et messieurs, ici votre commandant de bord. Nous venons de commencer notre descente vers ${v.dest}${A?`, où nous prévoyons d'atterrir vers ${A}, heure locale`:''}.\n\n${wxs()}${HAs}\n\nL'équipage de cabine va maintenant préparer la cabine pour l'atterrissage. Veuillez regagner votre siège, attacher votre ceinture, redresser votre dossier et replier votre tablette. Merci.`},
+  arr:{
+   en:`${g3} ladies and gentlemen, welcome to ${v.dest}.${A?` The local time is ${A}`:''}${T!=null?`${A?' and the':' The'} temperature outside is ${T} degrees Celsius`:''}${A||T!=null?'.':''}\n\nPlease remain seated with your seatbelt fastened until the aircraft has come to a complete stop and the seatbelt signs have been switched off.\n\nOn behalf of ${v.air} and the entire crew, thank you for flying with us. We hope to welcome you on board again soon.`,
+   nl:`${g3} dames en heren, welkom in ${v.dest}.${A?` Het is hier nu ${A} lokale tijd`:''}${T!=null?`${A?' en de':' De'} buitentemperatuur is ${T} graden Celsius`:''}${A||T!=null?'.':''}\n\nWilt u blijven zitten met uw gordel vast totdat het toestel volledig tot stilstand is gekomen en de gordeltekens zijn uitgeschakeld.\n\nNamens ${v.air} en de hele bemanning bedankt voor het vliegen met ons. We hopen u snel weer aan boord te mogen verwelkomen.`,
+   de:`${g3}, meine Damen und Herren, willkommen in ${v.dest}.${A?` Die Ortszeit ist ${A} Uhr`:''}${T!=null?`${A?', die':' Die'} Außentemperatur beträgt ${T} Grad Celsius`:''}${A||T!=null?'.':''}\n\nBitte bleiben Sie angeschnallt sitzen, bis das Flugzeug seine endgültige Parkposition erreicht hat und die Anschnallzeichen erloschen sind.\n\nIm Namen von ${v.air} und der gesamten Crew bedanken wir uns, dass Sie mit uns geflogen sind. Wir hoffen, Sie bald wieder an Bord begrüßen zu dürfen.`,
+   fr:`${g3} mesdames et messieurs, bienvenue à ${v.dest}.${A?` Il est ${A}, heure locale`:''}${T!=null?`${A?', et la':' La'} température extérieure est de ${T} degrés Celsius`:''}${A||T!=null?'.':''}\n\nNous vous prions de rester assis, ceinture attachée, jusqu'à l'arrêt complet de l'appareil et l'extinction des consignes lumineuses.\n\nAu nom de ${v.air} et de tout l'équipage, merci d'avoir voyagé avec nous. Nous espérons vous retrouver bientôt à bord.`}};
+  return S[type][L].replace(/\n\n\s*\n\n/g,'\n\n').replace(/^\s+|\s+$/g,'').replace(/\n\n /g,'\n\n')}
+function spkView(d){const s=spSet(),v=spData(d),g=d.general||{},ic=(g.icao_airline||'').toUpperCase(),Ls=spLangs(ic),known=!!SPA[ic]||(s.air[ic]&&s.air[ic].l!=null);
+  const tb=(k,l)=>`<button class="btn srcb ${SPK.type==k?'on':''}" data-spt="${k}">${l}</button>`;
+  return`<div class="spw">${clkHTML()}<div class="mu">Captain announcements generated from your OFP and the destination weather. English is always included; Dutch, German and French depend on the airline.</div>
+  <div class="spf"><label>Captain name<input id="spcpt" value="${esc(v.cpt)}" placeholder="${esc(tcase((d.crew||{}).cpt||''))}"></label><label>Airline name<input id="spair" value="${esc(v.air)}"></label>
+  <label>${esc(t('Departure name ({0})',v.oi))}<input id="spo" value="${esc(v.orig)}"></label><label>${esc(t('Destination name ({0})',v.di))}<input id="spd" value="${esc(v.dest)}"></label>
+  <label>${esc(t('Departure time, local ({0})',v.oi))}<input type="time" data-spo="depT" value="${esc(SPK.o.depT||(v.dep0?spHM(v.dep0):''))}"></label><label>${esc(t('Arrival time, local ({0})',v.di))}<input type="time" data-spo="arrT" value="${esc(SPK.o.arrT||(v.arr0?spHM(v.arr0):''))}"></label></div>
+  <div class="hint" style="margin:-4px 0 10px;${v.oo==null||v.ao==null?'color:var(--am)':''}">${esc(t('From OFP: departure {0} local ({1}) · arrival {2} local ({3}). Change the times above to override them.',v.dep0?spHM(v.dep0):'–',v.oo==null?t('no time zone in OFP, UTC used'):clkTz(v.oo),v.arr0?spHM(v.arr0):'–',v.ao==null?t('no time zone in OFP, UTC used'):clkTz(v.ao)))}</div>
+  <div class="spg"><label><input type="checkbox" id="spauto" ${s.auto?'checked':''}> <span>Languages by airline</span></label>
+   <label class="dis"><input type="checkbox" checked disabled> <span class="spl">English</span></label>
+   ${['nl','de','fr'].map(l=>`<label class="${s.auto?'dis':''}"><input type="checkbox" data-spl="${l}" ${Ls.includes(l)?'checked':''} ${s.auto?'disabled':''}> <span class="spl">${SPL[l]}</span></label>`).join('')}
+   ${s.auto&&!known&&ic?`<span class="hint" style="margin:0">${esc(t('Airline {0} is not in the list: only English. Untick “Languages by airline” to choose yourself.',ic))}</span>`:''}</div>
+  <div class="srcbar">${tb('wel','Boarding')}${tb('slot','Missed slot')}${tb('dly','Departure delay')}${tb('tax','Taxi')}${tb('cru','Mid cruise')}${tb('chg','Changes (weather)')}${tb('des','Descent')}${tb('ga','Go-around')}${tb('arr','Deboarding')}<span class="sp" style="flex:1"></span><button class="btn" id="spwx">Refresh weather</button></div>
+  <div class="spx" id="spxm">${v.metar?esc((SPK.wx&&SPK.wx.icao==v.di?SPK.wx.src:'SimBrief (OFP)')+' · '+v.metar):esc(t('No METAR for {0} yet. The speech is generated without weather.',v.di))}</div>
+  ${spOpts(v)}
+  ${SPK.type=='chg'?`<div class="hint" style="margin:0 0 10px;${spChanged(v)?'color:var(--am)':''}">${esc(spChanged(v)?t('Weather change detected: {0} → {1}',spWxLbl(v.wx0),spWxLbl(v.wx)):v.wx0?t('No weather change compared with the OFP yet. Use “Refresh weather” to check again.'):t('No newer weather than the OFP yet. Use “Refresh weather” to fetch the live METAR.'))}</div>`:''}
+  ${Ls.map(L=>`<div class="spc" data-l="${L}"><h3><span class="spl">${SPL[L]}${L!='en'?' + English':''}</span><span class="sp"></span><button class="mini" data-spsay="${L}">🔊 Read aloud</button><button class="mini" data-spcp="${L}">Copy</button>${L!='en'?`<button class="mini" data-spcpe="${L}">Copy + English</button>`:''}</h3><pre class="spt" id="spt-${L}">${esc(spText(L,v,SPK.type))}</pre>${L!='en'?`<div class="spe"><span class="spl">English</span><pre class="spt" id="spe-${L}">${esc(spText('en',v,SPK.type))}</pre></div>`:''}</div>`).join('')}</div>`}
+const spWxLbl=w=>w?[SPWX[w.c]?SPWX[w.c][0]:'',w.t!=null?w.t+'°C':'',w.w>=20||w.g>=30?Math.max(w.w,w.g||0)+' kt':''].filter(Boolean).join(', '):'–';
+
+function spIce(v){const w=spMetar(info(v.oi).metar||'');if(!w||w.t==null)return'';const wet=['ra','ltra','dz','sn','sh','fg','br','ts'].includes(w.c);
+  return w.t<=0||(w.t<=3&&wet)?t('De-icing may be needed at {0}: {1}°C, {2}.',v.oi,w.t,SPWX[w.c]?SPWX[w.c][0]:''):''}
+function spOpts(v){const O=SPK.o,ty=SPK.type,num=(k,l,ph)=>`<label>${esc(t(l))}<input type="number" min="0" max="600" inputmode="numeric" data-spo="${k}" value="${esc(O[k])}" placeholder="${ph||''}"></label>`,
+  sel=(k,l,opts)=>`<label>${esc(t(l))}<select class="sel" data-spo="${k}">${opts.map(([a,b])=>`<option value="${a}" ${O[k]==a?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`,ice=spIce(v);
+  if(ty=='tax')return`<div class="spf"><label class="spck"><span>${esc(t('De-icing'))}</span><span><input type="checkbox" data-spo="deice" ${O.deice?'checked':''}> ${esc(t('Announce de-icing'))}</span></label>${num('dm','De-icing time (min)','15')}${num('tm','Taxi time (min)','optional')}${num('q','Number for departure','optional')}</div>${ice?`<div class="hint" style="margin:0 0 10px;color:var(--bl)">❄ ${esc(ice)}</div>`:''}`;
+  if(ty=='dly')return`<div class="spf">${sel('dr','Reason',[['atc','ATC slot / busy airspace'],['wx','Weather'],['tech','Technical issue'],['late','Late incoming aircraft'],['bag','Baggage loading'],['pax','Connecting passengers'],['deice','De-icing'],['fuel','Refuelling'],['gnd','Ground handling']])}${num('dmin','Delay (min)','30')}</div>${ice?`<div class="hint" style="margin:0 0 10px;color:var(--bl)">❄ ${esc(ice)}</div>`:''}`;
+  const ck=(k,l)=>`<label class="spck"><span>&nbsp;</span><span><input type="checkbox" data-spo="${k}" ${O[k]?'checked':''}> ${esc(t(l))}</span></label>`,
+    tw=(x,hot)=>x&&x.t!=null&&(hot?x.t>=28:x.t<=3),tl=(ic,x)=>ic+': '+(x&&x.t!=null?x.t+'°C':'–');
+  if(ty=='wel'){const s=tw(v.wxo,1)?'☀ '+t('Hot at {0}: tick “Hot weather”.',v.oi):tw(v.wxo,0)?'❄ '+t('Cold at {0}: tick “Cold weather”.',v.oi):'';
+    return`<div class="spf">${ck('hotD','Hot weather (departure)')}${ck('coldD','Cold weather (departure)')}</div><div class="hint" style="margin:0 0 10px">${esc(tl(v.oi,v.wxo))}${s?' · '+esc(s):''}</div>`}
+  if(ty=='des'){const s=tw(v.wx,1)?'☀ '+t('Hot at {0}: tick “Hot weather”.',v.di):tw(v.wx,0)?'❄ '+t('Cold at {0}: tick “Cold weather”.',v.di):'';
+    return`<div class="spf">${ck('hotA','Hot weather (arrival)')}${ck('coldA','Cold weather (arrival)')}</div><div class="hint" style="margin:0 0 10px">${esc(tl(v.di,v.wx))}${s?' · '+esc(s):''}</div>`}
+  if(ty=='slot')return`<div class="spf"><label>${esc(t('New slot time'))}<input type="time" data-spo="slot" value="${esc(O.slot)}"></label>${sel('su','Slot time entered in',[['utc','UTC (CTOT)'],['loc','Local time']])}${sel('sr','Reason (optional)',[['','No reason'],['boarding','Boarding took longer'],['pax','Waiting for passengers'],['bag','Baggage loading'],['gnd','Ground handling'],['tech','Technical issue'],['atc','ATC restrictions']])}</div>`;
+  if(ty=='ga')return`<div class="spf">${sel('gr','Reason',[['wx','Visibility / weather'],['wind','Wind / gusts'],['rwy','Runway not clear'],['atc','ATC instruction / traffic'],['unst','Unstable approach']])}${num('gmin','Time to landing (min)','15')}</div>`;
+  return''}
+const spHM=dt=>String(dt.getUTCHours()).padStart(2,'0')+':'+String(dt.getUTCMinutes()).padStart(2,'0');
+function spRedraw(d){const m=$('#main'),y=m.scrollTop;m.innerHTML=ofpView();bindOfp();m.scrollTop=y}
+function spWx(d,force){const di=(d.destination||{}).icao_code;if(!di)return;if(force){delete WC[di];vd=null}
+  getLive(di).then(o=>{if(o.metar){SPK.wx={icao:di,metar:o.metar,src:NN()+' · '+o.t};if(sec=='ofp'&&OV=='spk')spRedraw(d)}else if(force){const x=$('#spxm');if(x)x.textContent+=' · '+t('{0} unavailable',NN())}})}
+function bindSpk(d){const s=spSet(),ic=((d.general||{}).icao_airline||'').toUpperCase(),o=(d.origin||{}).icao_code,de=(d.destination||{}).icao_code;
+  const upd=()=>{const v=spData(d),en=spText('en',v,SPK.type);spLangs(ic).forEach(L=>{const e=$('#spt-'+L);if(e)e.textContent=spText(L,v,SPK.type);const f=$('#spe-'+L);if(f)f.textContent=en})};
+  $('#spcpt').oninput=e=>{s.cpt=e.target.value;saveS();upd()};
+  $('#spair').oninput=e=>{s.air[ic]=Object.assign(s.air[ic]||{},{name:e.target.value});saveS();upd()};
+  $('#spo').oninput=e=>{s.n[o]=e.target.value;saveS();upd()};$('#spd').oninput=e=>{s.n[de]=e.target.value;saveS();upd()};
+  $('#spauto').onchange=e=>{const cur=spLangs(ic);s.auto=e.target.checked;if(!s.auto)['nl','de','fr'].forEach(l=>s.lang[l]=cur.includes(l)?1:0);saveS();spRedraw(d)};
+  document.querySelectorAll('[data-spl]').forEach(c=>c.onchange=()=>{s.lang[c.dataset.spl]=c.checked?1:0;saveS();spRedraw(d)});
+  document.querySelectorAll('[data-spt]').forEach(b=>b.onclick=()=>{SPK.type=b.dataset.spt;spRedraw(d)});
+  document.querySelectorAll('[data-spcpe]').forEach(b=>b.onclick=async()=>{const L=b.dataset.spcpe,x=$('#spt-'+L).textContent+'\n\n— English —\n\n'+$('#spe-'+L).textContent;try{await navigator.clipboard.writeText(x);b.textContent=t('Copied ✓')}catch(e){}setTimeout(()=>{b.textContent=t('Copy + English')},1500)});
+  document.querySelectorAll('[data-spcp]').forEach(b=>b.onclick=async()=>{const x=$('#spt-'+b.dataset.spcp).textContent;try{await navigator.clipboard.writeText(x);b.textContent=t('Copied ✓')}catch(e){const r=document.createRange();r.selectNodeContents($('#spt-'+b.dataset.spcp));getSelection().removeAllRanges();getSelection().addRange(r)}setTimeout(()=>{b.textContent=t('Copy')},1500)});
+  document.querySelectorAll('[data-spsay]').forEach(b=>b.onclick=()=>{const S=window.speechSynthesis;if(!S)return alert(t('Read aloud is not supported in this browser.'));
+    if(S.speaking){S.cancel();return}const L=b.dataset.spsay,say=(txt,l)=>{const u=new SpeechSynthesisUtterance(txt);u.lang=SPV[l];const vs=S.getVoices().filter(x=>x.lang&&x.lang.toLowerCase().startsWith(l));if(vs.length)u.voice=vs.find(x=>x.lang==SPV[l])||vs[0];u.rate=.95;S.speak(u)};
+    say($('#spt-'+L).textContent,L);if(L!='en')say($('#spe-'+L).textContent,'en')});
+  document.querySelectorAll('[data-spo]').forEach(el=>{const f=()=>{SPK.o[el.dataset.spo]=el.type=='checkbox'?el.checked:el.value;upd()};el.oninput=f;el.onchange=f});
+  $('#spwx').onclick=()=>spWx(d,1);
+  if(!SPK.wx||SPK.wx.icao!==de)spWx(d,0)}
 
 /* ---------- Fuel check ---------- */
 const FK=SK('fuel');let FU={key:'',v:{}};try{FU=JSON.parse(localStorage.getItem(FK))||FU}catch(e){}
 const saveF=()=>{try{localStorage.setItem(FK,JSON.stringify(FU))}catch(e){}};
-let OV='plan',FSEL=null,FNEW=false;
+let OV=new URLSearchParams(location.search).get('tab')=='speech'?'spk':'plan',FSEL=null,FNEW=false;
 const fuelKey=d=>[(d.general||{}).icao_airline,(d.general||{}).flight_number,(d.origin||{}).icao_code,(d.destination||{}).icao_code,(d.params||{}).request_id||(d.times||{}).sched_out||''].join('|');
 const fnum=v=>(+v).toLocaleString('en-GB');
 function fuelDiff(f,i){const a=FU.v[i];if(a===undefined||a==='')return['',''];const df=+a-f.ofob;return[(df>0?'+':'')+fnum(df),df>=0?'ok':df<-0.03*f.ofob?'bad':'warn']}
@@ -1293,12 +1561,12 @@ async function loadOfp(id){try{await _loadOfp(id);alog('ofp','OFP loaded ('+id+'
 async function _loadOfp(id){
   const r=await fetch('https://www.simbrief.com/api/xml.fetcher.php?'+(/^\d+$/.test(id)?'userid=':'username=')+encodeURIComponent(id)+'&json=1'),j=await r.json();
   if(!j.fetch||j.fetch.status!=='Success')throw new Error((j.fetch&&j.fetch.status)||'Unknown error');
-  const{general,origin,destination,aircraft,fuel,params,times,text,files,weights,atc}=j,w=j.weather||{};
-  O={id,at:new Date().toLocaleString(),data:{general,origin,destination,aircraft,fuel,params,times,weights,atc,text:{plan_html:text&&text.plan_html},files,navlog:[].concat((j.navlog&&j.navlog.fix)||[]).filter(f=>f&&f.ident&&f.fuel_plan_onboard!==undefined&&f.fuel_plan_onboard!=='').map(f=>({id:f.ident,via:f.via_ident||'',ofob:Math.round(+f.fuel_plan_onboard)}))}};saveO();
+  const{general,origin,destination,aircraft,fuel,params,times,text,files,weights,atc,crew}=j,w=j.weather||{};
+  O={id,at:new Date().toLocaleString(),data:{general,origin,destination,aircraft,fuel,params,times,weights,atc,crew,text:{plan_html:text&&text.plan_html},files,navlog:[].concat((j.navlog&&j.navlog.fix)||[]).filter(f=>f&&f.ident&&f.fuel_plan_onboard!==undefined&&f.fuel_plan_onboard!=='').map(f=>({id:f.ident,via:f.via_ident||'',ofob:Math.round(+f.fuel_plan_onboard)}))}};saveO();
   const AP=(o,role,pre)=>o&&o.icao_code?{icao:o.icao_code,role,name:o.name||'',metar:o.metar||w[pre+'_metar']||'',taf:o.taf||w[pre+'_taf']||''}:null;
   W={at:O.at,aps:[AP(origin,'DEP','orig'),AP(destination,'ARR','dest'),...[].concat(j.alternate||[]).map((a,i)=>AP(a,'ALT',i?'x':'altn'))].filter(Boolean),notams:normN(j.notams),keys:Object.keys(j).join(', ')};
   try{localStorage.setItem(SK('wx.v2'),JSON.stringify(W))}catch(e){}
-  WH=[];saveH();WC={};vd=null}
+  WH=[];saveH();WC={};vd=null;if(typeof SPK!='undefined')Object.assign(SPK.o,{depT:'',arrT:'',slot:''})}
 async function refreshOfp(){
   if(!confirm(t('Are you sure to refresh?')))return;
   if(!O.id){alert(t('Enter your SimBrief ID in Settings first.'));tab('set');return}
@@ -1777,6 +2045,19 @@ setTimeout(wakeSet,500);
 /* ---------- Home ---------- */
 let HT=0;
 const TILES=[['cl','☑','Checklists','Normal and special procedures'],['doc','▤','Documentation','FCOM, SOP, QRH and more'],['ofp','✈','OFP','Your SimBrief flight plan'],['wx','☁','Weather','METAR, ATIS, TAF and NOTAMs'],['ch','⌖','Charts','Airport charts and online sources'],['logbook','📖','Logbook','Your flown flights'],['rep','⚠','Reports (SMS)','Safety, damage and maintenance reports'],['notif','🔔','Communication','vPilot messages, SELCAL and contact me'],['acars','✉','ACARS','Hoppie telex and CPDLC'],['gsx','⛽','GSX','Ground services remote'],['pad','✎','Scratchpad','Pen and keyboard notes'],['calc','±','Calculator','Calculator and aviation conversions'],['set','⚙','Settings','Language, network and backup']];
+/* ---------- four clocks (UTC, your local time, departure, arrival) ---------- */
+const clkOff=v=>{const n=parseFloat(v);return isNaN(n)?null:n};
+const clkTz=o=>{if(o==null)return'';const s=o<0?'-':'+',a=Math.abs(o),hh=Math.floor(a),mm=Math.round((a-hh)*60);return'UTC'+s+hh+(mm?':'+String(mm).padStart(2,'0'):'')};
+function clkVals(){const now=new Date(),d=O&&O.data,tm=(d&&d.times)||{},p=n=>String(n).padStart(2,'0'),
+  fmt=(dt,utc)=>{const H=utc?dt.getUTCHours():dt.getHours(),M=utc?dt.getUTCMinutes():dt.getMinutes(),S=utc?dt.getUTCSeconds():dt.getSeconds(),
+    day=dt.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',...(utc?{timeZone:'UTC'}:{})});return{t:p(H)+':'+p(M),s:p(S),day}},
+  at=off=>off==null?null:fmt(new Date(now.getTime()+off*3600000),true),lo=-now.getTimezoneOffset()/60,
+  od=clkOff(tm.orig_timezone),oa=clkOff(tm.dest_timezone);
+  return{utc:{...fmt(now,true),z:'UTC'},loc:{...fmt(now,false),z:clkTz(lo)},dep:at(od)&&{...at(od),z:clkTz(od)},arr:at(oa)&&{...at(oa),z:clkTz(oa)},
+    di:d&&d.origin&&d.origin.icao_code||'',ai:d&&d.destination&&d.destination.icao_code||''}}
+function clkHTML(){const v=clkVals(),c=(k,l,x,ic)=>`<div class="ck4" data-ck="${k}"><span class="ck4l">${esc(t(l))}${ic?` <em>${esc(ic)}</em>`:''}</span><b><i class="ck4t">${x?x.t:'––:––'}</i><small class="ck4s">${x?':'+x.s:''}</small></b><span class="ck4d">${x?esc(x.day+' · '+x.z):esc(t('Load an OFP first'))}</span></div>`;
+  return`<div class="ck4w">${c('utc','UTC',v.utc)}${c('loc','Local (your time)',v.loc)}${c('dep','Local time at departure',v.dep,v.di)}${c('arr','Local time at arrival',v.arr,v.ai)}</div>`}
+setInterval(()=>{const w=document.querySelectorAll('.ck4');if(!w.length)return;const v=clkVals();w.forEach(e=>{const x=v[e.dataset.ck];if(!x)return;e.querySelector('.ck4t').textContent=x.t;e.querySelector('.ck4s').textContent=':'+x.s;e.querySelector('.ck4d').textContent=x.day+' · '+x.z})},1000);
 const clk=()=>{const d=new Date(),f=(o)=>d.toLocaleTimeString('en-GB',o);return[f({timeZone:'UTC',hour:'2-digit',minute:'2-digit'}),f({hour:'2-digit',minute:'2-digit'})]};
 function homeView(){const d=O&&O.data,[u,l]=clk();let fl;
   if(d){const g=d.general||{},o=d.origin||{},de=d.destination||{},a=d.aircraft||{},e=+((d.times||{}).est_time_enroute||0),un=d.params&&d.params.units&&/^K/i.test(d.params.units)?'KG':'LBS';
@@ -1788,7 +2069,7 @@ function homeView(){const d=O&&O.data,[u,l]=clk();let fl;
   const rc=(S.recent||[]).map(get).filter(Boolean).slice(0,3);
   const rl=rc.length?`<div class="hc"><div class="hh"><h2>Recent</h2></div>${rc.map(n=>{let pr='';if(n.sec=='cl'){const T=parse(n.md,n.spo),c=S.checks[n.id]||{},N=T.secs.filter(x=>!x.sp).flatMap(x=>x.rows.filter(r=>r.k!==undefined));pr=N.length?Math.round(N.filter(r=>c[r.k]).length/N.length*100)+'%':''}
     return`<div class="hrec" data-rec="${n.id}">${lgi(n)}<span>${n.sec=='cl'?'☑':'▤'} ${esc(n.name)}</span><small>${esc(path(n.parent))}</small><b>${pr}</b></div>`}).join('')}</div>`:'';
-  return`<div class="hero"><div><h1>Welcome aboard</h1><div class="mu">JR Sim Solutions · Flight Deck EFB</div></div><div class="clk"><div><span>UTC</span><b id="hu">${u}</b></div><div><span>Local</span><b id="hl">${l}</b></div></div></div>
+  return`<div class="hero"><div><h1>Welcome aboard</h1><div class="mu">JR Sim Solutions · Flight Deck EFB</div></div></div>${clkHTML()}
   <div class="hgrid">${fl}<div style="display:grid;gap:14px;align-content:start">${ac}${rl}</div></div>
   <div class="grid" style="margin-top:20px">${TILES.map(([k,i,n,d])=>`<div class="card tile" data-go="${k}"><b><span class="ti-i">${i}</span> ${n}</b><span>${d}</span></div>`).join('')}</div>`}
 function bindHome(){HT=setInterval(()=>{if(sec!='home'||!$('#hu'))return clearInterval(HT);const[u,l]=clk();$('#hu').textContent=u;$('#hl').textContent=l},15000)}
@@ -2168,7 +2449,7 @@ function setTheme(k){ST.theme=k;saveS();document.documentElement.dataset.theme=k
 function setStream(on){ST.stream=!!on;saveS();document.body.classList.toggle('stream',ST.stream);const b=$('#strm');if(b){b.classList.toggle('rec',ST.stream);b.textContent=ST.stream?t('STREAMER ON'):t('Streamer')}const c=$('#stm');if(c)c.checked=ST.stream;alog('app','Streamer mode '+(ST.stream?'on':'off'))}
 $('#strm').onclick=()=>setStream(!ST.stream);$('#lockb').onclick=lockNow;lockBtn();document.body.classList.toggle('stream',!!ST.stream);if(ST.stream){$('#strm').classList.add('rec');$('#strm').textContent=t('STREAMER ON')}
 tx('readwrite',o=>o.delete('bg')).catch(()=>{});$('#brand').onclick=()=>tab('home');$('#rfo').onclick=refreshOfp;$('#set').onclick=()=>tab('set');
-{const q=new URLSearchParams(location.search),qt=q.get('tab')||(q.get('notif')?'notif':'');if(qt&&(NT.includes(qt)||qt=='cl'||qt=='doc'||qt=='ch')){sec=qt;V={t:NT.includes(qt)?qt:'folder',id:null};try{history.replaceState(null,'',location.pathname)}catch(e){}}}
+{const q=new URLSearchParams(location.search),qt=q.get('tab')=='speech'?'ofp':q.get('tab')||(q.get('notif')?'notif':'');if(qt&&(NT.includes(qt)||qt=='cl'||qt=='doc'||qt=='ch')){sec=qt;V={t:NT.includes(qt)?qt:'folder',id:null};try{history.replaceState(null,'',location.pathname)}catch(e){}}}
 render();
 if(ST.lang!='en')xl(document.body);
 if(lockActive())lockNow();
