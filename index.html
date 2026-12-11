@@ -1,6 +1,6 @@
 <!--
   ==============================================================================
-  Flight Deck Document Hub (Version 0.9.37)
+  Flight Deck Document Hub (Version 0.9.38)
   Copyright (c) 2026 JR Solutions Group / JR Sim Solutions. All rights reserved.
 
   Legal Owner:         JR Solutions Group (Owner: Jeroen R.)
@@ -101,6 +101,22 @@ a.btn{text-decoration:none;color:inherit;display:inline-block}
 .kp{display:grid;gap:12px;margin-top:12px}.kp.c6{grid-template-columns:repeat(6,1fr)}.kp.c7{grid-template-columns:repeat(7,1fr)}.kp .card b{font-size:15px;overflow-wrap:anywhere}
 @media(max-width:1100px){.kp.c6,.kp.c7{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.kp.c6,.kp.c7{grid-template-columns:repeat(2,1fr)}}
 .sec.sp{border:2px solid #ff9a3c}.sec.sp h3{background:var(--spbg);color:var(--spx)}.sec.sp.ok h3{background:var(--okbg);color:var(--gr)}
+.clx{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+.clnav{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;max-height:calc(100vh - 190px);overflow:auto;padding-right:2px}
+.clb{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:var(--p1);border:1px solid var(--ln);border-left:4px solid var(--ln);border-radius:var(--r);padding:10px 10px 12px;cursor:pointer;color:var(--tx);font:700 12px/1.25 ui-monospace,Consolas,"SF Mono",monospace;letter-spacing:.3px;overflow:hidden}
+.clb:hover{background:var(--hov)}.clb span{color:var(--mu);font-weight:600;flex:none}.clb i{position:absolute;left:0;bottom:0;height:3px;background:var(--gr);transition:width .2s}
+.clb.on{border-color:var(--am);border-left-color:var(--am);background:var(--p2)}.clb.ok{border-left-color:var(--gr)}.clb.ok b{color:var(--gr)}.clb.ok span{color:var(--gr)}
+.clb.sp{border-left-color:#ff9a3c}.clb.sp b{color:var(--spx)}.clb.on.sp{border-color:#ff9a3c}
+.clsep{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--spx);margin:8px 2px 0}
+.clpane .secs{columns:1}.clpane .sec{border-width:2px;margin:0;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.clpane .sec h3{padding:12px 16px;font-size:15px;letter-spacing:1.2px;text-transform:uppercase;align-items:center}
+.clpane .row{padding:11px 16px;font-size:15px;gap:10px}.clpane .row .box{width:20px;height:20px}.clpane .note{font-size:13px;padding:8px 16px}
+.clcap{text-align:center;font:700 11px/1 ui-monospace,Consolas,monospace;letter-spacing:2px;color:var(--mu);margin:0 0 8px}
+.clfoot{display:flex;gap:8px;align-items:center;margin-top:12px}.clfoot .sp{flex:1}
+.clok{text-align:center;font:700 14px/1 ui-monospace,Consolas,monospace;letter-spacing:2px;color:var(--gr);background:var(--okbg);border:1px solid var(--gr);border-radius:var(--r);padding:10px;margin-top:12px}
+.clall{display:none}
+@media (max-width:760px){.clx{grid-template-columns:1fr}.clnav{flex-direction:row;position:static;max-height:none;overflow-x:auto;padding-bottom:4px}.clb{flex:none;min-width:150px}.clsep{display:none}}
+@media print{.clx{display:none!important}.clall{display:block!important}}
 .tabs{display:flex;gap:6px;margin:0 0 14px}.tb2{background:var(--p2);border:1px solid var(--ln);border-radius:var(--r);padding:7px 16px;cursor:pointer;color:var(--mu);font-weight:600}
 .tb2.on{color:var(--tx);border-color:var(--am)}.tb2.sp.on{border-color:#ff9a3c;color:var(--spx)}
 .tr{display:flex;gap:6px;padding:5px 12px;font:12px ui-monospace,Consolas,monospace;border-bottom:1px solid var(--row);overflow-x:auto}.tr span{flex:1 0 34px;text-align:center}.tr span:first-child{flex:0 0 76px;text-align:left;color:var(--mu)}
@@ -235,7 +251,7 @@ footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);ba
   <button class="btn grn" id="rfo" style="margin-left:auto">Refresh OFP</button><button class="btn" id="lockb" hidden title="Lock">🔒</button><button class="btn" id="strm" title="Streamer mode: hide private data">Streamer</button><button class="btn" id="set">Settings</button><div class="sim">FOR FLIGHT SIMULATION ONLY</div>
 </header>
 <div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
-<footer>By: JR Sim Solutions // Version 0.9.37</footer>
+<footer>By: JR Sim Solutions // Version 0.9.38</footer>
 <input type="file" id="file" hidden>
 <script>
 /* ---------- seed checklists (Markdown format, same as the editor) ---------- */
@@ -1015,7 +1031,7 @@ function parse(md,ov){const T={secs:[],n:0};let s=null,m;
     else if(m=l.match(/^(\s*)[-*]\s+(.*)/)){const[a,...b]=m[2].split('|');s.rows.push({k:T.n++,sub:!!m[1].length,a:a.trim(),b:b.join('|').trim()})}});
   return T}
 function secsHTML(T,c,mode,ed){return`<div class="secs">`+T.secs.filter(s=>mode==2||(mode==1)===s.sp).map(s=>{const it=s.rows.filter(r=>r.k!==undefined),ok=c&&it.length&&it.every(r=>c[r.k]);
-  return`<section class="sec ${s.sp?'sp':''} ${ok?'ok':''}"><h3><span>${s.sp?'<span class="spb">SPECIAL</span> ':''}${esc(s.name)}</span><span class="hr">${c?it.filter(r=>c[r.k]).length+'/'+it.length:''}${ed?`<button class="mini" data-skip="${s.i}" title="Skip this section">Skip</button><button class="mini ${s.sp?'on':''}" data-sp="${s.i}" title="Mark as special procedure">★ Special</button>`:''}</span></h3>`+s.rows.map(r=>r.note!==undefined?`<div class="note">${esc(r.note)}</div>`:r.tr?`<div class="tr">${r.tr.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:
+  return`<section class="sec ${s.sp?'sp':''} ${ok?'ok':''}"><h3><span>${s.sp?'<span class="spb">SPECIAL</span> ':''}${esc(s.name)}</span><span class="hr">${c&&it.length?it.filter(r=>c[r.k]).length+'/'+it.length:''}${ed?`<button class="mini" data-skip="${s.i}" title="Skip this section">Skip</button><button class="mini ${s.sp?'on':''}" data-sp="${s.i}" title="Mark as special procedure">★ Special</button>`:''}</span></h3>`+s.rows.map(r=>r.note!==undefined?`<div class="note">${esc(r.note)}</div>`:r.tr?`<div class="tr">${r.tr.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:
   `<div class="row ${r.sub?'sub':''} ${c&&c[r.k]?(c[r.k]==2?'d ov':'d'):''}" data-k="${r.k}" tabindex="0" role="checkbox" aria-checked="${!!(c&&c[r.k])}"><span class="box"></span><span class="a">${esc(r.a)}</span>${r.b?`<span class="dots"></span><span class="b">${esc(r.b)}</span>`:''}</div>`).join('')+`</section>`}).join('')+`</div>`}
 
 /* ---------- actions ---------- */
@@ -1037,7 +1053,7 @@ async function del(){const n=get(sel);if(!n||n.lock)return;
   S.nodes=S.nodes.filter(x=>!ids.includes(x.id));ids.forEach(i=>delete S.checks[i]);
   sel=n.parent;V={t:'folder',id:sel};save();render()}
 function open(id){const n=get(id);if(n.type=='folder'){S.open[id]=!S.open[id]||V.id!==id?1:0;sel=id;V={t:'folder',id};save()}
-  else{sel=n.parent;V={t:n.sec=='cl'?'cl':n.img?'img':'pdf',id,tab:0};S.recent=[id,...(S.recent||[]).filter(x=>x!==id)].slice(0,3);save()}render()}
+  else{sel=n.parent;V={t:n.sec=='cl'?'cl':n.img?'img':'pdf',id,tab:0,si:null};S.recent=[id,...(S.recent||[]).filter(x=>x!==id)].slice(0,3);save()}render()}
 function tab(s){sec=s;sel=null;V={t:NT.includes(s)?s:'folder',id:null};render()}
 
 /* ---------- folder & checklist views ---------- */
@@ -1051,8 +1067,17 @@ function clView(){const n=get(V.id),T=parse(n.md,n.spo),c=S.checks[n.id]||(S.che
   N=T.secs.filter(s=>!s.sp).flatMap(s=>s.rows.filter(r=>r.k!==undefined)),d=N.filter(r=>c[r.k]).length,pct=N.length?Math.round(d/N.length*100):0,ov=N.filter(r=>c[r.k]==2).length;
   return`<div class="crumb">${esc(path(n.parent))}</div><div class="head"><div><h1>${logoOf(n)?`<img class="lgh" src="${logoOf(n).src}" alt="">`:''}${esc(n.name)}</h1><div class="mu">${t('{0} of {1} items checked ({2}%)',d,N.length,pct)}${ov?` · <span style="color:var(--am)">${ov} <span>overridden</span></span>`:''}</div></div><div class="sp"></div>
   <div class="bar"><i style="width:${pct}%"></i></div><button class="btn" id="skip">Skip checklist</button><button class="btn" id="reset">Reset</button><button class="btn" id="clg">Logo</button><button class="btn" id="edit">Edit</button><button class="btn" id="xmd">Export .md</button><button class="btn" onclick="print()">Print</button></div>
-  ${hasSp?`<div class="tabs"><button class="tb2 ${tb?'':'on'}" data-t="0">Normal</button><button class="tb2 sp ${tb?'on':''}" data-t="1">Special Procedures</button></div>`:''}
-  ${!tb&&N.length&&d==N.length?`<div class="done">${ov==N.length?'Checklist skipped.':'All items checked.'}</div>`:''}`+secsHTML(T,c,tb,1)}
+  ${N.length&&d==N.length?`<div class="done">${ov==N.length?'Checklist skipped.':'All items checked.'}</div>`:''}`+clBlocks(n,T,c)}
+function clBlocks(n,T,c){const done=s=>{const it=s.rows.filter(r=>r.k!==undefined);return[it.filter(r=>c[r.k]).length,it.length]};
+  const nor=T.secs.filter(s=>!s.sp),sps=T.secs.filter(s=>s.sp),order=[...nor,...sps];if(!order.length)return'';
+  if(V.si==null||!T.secs[V.si]){const f=nor.find(s=>{const[a,b]=done(s);return b&&a<b});V.si=(f||order[0]).i}
+  const cur=T.secs[V.si],pos=order.indexOf(cur),prev=order[pos-1],next=order[pos+1],[a,b]=done(cur);
+  const blk=s=>{const[x,y]=done(s);return`<button class="clb ${s.sp?'sp':''} ${y&&x==y?'ok':''} ${s.i==V.si?'on':''}" data-si="${s.i}"><b>${esc(s.name)}</b><span>${y?x+'/'+y:''}</span><i style="width:${y?Math.round(x/y*100):0}%"></i></button>`};
+  return`<div class="clx"><div class="clnav" role="tablist">${nor.map(blk).join('')}${sps.length?`<div class="clsep">SPECIAL PROCEDURES</div>`+sps.map(blk).join(''):''}</div>
+  <div class="clpane"><div class="clcap">${esc(n.name.toUpperCase())} · ${cur.sp?'SPECIAL PROCEDURE':'NORMAL CHECKLIST'}</div>${secsHTML({secs:[cur]},c,2,1)}
+  ${b&&a==b?`<div class="clok">— ${esc(cur.name.toUpperCase())} COMPLETE —</div>`:''}
+  <div class="clfoot">${prev?`<button class="btn" data-si="${prev.i}">← ${esc(prev.name)}</button>`:''}<div class="sp"></div>${next?`<button class="btn ${b&&a==b?'pri':''}" data-si="${next.i}">${esc(next.name)} →</button>`:''}</div></div></div>
+  <div class="clall">${secsHTML(T,c,2,0)}</div>`}
 function paintCl(){const m=$('#main'),st=m.scrollTop;m.innerHTML=clView();m.scrollTop=st;const n=get(V.id);
   $('#reset').onclick=()=>{if(confirm(t('Clear all checkmarks of this checklist?'))){S.checks[V.id]={};save();paintCl()}};
   $('#edit').onclick=()=>{V.t='edit';render()};$('#xmd').onclick=()=>exportMd(n.name,n.md);$('#clg').onclick=()=>pickLogo(n);
@@ -2103,6 +2128,7 @@ document.addEventListener('click',e=>{
     save();return paintCl()}
   const t2=e.target.closest('.ti,.card[data-id]');if(t2)return open(t2.dataset.id);
   const tb=e.target.closest('.tb2');if(tb&&V.t=='cl'){V.tab=+tb.dataset.t;return paintCl()}
+  const sb=e.target.closest('[data-si]');if(sb&&V.t=='cl'){V.si=+sb.dataset.si;paintCl();const m=$('#main');if(m)m.scrollTop=0;const on=document.querySelector('.clb.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});return}
   const r=e.target.closest('.row');if(r&&V.t=='cl'){const c=S.checks[V.id],k=r.dataset.k,now=Date.now();
     if(k===lastK&&now-lastT<400){c[k]=prevS==2?0:2;lastT=0}else{prevS=c[k]||0;c[k]=c[k]?0:1;lastT=now;lastK=k}save();paintCl()}});
 let lastT=0,lastK=null,prevS=0;
